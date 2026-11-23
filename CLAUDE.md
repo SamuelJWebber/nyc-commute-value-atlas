@@ -15,7 +15,7 @@ This repository builds a transparent, pure-stdlib Python 3.12 pipeline and stati
 2. **Strictly public, redistributable datasets & honest provenance.**
    - Only reference public Socrata (`data.ny.gov`, `data.cityofnewyork.us`), Citi Bike GBFS (`gbfs.citibikenyc.com`), and public rent benchmark schemas.
    - Never scrape gated real-estate websites or redistribute proprietary listing dumps.
-   - Always label benchmark fixture outputs transparently as `"Fixture-proven v0.1 benchmark snapshot"`. Never present fixture numbers as live scraped measurements.
+   - Always label benchmark fixture outputs transparently as `"Fixture-proven v0.2 benchmark snapshot"`. Never present fixture numbers as live scraped measurements.
 3. **Never hit the network from tests.**
    - `pytest` must remain 100% offline, deterministic, and fast (< 2 seconds).
    - `src/nyc_atlas/fetch.py` is tested exclusively via pure unit tests and injected mock openers.

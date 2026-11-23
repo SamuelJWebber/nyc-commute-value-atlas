@@ -23,7 +23,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 USER_AGENT = (
-    "nyc-commute-value-atlas/0.1.0 "
+    "nyc-commute-value-atlas/0.2.0 "
     "(+https://github.com/SamuelJWebber/nyc-commute-value-atlas)"
 )
 
@@ -337,7 +337,7 @@ def write_dated_snapshot(
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"{prefix}_{date_tag}.json"
     envelope = {
-        "schema_version": "0.1.0",
+        "schema_version": "0.2.0",
         "provenance": "live-public-api-snapshot",
         "snapshot_date": date_tag,
         "fetched_at_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),

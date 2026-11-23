@@ -1,28 +1,37 @@
-# HANDOFF — nyc-commute-value-atlas
+# HANDOFF — NYC Commute & Value Atlas (v0.2)
 
-**Status:** v0.1 complete and fixture-proven (`2026-11-22`).
+- **Repository:** `SamuelJWebber/nyc-commute-value-atlas` (branch `main`)
+- **Snapshot:** `data/fixtures/nyc_neighborhoods_benchmark.json` (`Fixture-proven v0.2 benchmark snapshot`, dated `2026-11-23`, 24 NYC neighborhoods across 4 boroughs)
+- **Built Dashboard:** `docs/index.html` (zero external CDNs, verified byte-for-byte against `build_dashboard()`)
 
-## What Is Built
+## What Shipped in v0.2
 
-- **`data/fixtures/nyc_neighborhoods_benchmark.json`** — Dated (`2026-11-22`) 24-neighborhood cross-sectional benchmark fixture spanning Manhattan (6), Brooklyn (7), Queens (6), and the Bronx (5), explicitly badged `"Fixture-proven v0.1 benchmark snapshot"`.
-- **`src/nyc_atlas/scoring.py`** — Pure stdlib Python 3.12 normalization (`0–100` cohort-anchored bounds), customizable composite livability weighting, exact closed-form OLS fair-value regression (`expected_rent = α + β · composite_score`), dollar/percent residuals, and Pareto frontier non-dominance flagging.
-- **`src/nyc_atlas/fetch.py`** — Documented Socrata (`s666-h6b7`, `ereg-mcvp`, `erm2-nwe9`) and Citi Bike GBFS (`station_information.json`, `station_status.json`) public query builders, response summarizers, honest repository `User-Agent`, and dated JSON snapshot writer (`--dry-run` supported; never called in tests).
-- **`src/nyc_atlas/render.py` -> `docs/index.html`** — Zero-CDN, responsive, light/dark-capable interactive static dashboard with live weight & max-rent sliders, borough filter pills, quick presets, pre-rendered + live-updating inline SVG scatter plot (OLS line + Pareto frontier + residual drop guides), sortable scorecard table, and explicit methodology & caveats section.
-- **`.github/workflows/ci.yml`** — Runs `pytest` on Python 3.12 and verifies `docs/index.html` matches fresh generator output.
+1. **Work-Hub Commute Time & Transfer Penalty Layer (`src/nyc_atlas/scoring.py`, fixture JSON)**
+   - Added `HubCommute(minutes, transfers)` and `hub_commutes` across all 24 neighborhoods for 4 NYC work hubs: `midtown_grand_central` (`Midtown / Grand Central`), `hudson_yards_penn` (`Hudson Yards / Penn`), `fidi_fulton` (`FiDi / Fulton St`), and `downtown_brooklyn` (`Downtown Brooklyn`).
+   - Effective commute minutes apply `TRANSFER_PENALTY_MIN = 5.0` (`minutes + 5 * transfers`).
+   - Added `commute_score`, `commute_hub`, `commute_minutes`, `commute_transfers`, `effective_commute_min` to `ScoredNeighborhood`, plus `hub_commute_bounds` to `NormalizationBounds` so sub-scores remain anchored per active hub under any filter.
+   - Updated `ScoreWeights` defaults to **30% Transit / 25% Quietness / 20% Bike / 25% Commute Speed** (`0.30 / 0.25 / 0.20 / 0.25`) and added `hub` + `max_commute_min` filtering to `score_neighborhoods()` and `score_atlas()`.
 
-## Default Benchmark Findings (Fixture-Proven v0.1)
+2. **Interactive Dashboard Upgrades & CSV Export (`src/nyc_atlas/render.py`, `docs/index.html`)**
+   - Added `#select-hub` dropdown (4 work hubs), `#slider-commute` weight slider, `#slider-max-commute` effective-commute cap slider, `Fast Commute` preset, 12-column scorecard with `Commute` score bar + `Eff. Commute` transfer breakdown, and `#download-csv` (**Download Filtered CSV**) client-side RFC-4180 export.
+   - Rebuilt client JS scoring in `computeAtlas()` and `buildCsv()` with exact Python parity (`< 1e-9`), zero-weight `25%` equal fallback, and strict XSS HTML escaping.
 
-With default weights (`40% Transit / 35% Quietness / 25% Bike Access`):
-- OLS fair-value fit: `expected_rent ≈ $1,514 + $27.79 × composite_score` (`R² = 0.40`, `RMSE = $668/mo`).
-- 8 Pareto-frontier neighborhoods span all 4 boroughs from `$1,950/mo` (Fordham) through `$2,650/mo` (Sunnyside, `-$1,024/mo` fair-value residual) up to `$3,900/mo` (Long Island City) and `$4,150/mo` (Upper East Side).
+3. **Verification & Node Parity (`tests/`)**
+   - Updated `tests/test_scoring.py` and `tests/test_render.py`, adding cross-hub ranking shift tests, transfer penalty / `max_commute_min` filter tests, and automated **Node.js `vm` JS-vs-Python parity** across all 4 work hubs, custom weights, zero-weight fallback, multi-filters, and RFC-4180 CSV quoting.
 
-## Verification Evidence
+## Default Benchmark Highlights (v0.2)
 
-- **Fixture-proven:** All scoring math, OLS identities, Pareto invariants, offline fetcher parsers, HTML/SVG rendering, XSS escaping, `docs/index.html` freshness, and zero-leak checks pass via `python -m pytest`.
-- **Unverified live:** Live Socrata/GBFS HTTP pulls in `src/nyc_atlas/fetch.py` are intentionally excluded from automated tests; run `PYTHONPATH=src python -m nyc_atlas.fetch --out-dir data/snapshots` manually to capture a live snapshot.
+- **Midtown / Grand Central:** OLS `ŷ = $1,128 + 34.8·score` (`R² = 0.57`, `RMSE = $566`), #1 Composite `Long Island City` (`92.01`, `13m eff`), #1 Bargain `Sunnyside` (`-$1,203/mo`), 7 Pareto picks.
+- **FiDi / Fulton St:** `Upper East Side` (`87.55`, `22m eff`) takes #1 Composite (`R² = 0.68`, `RMSE = $486`), 9 Pareto picks.
+- **Downtown Brooklyn:** `Sunset Park` becomes #1 Bargain (`-$889/mo`, `+27.0%` value surplus), 8 Pareto picks.
 
-## Next Steps (v0.2 Candidates)
+## Verification Run Before Handoff
 
-1. Add an NTA-2020 polygon-to-station spatial join so live `fetch.py` snapshots map directly into neighborhood-level `NeighborhoodRecord` rows (upgrading provenance from fixture-proven to live-snapshot).
-2. Add a GitHub Pages deployment workflow once Pages is enabled on `docs/` in repository settings.
-3. Incorporate optional public MTA peak-headway / bus-reliability metrics for transit-desert outer-borough neighborhoods.
+- `python -m pytest -v`: **22 passed** (offline, `~0.5s`; includes `test_no_leaks.py` and Node JS parity).
+- `PYTHONPATH=src python -m nyc_atlas.render`: regenerated `docs/index.html` cleanly; matches `test_committed_docs_index_html_matches_fresh_build`.
+- `PYTHONPATH=src python -m nyc_atlas.fetch --dry-run`: clean offline query inspection.
+
+## Next Steps (v0.3 Candidates)
+
+- Populate `data/snapshots/` from live `nyc_atlas.fetch` runs once a scheduled workflow is desired, keeping `data/fixtures/nyc_neighborhoods_benchmark.json` as the offline CI anchor.
+- Add optional per-hub transfer-penalty override (`+0` to `+10 min/transfer`) in the workbench UI if user preference customization is requested.

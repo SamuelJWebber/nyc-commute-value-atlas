@@ -8,9 +8,12 @@ from pathlib import Path
 import pytest
 
 from nyc_atlas.scoring import (
+    DEFAULT_HUB,
+    TRANSFER_PENALTY_MIN,
+    WORK_HUBS,
+    HubCommute,
     NeighborhoodRecord,
     ScoreWeights,
-    compute_bounds,
     compute_pareto_flags,
     compute_subscores,
     fit_fair_value_ols,
@@ -33,13 +36,15 @@ def _make_record(
     bike_avail: float = 85.0,
     bike_dens: float = 15.0,
     rent: float = 3000.0,
+    midtown: int = 22,
+    hub_commutes: dict[str, HubCommute] | None = None,
 ) -> NeighborhoodRecord:
     return NeighborhoodRecord(
         id=rec_id,
         name=rec_id.replace("-", " ").title(),
         borough=borough,
         subway_lines=("7",),
-        midtown_commute_min=22,
+        midtown_commute_min=midtown,
         mta_wait_assessment_pct=wait,
         mta_incidents_per_10k=incidents,
         nyc311_noise_per_1k=complaints * 0.5,
@@ -49,6 +54,7 @@ def _make_record(
         citibike_dock_avail_pct=bike_avail,
         citibike_stations_per_sqkm=bike_dens,
         median_asking_rent_usd=rent,
+        hub_commutes=hub_commutes or {},
     )
 
 
@@ -65,18 +71,20 @@ def test_min_max_scale_bounds_inversion_and_degenerate() -> None:
 
 
 def test_score_weights_validation_and_normalization() -> None:
-    w_t, w_s, w_b = ScoreWeights(40, 35, 25).normalized()
-    assert math.isclose(w_t + w_s + w_b, 1.0, abs_tol=1e-12)
-    assert w_t == pytest.approx(0.40)
-    assert w_s == pytest.approx(0.35)
-    assert w_b == pytest.approx(0.25)
+    w_t, w_s, w_b, w_c = ScoreWeights(30, 25, 20, 25).normalized()
+    assert math.isclose(w_t + w_s + w_b + w_c, 1.0, abs_tol=1e-12)
+    assert w_t == pytest.approx(0.30)
+    assert w_s == pytest.approx(0.25)
+    assert w_b == pytest.approx(0.20)
+    assert w_c == pytest.approx(0.25)
+    assert ScoreWeights().normalized() == pytest.approx((0.30, 0.25, 0.20, 0.25))
 
     with pytest.raises(ValueError, match="non-negative"):
-        ScoreWeights(-1, 50, 50).normalized()
+        ScoreWeights(-1, 50, 25, 25).normalized()
     with pytest.raises(ValueError, match="strictly positive"):
-        ScoreWeights(0, 0, 0).normalized()
+        ScoreWeights(0, 0, 0, 0).normalized()
     with pytest.raises(ValueError, match="finite"):
-        ScoreWeights(float("nan"), 1, 1).normalized()
+        ScoreWeights(float("nan"), 1, 1, 1).normalized()
 
 
 def test_fit_fair_value_ols_exact_line_and_normal_equations() -> None:
@@ -130,45 +138,162 @@ def test_compute_pareto_flags_dominance_and_ties() -> None:
 
 def test_single_dimension_weights_and_anchored_filter_bounds() -> None:
     records = [
-        _make_record("a", borough="Queens", wait=86.0, incidents=3.0, complaints=60.0, bike_avail=80.0, bike_dens=15.0, rent=2600.0),
-        _make_record("b", borough="Manhattan", wait=80.0, incidents=6.0, complaints=110.0, bike_avail=95.0, bike_dens=40.0, rent=4800.0),
-        _make_record("c", borough="Bronx", wait=76.0, incidents=8.0, complaints=50.0, bike_avail=20.0, bike_dens=2.0, rent=2100.0),
+        _make_record(
+            "a",
+            borough="Queens",
+            wait=86.0,
+            incidents=3.0,
+            complaints=60.0,
+            bike_avail=80.0,
+            bike_dens=15.0,
+            rent=2600.0,
+            midtown=15,
+            hub_commutes={
+                "midtown_grand_central": HubCommute(15, 0),
+                "hudson_yards_penn": HubCommute(20, 1),
+                "fidi_fulton": HubCommute(25, 1),
+                "downtown_brooklyn": HubCommute(28, 1),
+            },
+        ),
+        _make_record(
+            "b",
+            borough="Manhattan",
+            wait=80.0,
+            incidents=6.0,
+            complaints=110.0,
+            bike_avail=95.0,
+            bike_dens=40.0,
+            rent=4800.0,
+            midtown=10,
+            hub_commutes={
+                "midtown_grand_central": HubCommute(10, 0),
+                "hudson_yards_penn": HubCommute(12, 0),
+                "fidi_fulton": HubCommute(16, 0),
+                "downtown_brooklyn": HubCommute(24, 0),
+            },
+        ),
+        _make_record(
+            "c",
+            borough="Bronx",
+            wait=76.0,
+            incidents=8.0,
+            complaints=50.0,
+            bike_avail=20.0,
+            bike_dens=2.0,
+            rent=2100.0,
+            midtown=32,
+            hub_commutes={
+                "midtown_grand_central": HubCommute(32, 1),
+                "hudson_yards_penn": HubCommute(35, 1),
+                "fidi_fulton": HubCommute(42, 0),
+                "downtown_brooklyn": HubCommute(50, 1),
+            },
+        ),
     ]
-    full_scored, _, full_bounds = score_neighborhoods(records, ScoreWeights(1, 0, 0))
+    full_scored, _, full_bounds = score_neighborhoods(records, ScoreWeights(1, 0, 0, 0))
     for item in full_scored:
         assert item.composite_score == pytest.approx(item.transit_score, abs=1e-12)
 
-    quiet_scored, _, _ = score_neighborhoods(records, ScoreWeights(0, 1, 0))
+    quiet_scored, _, _ = score_neighborhoods(records, ScoreWeights(0, 1, 0, 0))
     for item in quiet_scored:
         assert item.composite_score == pytest.approx(item.street_score, abs=1e-12)
 
-    bike_scored, _, _ = score_neighborhoods(records, ScoreWeights(0, 0, 1))
+    bike_scored, _, _ = score_neighborhoods(records, ScoreWeights(0, 0, 1, 0))
     for item in bike_scored:
         assert item.composite_score == pytest.approx(item.bike_score, abs=1e-12)
+
+    commute_scored, _, _ = score_neighborhoods(records, ScoreWeights(0, 0, 0, 1))
+    for item in commute_scored:
+        assert item.composite_score == pytest.approx(item.commute_score, abs=1e-12)
 
     # Filtering out Manhattan ($4,800) must keep Queens's and Bronx's sub-scores anchored
     # to the full cohort bounds, while refitting OLS over the 2 remaining records.
     filtered_scored, filtered_reg, filtered_bounds = score_neighborhoods(
-        records, ScoreWeights(40, 35, 25), max_rent_usd=3000.0
+        records, ScoreWeights(30, 25, 20, 25), max_rent_usd=3000.0
     )
     assert filtered_bounds == full_bounds
     assert len(filtered_scored) == 2
     assert filtered_reg.n == 2
-    by_id_full = {s.record.id: compute_subscores(s.record, full_bounds) for s in full_scored}
+    by_id_full = {
+        s.record.id: compute_subscores(s.record, full_bounds, hub=DEFAULT_HUB)
+        for s in full_scored
+    }
     for item in filtered_scored:
         expected_sub = by_id_full[item.record.id]
         assert item.transit_score == pytest.approx(expected_sub[0], abs=1e-12)
         assert item.street_score == pytest.approx(expected_sub[1], abs=1e-12)
         assert item.bike_score == pytest.approx(expected_sub[2], abs=1e-12)
+        assert item.commute_score == pytest.approx(expected_sub[3], abs=1e-12)
 
     empty_scored, empty_reg, _ = score_neighborhoods(records, max_rent_usd=500.0)
     assert empty_scored == []
     assert empty_reg.n == 0
 
 
+def test_hub_commute_transfer_penalty_and_max_commute_filter() -> None:
+    direct = _make_record(
+        "direct-22",
+        rent=2900.0,
+        midtown=22,
+        hub_commutes={
+            hub: HubCommute(22, 0) for hub in WORK_HUBS
+        },
+    )
+    double_xfer = _make_record(
+        "xfer-18",
+        rent=2900.0,
+        midtown=18,
+        hub_commutes={
+            hub: HubCommute(18, 2) for hub in WORK_HUBS
+        },
+    )
+    # Effective minutes: direct-22 = 22 + 5*0 = 22m; xfer-18 = 18 + 5*2 = 28m
+    assert direct.effective_commute_min(DEFAULT_HUB) == pytest.approx(22.0)
+    assert double_xfer.effective_commute_min(DEFAULT_HUB) == pytest.approx(18.0 + 2 * TRANSFER_PENALTY_MIN)
+
+    scored, _, _ = score_neighborhoods([direct, double_xfer], ScoreWeights(0, 0, 0, 1))
+    by_id = {s.record.id: s for s in scored}
+    assert by_id["direct-22"].commute_score == pytest.approx(100.0)
+    assert by_id["xfer-18"].commute_score == pytest.approx(0.0)
+    assert scored[0].record.id == "direct-22"
+
+    capped, _, _ = score_neighborhoods([direct, double_xfer], max_commute_min=25.0)
+    assert [s.record.id for s in capped] == ["direct-22"]
+
+    with pytest.raises(ValueError, match="Unknown work hub"):
+        score_neighborhoods([direct], hub="staten_island_ferry")
+    with pytest.raises(ValueError, match="non-negative"):
+        HubCommute.from_dict({"minutes": -5, "transfers": 0})
+
+
+def test_work_hub_switching_shifts_rankings_across_real_benchmark() -> None:
+    midtown = score_atlas(FIXTURE_PATH, hub="midtown_grand_central")
+    fidi = score_atlas(FIXTURE_PATH, hub="fidi_fulton")
+    bk = score_atlas(FIXTURE_PATH, hub="downtown_brooklyn")
+
+    assert midtown.hub_label == "Midtown / Grand Central"
+    assert fidi.hub_label == "FiDi / Fulton St"
+    assert bk.hub_label == "Downtown Brooklyn"
+
+    # Work-hub commute changes genuinely reorder top candidates and best-value picks.
+    assert midtown.scored[0].record.id != fidi.scored[0].record.id
+    bk_best_val = min(bk.scored, key=lambda s: s.value_rank)
+    mid_best_val = min(midtown.scored, key=lambda s: s.value_rank)
+    assert bk_best_val.record.id == "sunset-park"
+    assert bk_best_val.record.id != mid_best_val.record.id
+
+    sunset_bk = next(s for s in bk.scored if s.record.id == "sunset-park")
+    sunset_mid = next(s for s in midtown.scored if s.record.id == "sunset-park")
+    assert sunset_bk.effective_commute_min < sunset_mid.effective_commute_min
+    assert sunset_bk.commute_score > sunset_mid.commute_score
+
+
 def test_benchmark_fixture_integrity_and_pareto_invariants() -> None:
     payload, records = load_benchmark(FIXTURE_PATH)
-    assert payload["provenance_badge"] == "Fixture-proven v0.1 benchmark snapshot"
+    assert payload["schema_version"] == "0.2.0"
+    assert payload["provenance_badge"] == "Fixture-proven v0.2 benchmark snapshot"
+    assert payload["transfer_penalty_min"] == 5
+    assert [h["id"] for h in payload["work_hubs"]] == list(WORK_HUBS)
     assert len(records) >= 20
     boroughs = {r.borough for r in records}
     assert boroughs == {"Manhattan", "Brooklyn", "Queens", "Bronx"}
@@ -180,6 +305,8 @@ def test_benchmark_fixture_integrity_and_pareto_invariants() -> None:
         assert 0.0 <= rec.mta_wait_assessment_pct <= 100.0
         assert 0.0 <= rec.citibike_dock_avail_pct <= 100.0
         assert rec.median_asking_rent_usd > 0.0
+        assert set(rec.hub_commutes.keys()) == set(WORK_HUBS)
+        assert rec.hub_commutes["midtown_grand_central"].minutes == rec.midtown_commute_min
 
     atlas = score_atlas(FIXTURE_PATH)
     assert len(atlas.scored) == len(records)

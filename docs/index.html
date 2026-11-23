@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Interactive NYC neighborhood commute reliability, 311 street quietness, Citi Bike dock access, and 1BR asking-rent fair-value atlas.">
-<title>NYC Commute &amp; Value Atlas · Transit, Street Quality, Bike Access vs Rent</title>
+<meta name="description" content="Interactive NYC neighborhood commute time & transfer penalties across 4 work hubs, transit reliability, 311 street quietness, Citi Bike access, and 1BR asking-rent fair-value atlas.">
+<title>NYC Commute &amp; Value Atlas · 4-Hub Commutes, Livability &amp; Rent Fair Value</title>
 <style>
   :root {
     color-scheme: light;
@@ -238,6 +238,41 @@
     cursor: pointer;
     margin: 2px 0;
   }
+  select.hub-select {
+    width: 100%;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 560;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  select.hub-select:hover, select.hub-select:focus {
+    border-color: var(--accent);
+    outline: none;
+  }
+  .table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .action-btn {
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 5px 11px;
+    cursor: pointer;
+    transition: filter 0.12s;
+  }
+  .action-btn:hover { filter: brightness(1.08); }
   .preset-row, .borough-row {
     display: flex;
     flex-wrap: wrap;
@@ -534,15 +569,15 @@
   <header class="mast">
     <div class="mast-top">
       <div class="badge-row">
-        <span class="prov-badge"><span class="prov-dot"></span>Fixture-proven v0.1 benchmark snapshot</span>
-        <span class="meta-pill">Snapshot 2026-11-22</span>
+        <span class="prov-badge"><span class="prov-dot"></span>Fixture-proven v0.2 benchmark snapshot</span>
+        <span class="meta-pill">Snapshot 2026-11-23</span>
         <span class="meta-pill">24 neighborhoods · 4 boroughs</span>
       </div>
       <button id="theme-toggle" class="theme-btn" type="button">Toggle theme</button>
     </div>
     <h1>NYC Commute &amp; Value Atlas</h1>
     <p class="lead">
-      Where does New York City asking rent track day-to-day transit reliability, street quietness, and bike-share access — and which neighborhoods sit on the Pareto best-value frontier? Drag the priority weights below to re-score, refit the OLS fair-value rent curve, and recompute the frontier live in your browser.
+      Where does New York City asking rent track day-to-day transit reliability, street quietness, bike-share access, and commute speed to your work hub — and which neighborhoods sit on the Pareto best-value frontier? Pick a work hub, drag weights or commute ceilings below to re-score, refit the OLS fair-value rent curve, and recompute the frontier live in your browser.
     </p>
   </header>
 
@@ -550,7 +585,7 @@
     <div class="kpi">
       <div class="kpi-label">Active Cohort</div>
       <div class="kpi-val" id="kpi-count">24 / 24</div>
-      <div class="kpi-sub" id="kpi-weights">Weights: 40% / 35% / 25%</div>
+      <div class="kpi-sub" id="kpi-weights">Weights: 30% / 25% / 20% / 25% · Midtown / Grand Central</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Median 1BR Asking Rent</div>
@@ -559,50 +594,70 @@
     </div>
     <div class="kpi">
       <div class="kpi-label">Fair-Value OLS Slope</div>
-      <div class="kpi-val" id="kpi-slope">+$28/pt</div>
-      <div class="kpi-sub" id="kpi-r2">R² = 0.40 · RMSE $668</div>
+      <div class="kpi-val" id="kpi-slope">+$35/pt</div>
+      <div class="kpi-sub" id="kpi-r2">R² = 0.57 · RMSE $566</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Pareto Frontier</div>
-      <div class="kpi-val" id="kpi-pareto-count">8 neighborhoods</div>
-      <div class="kpi-sub" id="kpi-bargain">Top bargain: Sunnyside (-$1,024/mo)</div>
+      <div class="kpi-val" id="kpi-pareto-count">7 neighborhoods</div>
+      <div class="kpi-sub" id="kpi-bargain">Top bargain: Sunnyside (-$1,203/mo)</div>
     </div>
   </section>
 
   <section class="workbench" aria-label="Interactive scoring workbench">
     <aside class="panel">
       <h2>Priority Weights &amp; Filters</h2>
-      <p class="panel-sub">Sub-scores stay anchored to the full 24-neighborhood cohort; OLS fair value and Pareto frontier refit live.</p>
+      <p class="panel-sub">Sub-scores stay anchored to the full 24-neighborhood cohort per work hub; OLS fair value and Pareto frontier refit live.</p>
 
       <div id="weight-warn" class="weight-warn" role="alert">
-        All weights are zero — falling back to equal 33% / 33% / 33% weighting.
+        All weights are zero — falling back to equal 25% / 25% / 25% / 25% weighting.
+      </div>
+
+      <div class="control-group">
+        <div class="control-head">
+          <label for="select-hub">Work Hub</label>
+          <span class="control-val" id="val-hub-penalty">+5m / xfer</span>
+        </div>
+        <select id="select-hub" class="hub-select" aria-label="Target NYC work hub">
+          <option value="midtown_grand_central" selected>Midtown / Grand Central</option><option value="hudson_yards_penn">Hudson Yards / Penn</option><option value="fidi_fulton">FiDi / Fulton St</option><option value="downtown_brooklyn">Downtown Brooklyn</option>
+        </select>
+        <div class="control-hint">Recomputes transfer-adjusted commute speed (minutes + 5m per transfer)</div>
       </div>
 
       <div class="control-group">
         <div class="control-head">
           <label for="slider-transit">Transit Reliability</label>
-          <span class="control-val" id="val-transit">40%</span>
+          <span class="control-val" id="val-transit">30%</span>
         </div>
-        <input id="slider-transit" type="range" min="0" max="100" step="1" value="40">
+        <input id="slider-transit" type="range" min="0" max="100" step="1" value="30">
         <div class="control-hint">MTA wait assessment (60%) + inverse major incidents (40%)</div>
       </div>
 
       <div class="control-group">
         <div class="control-head">
           <label for="slider-street">Street Quietness</label>
-          <span class="control-val" id="val-street">35%</span>
+          <span class="control-val" id="val-street">25%</span>
         </div>
-        <input id="slider-street" type="range" min="0" max="100" step="1" value="35">
+        <input id="slider-street" type="range" min="0" max="100" step="1" value="25">
         <div class="control-hint">Inverse NYC 311 noise, heat/hot-water &amp; construction / 1k</div>
       </div>
 
       <div class="control-group">
         <div class="control-head">
           <label for="slider-bike">Bike Access</label>
-          <span class="control-val" id="val-bike">25%</span>
+          <span class="control-val" id="val-bike">20%</span>
         </div>
-        <input id="slider-bike" type="range" min="0" max="100" step="1" value="25">
+        <input id="slider-bike" type="range" min="0" max="100" step="1" value="20">
         <div class="control-hint">Citi Bike balanced-dock uptime (65%) + stations/km² (35%)</div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-head">
+          <label for="slider-commute">Commute Speed</label>
+          <span class="control-val" id="val-commute">25%</span>
+        </div>
+        <input id="slider-commute" type="range" min="0" max="100" step="1" value="25">
+        <div class="control-hint">Inverse effective commute (raw minutes + 5m/transfer) to active hub</div>
       </div>
 
       <hr class="divider">
@@ -614,6 +669,15 @@
         </div>
         <input id="slider-max-rent" type="range" min="1950" max="4850" step="50" value="4850">
         <div class="control-hint">Filter cohort ceiling to find best value inside your budget</div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-head">
+          <label for="slider-max-commute">Max Effective Commute</label>
+          <span class="control-val" id="val-max-commute">65m eff.</span>
+        </div>
+        <input id="slider-max-commute" type="range" min="5" max="65" step="1" value="65">
+        <div class="control-hint">Caps transit minutes + 5m per transfer to selected hub</div>
       </div>
 
       <div class="control-group">
@@ -633,6 +697,7 @@
         <div class="control-head"><span>Quick Presets</span></div>
         <div class="preset-row" id="preset-buttons">
           <button type="button" class="chip-btn" data-preset="balanced">Balanced</button>
+          <button type="button" class="chip-btn" data-preset="commute">Fast Commute</button>
           <button type="button" class="chip-btn" data-preset="subway">Subway First</button>
           <button type="button" class="chip-btn" data-preset="quiet">Quiet Streets</button>
           <button type="button" class="chip-btn" data-preset="bike">Bike Rider</button>
@@ -646,7 +711,7 @@
         <div>
           <h2>Median 1BR Asking Rent vs Composite Livability Score</h2>
           <p class="panel-sub" id="ols-caption">
-            OLS fair-value line: ŷ = $1,514 + 27.8 × score (R² = 0.40). Points below the line trade at a discount to livability.
+            OLS fair-value line: ŷ = $1,128 + 34.8 × score (R² = 0.57). Points below the line trade at a discount to livability.
           </p>
         </div>
       </div>
@@ -677,127 +742,123 @@
 <line x1="74" y1="34.0" x2="786" y2="34.0" class="grid-line" />
 <text x="64" y="38.0" text-anchor="end" class="axis-tick">$5,500</text>
 <line x1="74.0" y1="34" x2="74.0" y2="404" class="grid-line" />
-<text x="74.0" y="424" text-anchor="middle" class="axis-tick">0</text>
-<line x1="145.2" y1="34" x2="145.2" y2="404" class="grid-line" />
-<text x="145.2" y="424" text-anchor="middle" class="axis-tick">10</text>
-<line x1="216.4" y1="34" x2="216.4" y2="404" class="grid-line" />
-<text x="216.4" y="424" text-anchor="middle" class="axis-tick">20</text>
-<line x1="287.6" y1="34" x2="287.6" y2="404" class="grid-line" />
-<text x="287.6" y="424" text-anchor="middle" class="axis-tick">30</text>
-<line x1="358.8" y1="34" x2="358.8" y2="404" class="grid-line" />
-<text x="358.8" y="424" text-anchor="middle" class="axis-tick">40</text>
-<line x1="430.0" y1="34" x2="430.0" y2="404" class="grid-line" />
-<text x="430.0" y="424" text-anchor="middle" class="axis-tick">50</text>
-<line x1="501.2" y1="34" x2="501.2" y2="404" class="grid-line" />
-<text x="501.2" y="424" text-anchor="middle" class="axis-tick">60</text>
-<line x1="572.4" y1="34" x2="572.4" y2="404" class="grid-line" />
-<text x="572.4" y="424" text-anchor="middle" class="axis-tick">70</text>
-<line x1="643.6" y1="34" x2="643.6" y2="404" class="grid-line" />
-<text x="643.6" y="424" text-anchor="middle" class="axis-tick">80</text>
-<line x1="714.8" y1="34" x2="714.8" y2="404" class="grid-line" />
-<text x="714.8" y="424" text-anchor="middle" class="axis-tick">90</text>
+<text x="74.0" y="424" text-anchor="middle" class="axis-tick">10</text>
+<line x1="153.1" y1="34" x2="153.1" y2="404" class="grid-line" />
+<text x="153.1" y="424" text-anchor="middle" class="axis-tick">20</text>
+<line x1="232.2" y1="34" x2="232.2" y2="404" class="grid-line" />
+<text x="232.2" y="424" text-anchor="middle" class="axis-tick">30</text>
+<line x1="311.3" y1="34" x2="311.3" y2="404" class="grid-line" />
+<text x="311.3" y="424" text-anchor="middle" class="axis-tick">40</text>
+<line x1="390.4" y1="34" x2="390.4" y2="404" class="grid-line" />
+<text x="390.4" y="424" text-anchor="middle" class="axis-tick">50</text>
+<line x1="469.6" y1="34" x2="469.6" y2="404" class="grid-line" />
+<text x="469.6" y="424" text-anchor="middle" class="axis-tick">60</text>
+<line x1="548.7" y1="34" x2="548.7" y2="404" class="grid-line" />
+<text x="548.7" y="424" text-anchor="middle" class="axis-tick">70</text>
+<line x1="627.8" y1="34" x2="627.8" y2="404" class="grid-line" />
+<text x="627.8" y="424" text-anchor="middle" class="axis-tick">80</text>
+<line x1="706.9" y1="34" x2="706.9" y2="404" class="grid-line" />
+<text x="706.9" y="424" text-anchor="middle" class="axis-tick">90</text>
 <line x1="786.0" y1="34" x2="786.0" y2="404" class="grid-line" />
 <text x="786.0" y="424" text-anchor="middle" class="axis-tick">100</text>
 <text x="86" y="54" class="zone-label zone-premium">ABOVE FAIR VALUE · RENT PREMIUM</text>
 <text x="774" y="392" text-anchor="end" class="zone-label zone-value">BELOW FAIR VALUE · UNDERVALUED</text>
-<line class="ols-line" x1="74.0" y1="402.7" x2="786.0" y2="145.6" />
-<polyline class="pareto-line" points="173.7,362.4 386.2,353.1 459.5,325.4 467.8,320.8 531.1,311.5 627.2,297.6 709.3,182.0 713.6,158.9" />
-<line class="residual-guide" x1="173.7" y1="362.4" x2="173.7" y2="366.7" />
-<line class="residual-guide" x1="386.2" y1="353.1" x2="386.2" y2="289.9" />
-<line class="residual-guide" x1="459.5" y1="325.4" x2="459.5" y2="263.5" />
-<line class="residual-guide" x1="467.8" y1="320.8" x2="467.8" y2="260.5" />
-<line class="residual-guide" x1="531.1" y1="311.5" x2="531.1" y2="237.6" />
-<line class="residual-guide" x1="627.2" y1="297.6" x2="627.2" y2="202.9" />
-<line class="residual-guide" x1="709.3" y1="182.0" x2="709.3" y2="173.3" />
-<line class="residual-guide" x1="713.6" y1="158.9" x2="713.6" y2="171.7" />
-<g class="point-node is-pareto" data-id="upper-east-side" tabindex="0" role="button" aria-label="Upper East Side (Manhattan): composite 89.8, rent $4,150, residual +$139">
-<circle cx="713.6" cy="158.9" r="11.4" class="pareto-ring" />
-<circle cx="713.6" cy="158.9" r="7.2" fill="#234b7a" class="point-dot" />
-<text x="702.6" y="149.9" text-anchor="end" class="point-label pareto-label">Upper East Side</text>
+<line class="ols-line" x1="79.5" y1="404.0" x2="786.0" y2="116.6" />
+<polyline class="pareto-line" points="165.9,362.4 278.9,353.1 323.2,325.4 377.1,320.8 503.2,311.5 614.7,297.6 722.8,182.0" />
+<line class="residual-guide" x1="165.9" y1="362.4" x2="165.9" y2="368.9" />
+<line class="residual-guide" x1="278.9" y1="353.1" x2="278.9" y2="322.9" />
+<line class="residual-guide" x1="323.2" y1="325.4" x2="323.2" y2="304.9" />
+<line class="residual-guide" x1="377.1" y1="320.8" x2="377.1" y2="283.0" />
+<line class="residual-guide" x1="503.2" y1="311.5" x2="503.2" y2="231.7" />
+<line class="residual-guide" x1="614.7" y1="297.6" x2="614.7" y2="186.3" />
+<line class="residual-guide" x1="722.8" y1="182.0" x2="722.8" y2="142.3" />
+<g class="point-node is-pareto" data-id="long-island-city" tabindex="0" role="button" aria-label="Long Island City (Queens): composite 92.0, rent $3,900, residual -$429">
+<circle cx="722.8" cy="182.0" r="11.4" class="pareto-ring" />
+<circle cx="722.8" cy="182.0" r="7.2" fill="#c47a1c" class="point-dot" />
+<text x="711.8" y="173.0" text-anchor="end" class="point-label pareto-label">Long Island City</text>
 </g>
-<g class="point-node is-pareto" data-id="long-island-city" tabindex="0" role="button" aria-label="Long Island City (Queens): composite 89.2, rent $3,900, residual -$94">
-<circle cx="709.3" cy="182.0" r="11.4" class="pareto-ring" />
-<circle cx="709.3" cy="182.0" r="7.2" fill="#c47a1c" class="point-dot" />
-<text x="698.3" y="173.0" text-anchor="end" class="point-label pareto-label">Long Island City</text>
+<g class="point-node" data-id="upper-east-side" tabindex="0" role="button" aria-label="Upper East Side (Manhattan): composite 89.6, rent $4,150, residual -$96">
+<circle cx="704.1" cy="158.9" r="5.6" fill="#234b7a" class="point-dot" />
+<text x="693.1" y="149.9" text-anchor="end" class="point-label">Upper East Side</text>
 </g>
-<g class="point-node is-pareto" data-id="sunnyside" tabindex="0" role="button" aria-label="Sunnyside (Queens): composite 77.7, rent $2,650, residual -$1,024">
-<circle cx="627.2" cy="297.6" r="11.4" class="pareto-ring" />
-<circle cx="627.2" cy="297.6" r="7.2" fill="#c47a1c" class="point-dot" />
-<text x="638.2" y="288.6" text-anchor="start" class="point-label pareto-label">Sunnyside</text>
+<g class="point-node is-pareto" data-id="sunnyside" tabindex="0" role="button" aria-label="Sunnyside (Queens): composite 78.3, rent $2,650, residual -$1,203">
+<circle cx="614.7" cy="297.6" r="11.4" class="pareto-ring" />
+<circle cx="614.7" cy="297.6" r="7.2" fill="#c47a1c" class="point-dot" />
+<text x="625.7" y="288.6" text-anchor="start" class="point-label pareto-label">Sunnyside</text>
 </g>
-<g class="point-node" data-id="ridgewood" tabindex="0" role="button" aria-label="Ridgewood (Queens): composite 76.0, rent $2,850, residual -$777">
-<circle cx="615.3" cy="279.1" r="5.6" fill="#c47a1c" class="point-dot" />
-<text x="626.3" y="270.1" text-anchor="start" class="point-label">Ridgewood</text>
+<g class="point-node" data-id="upper-west-side" tabindex="0" role="button" aria-label="Upper West Side (Manhattan): composite 75.1, rent $4,450, residual +$711">
+<circle cx="588.8" cy="131.1" r="5.6" fill="#234b7a" class="point-dot" />
 </g>
-<g class="point-node" data-id="upper-west-side" tabindex="0" role="button" aria-label="Upper West Side (Manhattan): composite 75.8, rent $4,450, residual +$830">
-<circle cx="613.5" cy="131.1" r="5.6" fill="#234b7a" class="point-dot" />
+<g class="point-node" data-id="williamsburg" tabindex="0" role="button" aria-label="Williamsburg (Brooklyn): composite 71.9, rent $4,400, residual +$772">
+<circle cx="563.4" cy="135.8" r="5.6" fill="#176b53" class="point-dot" />
 </g>
-<g class="point-node" data-id="park-slope" tabindex="0" role="button" aria-label="Park Slope (Brooklyn): composite 75.1, rent $3,950, residual +$349">
-<circle cx="608.6" cy="177.4" r="5.6" fill="#176b53" class="point-dot" />
+<g class="point-node" data-id="fort-greene" tabindex="0" role="button" aria-label="Fort Greene (Brooklyn): composite 71.0, rent $3,850, residual +$253">
+<circle cx="556.4" cy="186.6" r="5.6" fill="#176b53" class="point-dot" />
 </g>
-<g class="point-node" data-id="williamsburg" tabindex="0" role="button" aria-label="Williamsburg (Brooklyn): composite 71.7, rent $4,400, residual +$892">
-<circle cx="584.7" cy="135.8" r="5.6" fill="#176b53" class="point-dot" />
+<g class="point-node" data-id="chelsea" tabindex="0" role="button" aria-label="Chelsea (Manhattan): composite 69.5, rent $4,850, residual +$1,305">
+<circle cx="544.6" cy="94.1" r="5.6" fill="#234b7a" class="point-dot" />
 </g>
-<g class="point-node" data-id="fort-greene" tabindex="0" role="button" aria-label="Fort Greene (Brooklyn): composite 69.3, rent $3,850, residual +$410">
-<circle cx="567.4" cy="186.6" r="5.6" fill="#176b53" class="point-dot" />
+<g class="point-node" data-id="east-village" tabindex="0" role="button" aria-label="East Village (Manhattan): composite 68.1, rent $4,350, residual +$855">
+<circle cx="533.3" cy="140.4" r="5.6" fill="#234b7a" class="point-dot" />
 </g>
-<g class="point-node" data-id="forest-hills" tabindex="0" role="button" aria-label="Forest Hills (Queens): composite 68.7, rent $2,750, residual -$674">
-<circle cx="563.1" cy="288.4" r="5.6" fill="#c47a1c" class="point-dot" />
+<g class="point-node" data-id="park-slope" tabindex="0" role="button" aria-label="Park Slope (Brooklyn): composite 68.0, rent $3,950, residual +$455">
+<circle cx="533.1" cy="177.4" r="5.6" fill="#176b53" class="point-dot" />
 </g>
-<g class="point-node" data-id="astoria" tabindex="0" role="button" aria-label="Astoria (Queens): composite 65.6, rent $2,900, residual -$438">
-<circle cx="541.1" cy="274.5" r="5.6" fill="#c47a1c" class="point-dot" />
+<g class="point-node" data-id="ridgewood" tabindex="0" role="button" aria-label="Ridgewood (Queens): composite 66.1, rent $2,850, residual -$576">
+<circle cx="517.6" cy="279.1" r="5.6" fill="#c47a1c" class="point-dot" />
+<text x="528.6" y="270.1" text-anchor="start" class="point-label">Ridgewood</text>
 </g>
-<g class="point-node is-pareto" data-id="jackson-heights" tabindex="0" role="button" aria-label="Jackson Heights (Queens): composite 64.2, rent $2,500, residual -$799">
-<circle cx="531.1" cy="311.5" r="11.4" class="pareto-ring" />
-<circle cx="531.1" cy="311.5" r="7.2" fill="#c47a1c" class="point-dot" />
-<text x="542.1" y="302.5" text-anchor="start" class="point-label pareto-label">Jackson Heights</text>
+<g class="point-node" data-id="astoria" tabindex="0" role="button" aria-label="Astoria (Queens): composite 65.2, rent $2,900, residual -$497">
+<circle cx="510.9" cy="274.5" r="5.6" fill="#c47a1c" class="point-dot" />
 </g>
-<g class="point-node" data-id="chelsea" tabindex="0" role="button" aria-label="Chelsea (Manhattan): composite 62.0, rent $4,850, residual +$1,613">
-<circle cx="515.4" cy="94.1" r="5.6" fill="#234b7a" class="point-dot" />
+<g class="point-node is-pareto" data-id="jackson-heights" tabindex="0" role="button" aria-label="Jackson Heights (Queens): composite 64.2, rent $2,500, residual -$863">
+<circle cx="503.2" cy="311.5" r="11.4" class="pareto-ring" />
+<circle cx="503.2" cy="311.5" r="7.2" fill="#c47a1c" class="point-dot" />
+<text x="514.2" y="302.5" text-anchor="start" class="point-label pareto-label">Jackson Heights</text>
 </g>
-<g class="point-node" data-id="east-village" tabindex="0" role="button" aria-label="East Village (Manhattan): composite 58.8, rent $4,350, residual +$1,200">
-<circle cx="492.9" cy="140.4" r="5.6" fill="#234b7a" class="point-dot" />
+<g class="point-node" data-id="forest-hills" tabindex="0" role="button" aria-label="Forest Hills (Queens): composite 60.5, rent $2,750, residual -$481">
+<circle cx="473.2" cy="288.4" r="5.6" fill="#c47a1c" class="point-dot" />
 </g>
-<g class="point-node is-pareto" data-id="sunset-park" tabindex="0" role="button" aria-label="Sunset Park (Brooklyn): composite 55.3, rent $2,400, residual -$651">
-<circle cx="467.8" cy="320.8" r="11.4" class="pareto-ring" />
-<circle cx="467.8" cy="320.8" r="7.2" fill="#176b53" class="point-dot" />
-<text x="478.8" y="311.8" text-anchor="start" class="point-label pareto-label">Sunset Park</text>
+<g class="point-node" data-id="bushwick" tabindex="0" role="button" aria-label="Bushwick (Brooklyn): composite 52.5, rent $3,150, residual +$196">
+<circle cx="410.2" cy="251.4" r="5.6" fill="#176b53" class="point-dot" />
 </g>
-<g class="point-node" data-id="bushwick" tabindex="0" role="button" aria-label="Bushwick (Brooklyn): composite 54.2, rent $3,150, residual +$128">
-<circle cx="460.1" cy="251.4" r="5.6" fill="#176b53" class="point-dot" />
+<g class="point-node is-pareto" data-id="sunset-park" tabindex="0" role="button" aria-label="Sunset Park (Brooklyn): composite 48.3, rent $2,400, residual -$409">
+<circle cx="377.1" cy="320.8" r="11.4" class="pareto-ring" />
+<circle cx="377.1" cy="320.8" r="7.2" fill="#176b53" class="point-dot" />
+<text x="388.1" y="311.8" text-anchor="start" class="point-label pareto-label">Sunset Park</text>
 </g>
-<g class="point-node is-pareto" data-id="riverdale" tabindex="0" role="button" aria-label="Riverdale (Bronx): composite 54.1, rent $2,350, residual -$669">
-<circle cx="459.5" cy="325.4" r="11.4" class="pareto-ring" />
-<circle cx="459.5" cy="325.4" r="7.2" fill="#b54534" class="point-dot" />
-<text x="470.5" y="316.4" text-anchor="start" class="point-label pareto-label">Riverdale</text>
+<g class="point-node" data-id="mott-haven" tabindex="0" role="button" aria-label="Mott Haven (Bronx): composite 42.9, rent $2,550, residual -$71">
+<circle cx="334.4" cy="306.9" r="5.6" fill="#b54534" class="point-dot" />
 </g>
-<g class="point-node is-pareto" data-id="pelham-bay" tabindex="0" role="button" aria-label="Pelham Bay (Bronx): composite 43.9, rent $2,050, residual -$683">
-<circle cx="386.2" cy="353.1" r="11.4" class="pareto-ring" />
-<circle cx="386.2" cy="353.1" r="7.2" fill="#b54534" class="point-dot" />
-<text x="397.2" y="344.1" text-anchor="start" class="point-label pareto-label">Pelham Bay</text>
+<g class="point-node is-pareto" data-id="riverdale" tabindex="0" role="button" aria-label="Riverdale (Bronx): composite 41.5, rent $2,350, residual -$222">
+<circle cx="323.2" cy="325.4" r="11.4" class="pareto-ring" />
+<circle cx="323.2" cy="325.4" r="7.2" fill="#b54534" class="point-dot" />
+<text x="334.2" y="316.4" text-anchor="start" class="point-label pareto-label">Riverdale</text>
 </g>
-<g class="point-node" data-id="bay-ridge" tabindex="0" role="button" aria-label="Bay Ridge (Brooklyn): composite 43.1, rent $2,300, residual -$411">
-<circle cx="380.6" cy="330.0" r="5.6" fill="#176b53" class="point-dot" />
+<g class="point-node" data-id="central-harlem" tabindex="0" role="button" aria-label="Central Harlem (Manhattan): composite 41.2, rent $2,850, residual +$287">
+<circle cx="321.2" cy="279.1" r="5.6" fill="#234b7a" class="point-dot" />
 </g>
-<g class="point-node" data-id="washington-heights" tabindex="0" role="button" aria-label="Washington Heights (Manhattan): composite 41.0, rent $2,450, residual -$205">
-<circle cx="366.1" cy="316.1" r="5.6" fill="#234b7a" class="point-dot" />
+<g class="point-node" data-id="washington-heights" tabindex="0" role="button" aria-label="Washington Heights (Manhattan): composite 40.4, rent $2,450, residual -$83">
+<circle cx="314.4" cy="316.1" r="5.6" fill="#234b7a" class="point-dot" />
 </g>
-<g class="point-node" data-id="central-harlem" tabindex="0" role="button" aria-label="Central Harlem (Manhattan): composite 35.5, rent $2,850, residual +$350">
-<circle cx="326.5" cy="279.1" r="5.6" fill="#234b7a" class="point-dot" />
+<g class="point-node" data-id="crown-heights" tabindex="0" role="button" aria-label="Crown Heights (Brooklyn): composite 39.5, rent $2,950, residual +$447">
+<circle cx="307.6" cy="269.9" r="5.6" fill="#176b53" class="point-dot" />
 </g>
-<g class="point-node" data-id="crown-heights" tabindex="0" role="button" aria-label="Crown Heights (Brooklyn): composite 35.2, rent $2,950, residual +$457">
-<circle cx="324.8" cy="269.9" r="5.6" fill="#176b53" class="point-dot" />
+<g class="point-node is-pareto" data-id="pelham-bay" tabindex="0" role="button" aria-label="Pelham Bay (Bronx): composite 35.9, rent $2,050, residual -$327">
+<circle cx="278.9" cy="353.1" r="11.4" class="pareto-ring" />
+<circle cx="278.9" cy="353.1" r="7.2" fill="#b54534" class="point-dot" />
+<text x="289.9" y="344.1" text-anchor="start" class="point-label pareto-label">Pelham Bay</text>
 </g>
-<g class="point-node" data-id="mott-haven" tabindex="0" role="button" aria-label="Mott Haven (Bronx): composite 33.2, rent $2,550, residual +$113">
-<circle cx="310.2" cy="306.9" r="5.6" fill="#b54534" class="point-dot" />
+<g class="point-node" data-id="concourse" tabindex="0" role="button" aria-label="Concourse (Bronx): composite 34.4, rent $2,150, residual -$174">
+<circle cx="266.9" cy="343.9" r="5.6" fill="#b54534" class="point-dot" />
 </g>
-<g class="point-node" data-id="concourse" tabindex="0" role="button" aria-label="Concourse (Bronx): composite 26.5, rent $2,150, residual -$102">
-<circle cx="262.8" cy="343.9" r="5.6" fill="#b54534" class="point-dot" />
+<g class="point-node" data-id="bay-ridge" tabindex="0" role="button" aria-label="Bay Ridge (Brooklyn): composite 31.4, rent $2,300, residual +$79">
+<circle cx="243.5" cy="330.0" r="5.6" fill="#176b53" class="point-dot" />
 </g>
-<g class="point-node is-pareto" data-id="fordham" tabindex="0" role="button" aria-label="Fordham (Bronx): composite 14.0, rent $1,950, residual +$46">
-<circle cx="173.7" cy="362.4" r="11.4" class="pareto-ring" />
-<circle cx="173.7" cy="362.4" r="7.2" fill="#b54534" class="point-dot" />
-<text x="184.7" y="353.4" text-anchor="start" class="point-label pareto-label">Fordham</text>
+<g class="point-node is-pareto" data-id="fordham" tabindex="0" role="button" aria-label="Fordham (Bronx): composite 21.6, rent $1,950, residual +$70">
+<circle cx="165.9" cy="362.4" r="11.4" class="pareto-ring" />
+<circle cx="165.9" cy="362.4" r="7.2" fill="#b54534" class="point-dot" />
+<text x="176.9" y="353.4" text-anchor="start" class="point-label pareto-label">Fordham</text>
 </g>
 <text x="430.0" y="448" text-anchor="middle" class="axis-title">Composite Livability Score (0–100 · higher is better)</text>
 <text x="20" y="219.0" text-anchor="middle" transform="rotate(-90 20 219.0)" class="axis-title">Median 1BR Asking Rent ($/mo)</text>
@@ -805,7 +866,7 @@
         <div id="scatter-tooltip" class="tooltip" role="status" aria-live="polite"></div>
       </div>
       <div id="selected-detail" class="selected-detail">
-        <span><strong>Tip:</strong> Hover any dot for full metrics, or click a dot or table row to inspect its 311 complaint mix and subway lines.</span>
+        <span><strong>Tip:</strong> Hover any dot for full metrics, or click a dot or table row to inspect its commute transfers, 311 complaint mix, and subway lines.</span>
       </div>
     </div>
   </section>
@@ -813,7 +874,10 @@
   <section aria-label="Sortable neighborhood scorecard">
     <div class="section-head">
       <h2>Neighborhood Scorecard</h2>
-      <span class="meta-pill" id="table-status">Click any column header to sort · Showing 24 neighborhoods</span>
+      <div class="table-actions">
+        <span class="meta-pill" id="table-status">Click any column header to sort · Showing 24 neighborhoods</span>
+        <button type="button" id="download-csv" class="action-btn">Download Filtered CSV</button>
+      </div>
     </div>
     <div class="table-wrap">
       <table class="scorecard" id="scorecard-table">
@@ -825,38 +889,39 @@
             <th class="num sortable" data-sort="transit_score" tabindex="0">Transit</th>
             <th class="num sortable" data-sort="street_score" tabindex="0">Quietness</th>
             <th class="num sortable" data-sort="bike_score" tabindex="0">Bike</th>
+            <th class="num sortable" data-sort="commute_score" tabindex="0">Commute</th>
             <th class="num sortable" data-sort="composite_score" tabindex="0">Composite</th>
             <th class="num sortable" data-sort="median_asking_rent_usd" tabindex="0">1BR Rent</th>
             <th class="num sortable" data-sort="rent_residual_usd" tabindex="0">Fair-Value Residual</th>
-            <th class="num sortable" data-sort="midtown_commute_min" tabindex="0">Midtown</th>
+            <th class="num sortable" data-sort="effective_commute_min" tabindex="0">Eff. Commute</th>
             <th class="center sortable" data-sort="is_pareto" tabindex="0">Frontier</th>
           </tr>
         </thead>
         <tbody id="scorecard-body">
-          <tr data-id="upper-east-side" class="pareto-row"><td class="num rank-cell">1</td><td class="name-cell"><div class="nb-name">Upper East Side</div><div class="line-row"><span class="line-pill">4</span><span class="line-pill">5</span><span class="line-pill">6</span><span class="line-pill">Q</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#234b7a"></span>Manhattan</span></td><td class="num" title="Wait assessment 85.8% · 3.5 incidents/10k"><div class="bar-cell"><span>95.5</span><span class="mini-bar"><i style="width:95.5%"></i></span></div></td><td class="num" title="62.0 311 complaints/1k (noise 29.5, heat 15.5, constr 17.0)"><div class="bar-cell"><span>84.4</span><span class="mini-bar"><i style="width:84.4%"></i></span></div></td><td class="num" title="Dock uptime 91.4% · 29.2 stations/km2"><div class="bar-cell"><span>88.2</span><span class="mini-bar"><i style="width:88.2%"></i></span></div></td><td class="num comp-cell">89.8</td><td class="num rent-cell">$4,150</td><td class="num"><span class="res-pill res-bad">+$139</span><span class="res-sub">(+3.5%)</span></td><td class="num">17m</td><td class="center"><span class="pareto-badge">Best Value</span></td></tr>
-<tr data-id="long-island-city" class="pareto-row"><td class="num rank-cell">2</td><td class="name-cell"><div class="nb-name">Long Island City</div><div class="line-row"><span class="line-pill">7</span><span class="line-pill">E</span><span class="line-pill">M</span><span class="line-pill">G</span><span class="line-pill">N</span><span class="line-pill line-more">+1</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#c47a1c"></span>Queens</span></td><td class="num" title="Wait assessment 86.2% · 3.3 incidents/10k"><div class="bar-cell"><span>100.0</span><span class="mini-bar"><i style="width:100.0%"></i></span></div></td><td class="num" title="67.0 311 complaints/1k (noise 30.5, heat 10.5, constr 26.0)"><div class="bar-cell"><span>78.9</span><span class="mini-bar"><i style="width:78.9%"></i></span></div></td><td class="num" title="Dock uptime 92.2% · 26.4 stations/km2"><div class="bar-cell"><span>86.5</span><span class="mini-bar"><i style="width:86.5%"></i></span></div></td><td class="num comp-cell">89.2</td><td class="num rent-cell">$3,900</td><td class="num"><span class="res-pill res-good">-$94</span><span class="res-sub">(-2.4%)</span></td><td class="num">13m</td><td class="center"><span class="pareto-badge">Best Value</span></td></tr>
-<tr data-id="sunnyside" class="pareto-row"><td class="num rank-cell">3</td><td class="name-cell"><div class="nb-name">Sunnyside</div><div class="line-row"><span class="line-pill">7</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#c47a1c"></span>Queens</span></td><td class="num" title="Wait assessment 84.6% · 3.9 incidents/10k"><div class="bar-cell"><span>84.2</span><span class="mini-bar"><i style="width:84.2%"></i></span></div></td><td class="num" title="70.0 311 complaints/1k (noise 34.0, heat 23.0, constr 13.0)"><div class="bar-cell"><span>75.6</span><span class="mini-bar"><i style="width:75.6%"></i></span></div></td><td class="num" title="Dock uptime 84.8% · 14.5 stations/km2"><div class="bar-cell"><span>70.2</span><span class="mini-bar"><i style="width:70.2%"></i></span></div></td><td class="num comp-cell">77.7</td><td class="num rent-cell">$2,650</td><td class="num"><span class="res-pill res-good">-$1,024</span><span class="res-sub">(-27.9%)</span></td><td class="num">20m</td><td class="center"><span class="pareto-badge">Best Value</span></td></tr>
-<tr data-id="ridgewood" class=""><td class="num rank-cell">4</td><td class="name-cell"><div class="nb-name">Ridgewood</div><div class="line-row"><span class="line-pill">M</span><span class="line-pill">L</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#c47a1c"></span>Queens</span></td><td class="num" title="Wait assessment 84.1% · 4.0 incidents/10k"><div class="bar-cell"><span>80.2</span><span class="mini-bar"><i style="width:80.2%"></i></span></div></td><td class="num" title="73.0 311 complaints/1k (noise 37.5, heat 20.5, constr 15.0)"><div class="bar-cell"><span>72.2</span><span class="mini-bar"><i style="width:72.2%"></i></span></div></td><td class="num" title="Dock uptime 86.1% · 18.4 stations/km2"><div class="bar-cell"><span>74.6</span><span class="mini-bar"><i style="width:74.6%"></i></span></div></td><td class="num comp-cell">76.0</td><td class="num rent-cell">$2,850</td><td class="num"><span class="res-pill res-good">-$777</span><span class="res-sub">(-21.4%)</span></td><td class="num">31m</td><td class="center"><span class="muted-dash">—</span></td></tr>
-<tr data-id="upper-west-side" class=""><td class="num rank-cell">5</td><td class="name-cell"><div class="nb-name">Upper West Side</div><div class="line-row"><span class="line-pill">1</span><span class="line-pill">2</span><span class="line-pill">3</span><span class="line-pill">B</span><span class="line-pill">C</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#234b7a"></span>Manhattan</span></td><td class="num" title="Wait assessment 83.6% · 4.4 incidents/10k"><div class="bar-cell"><span>73.1</span><span class="mini-bar"><i style="width:73.1%"></i></span></div></td><td class="num" title="74.0 311 complaints/1k (noise 36.0, heat 19.5, constr 18.5)"><div class="bar-cell"><span>71.1</span><span class="mini-bar"><i style="width:71.1%"></i></span></div></td><td class="num" title="Dock uptime 91.2% · 27.4 stations/km2"><div class="bar-cell"><span>86.5</span><span class="mini-bar"><i style="width:86.5%"></i></span></div></td><td class="num comp-cell">75.8</td><td class="num rent-cell">$4,450</td><td class="num"><span class="res-pill res-bad">+$830</span><span class="res-sub">(+22.9%)</span></td><td class="num">18m</td><td class="center"><span class="muted-dash">—</span></td></tr>
-<tr data-id="park-slope" class=""><td class="num rank-cell">6</td><td class="name-cell"><div class="nb-name">Park Slope</div><div class="line-row"><span class="line-pill">F</span><span class="line-pill">G</span><span class="line-pill">2</span><span class="line-pill">3</span><span class="line-pill">B</span><span class="line-pill line-more">+2</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#176b53"></span>Brooklyn</span></td><td class="num" title="Wait assessment 81.9% · 5.0 incidents/10k"><div class="bar-cell"><span>56.8</span><span class="mini-bar"><i style="width:56.8%"></i></span></div></td><td class="num" title="57.0 311 complaints/1k (noise 27.5, heat 14.5, constr 15.0)"><div class="bar-cell"><span>90.0</span><span class="mini-bar"><i style="width:90.0%"></i></span></div></td><td class="num" title="Dock uptime 89.8% · 25.2 stations/km2"><div class="bar-cell"><span>83.5</span><span class="mini-bar"><i style="width:83.5%"></i></span></div></td><td class="num comp-cell">75.1</td><td class="num rent-cell">$3,950</td><td class="num"><span class="res-pill res-bad">+$349</span><span class="res-sub">(+9.7%)</span></td><td class="num">27m</td><td class="center"><span class="muted-dash">—</span></td></tr>
-<tr data-id="williamsburg" class=""><td class="num rank-cell">7</td><td class="name-cell"><div class="nb-name">Williamsburg</div><div class="line-row"><span class="line-pill">L</span><span class="line-pill">G</span><span class="line-pill">J</span><span class="line-pill">M</span><span class="line-pill">Z</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#176b53"></span>Brooklyn</span></td><td class="num" title="Wait assessment 85.4% · 3.6 incidents/10k"><div class="bar-cell"><span>92.1</span><span class="mini-bar"><i style="width:92.1%"></i></span></div></td><td class="num" title="107.0 311 complaints/1k (noise 61.0, heat 17.5, constr 28.5)"><div class="bar-cell"><span>34.4</span><span class="mini-bar"><i style="width:34.4%"></i></span></div></td><td class="num" title="Dock uptime 92.8% · 31.4 stations/km2"><div class="bar-cell"><span>91.3</span><span class="mini-bar"><i style="width:91.3%"></i></span></div></td><td class="num comp-cell">71.7</td><td class="num rent-cell">$4,400</td><td class="num"><span class="res-pill res-bad">+$892</span><span class="res-sub">(+25.4%)</span></td><td class="num">19m</td><td class="center"><span class="muted-dash">—</span></td></tr>
-<tr data-id="fort-greene" class=""><td class="num rank-cell">8</td><td class="name-cell"><div class="nb-name">Fort Greene</div><div class="line-row"><span class="line-pill">C</span><span class="line-pill">G</span><span class="line-pill">B</span><span class="line-pill">Q</span><span class="line-pill">R</span><span class="line-pill line-more">+4</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#176b53"></span>Brooklyn</span></td><td class="num" title="Wait assessment 82.4% · 4.8 incidents/10k"><div class="bar-cell"><span>61.8</span><span class="mini-bar"><i style="width:61.8%"></i></span></div></td><td class="num" title="79.0 311 complaints/1k (noise 38.0, heat 18.0, constr 23.0)"><div class="bar-cell"><span>65.6</span><span class="mini-bar"><i style="width:65.6%"></i></span></div></td><td class="num" title="Dock uptime 90.4% · 28.1 stations/km2"><div class="bar-cell"><span>86.5</span><span class="mini-bar"><i style="width:86.5%"></i></span></div></td><td class="num comp-cell">69.3</td><td class="num rent-cell">$3,850</td><td class="num"><span class="res-pill res-bad">+$410</span><span class="res-sub">(+11.9%)</span></td><td class="num">22m</td><td class="center"><span class="muted-dash">—</span></td></tr>
-<tr data-id="forest-hills" class=""><td class="num rank-cell">9</td><td class="name-cell"><div class="nb-name">Forest Hills</div><div class="line-row"><span class="line-pill">E</span><span class="line-pill">F</span><span class="line-pill">M</span><span class="line-pill">R</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#c47a1c"></span>Queens</span></td><td class="num" title="Wait assessment 82.1% · 4.7 incidents/10k"><div class="bar-cell"><span>61.0</span><span class="mini-bar"><i style="width:61.0%"></i></span></div></td><td class="num" title="48.0 311 complaints/1k (noise 21.0, heat 16.0, constr 11.0)"><div class="bar-cell"><span>100.0</span><span class="mini-bar"><i style="width:100.0%"></i></span></div></td><td class="num" title="Dock uptime 54.0% · 4.8 stations/km2"><div class="bar-cell"><span>37.1</span><span class="mini-bar"><i style="width:37.1%"></i></span></div></td><td class="num comp-cell">68.7</td><td class="num rent-cell">$2,750</td><td class="num"><span class="res-pill res-good">-$674</span><span class="res-sub">(-19.7%)</span></td><td class="num">30m</td><td class="center"><span class="muted-dash">—</span></td></tr>
-<tr data-id="astoria" class=""><td class="num rank-cell">10</td><td class="name-cell"><div class="nb-name">Astoria</div><div class="line-row"><span class="line-pill">N</span><span class="line-pill">W</span><span class="line-pill">M</span><span class="line-pill">R</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#c47a1c"></span>Queens</span></td><td class="num" title="Wait assessment 81.2% · 5.1 incidents/10k"><div class="bar-cell"><span>51.5</span><span class="mini-bar"><i style="width:51.5%"></i></span></div></td><td class="num" title="72.0 311 complaints/1k (noise 35.0, heat 21.0, constr 16.0)"><div class="bar-cell"><span>73.3</span><span class="mini-bar"><i style="width:73.3%"></i></span></div></td><td class="num" title="Dock uptime 87.9% · 19.8 stations/km2"><div class="bar-cell"><span>77.3</span><span class="mini-bar"><i style="width:77.3%"></i></span></div></td><td class="num comp-cell">65.6</td><td class="num rent-cell">$2,900</td><td class="num"><span class="res-pill res-good">-$438</span><span class="res-sub">(-13.1%)</span></td><td class="num">21m</td><td class="center"><span class="muted-dash">—</span></td></tr>
-<tr data-id="jackson-heights" class="pareto-row"><td class="num rank-cell">11</td><td class="name-cell"><div class="nb-name">Jackson Heights</div><div class="line-row"><span class="line-pill">7</span><span class="line-pill">E</span><span class="line-pill">F</span><span class="line-pill">M</span><span class="line-pill">R</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#c47a1c"></span>Queens</span></td><td class="num" title="Wait assessment 83.9% · 4.3 incidents/10k"><div class="bar-cell"><span>75.9</span><span class="mini-bar"><i style="width:75.9%"></i></span></div></td><td class="num" title="91.0 311 complaints/1k (noise 46.0, heat 31.0, constr 14.0)"><div class="bar-cell"><span>52.2</span><span class="mini-bar"><i style="width:52.2%"></i></span></div></td><td class="num" title="Dock uptime 79.0% · 10.6 stations/km2"><div class="bar-cell"><span>62.2</span><span class="mini-bar"><i style="width:62.2%"></i></span></div></td><td class="num comp-cell">64.2</td><td class="num rent-cell">$2,500</td><td class="num"><span class="res-pill res-good">-$799</span><span class="res-sub">(-24.2%)</span></td><td class="num">26m</td><td class="center"><span class="pareto-badge">Best Value</span></td></tr>
-<tr data-id="chelsea" class=""><td class="num rank-cell">12</td><td class="name-cell"><div class="nb-name">Chelsea</div><div class="line-row"><span class="line-pill">A</span><span class="line-pill">C</span><span class="line-pill">E</span><span class="line-pill">1</span><span class="line-pill">2</span><span class="line-pill line-more">+4</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#234b7a"></span>Manhattan</span></td><td class="num" title="Wait assessment 82.8% · 4.9 incidents/10k"><div class="bar-cell"><span>63.2</span><span class="mini-bar"><i style="width:63.2%"></i></span></div></td><td class="num" title="106.0 311 complaints/1k (noise 54.0, heat 21.0, constr 31.0)"><div class="bar-cell"><span>35.6</span><span class="mini-bar"><i style="width:35.6%"></i></span></div></td><td class="num" title="Dock uptime 92.4% · 38.5 stations/km2"><div class="bar-cell"><span>97.1</span><span class="mini-bar"><i style="width:97.1%"></i></span></div></td><td class="num comp-cell">62.0</td><td class="num rent-cell">$4,850</td><td class="num"><span class="res-pill res-bad">+$1,613</span><span class="res-sub">(+49.8%)</span></td><td class="num">12m</td><td class="center"><span class="muted-dash">—</span></td></tr>
-<tr data-id="east-village" class=""><td class="num rank-cell">13</td><td class="name-cell"><div class="nb-name">East Village</div><div class="line-row"><span class="line-pill">L</span><span class="line-pill">6</span><span class="line-pill">N</span><span class="line-pill">R</span><span class="line-pill">W</span><span class="line-pill line-more">+1</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#234b7a"></span>Manhattan</span></td><td class="num" title="Wait assessment 83.1% · 4.6 incidents/10k"><div class="bar-cell"><span>68.1</span><span class="mini-bar"><i style="width:68.1%"></i></span></div></td><td class="num" title="121.0 311 complaints/1k (noise 72.5, heat 26.5, constr 22.0)"><div class="bar-cell"><span>18.9</span><span class="mini-bar"><i style="width:18.9%"></i></span></div></td><td class="num" title="Dock uptime 93.1% · 41.2 stations/km2"><div class="bar-cell"><span>100.0</span><span class="mini-bar"><i style="width:100.0%"></i></span></div></td><td class="num comp-cell">58.8</td><td class="num rent-cell">$4,350</td><td class="num"><span class="res-pill res-bad">+$1,200</span><span class="res-sub">(+38.1%)</span></td><td class="num">16m</td><td class="center"><span class="muted-dash">—</span></td></tr>
-<tr data-id="sunset-park" class="pareto-row"><td class="num rank-cell">14</td><td class="name-cell"><div class="nb-name">Sunset Park</div><div class="line-row"><span class="line-pill">D</span><span class="line-pill">N</span><span class="line-pill">R</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#176b53"></span>Brooklyn</span></td><td class="num" title="Wait assessment 79.8% · 5.7 incidents/10k"><div class="bar-cell"><span>37.0</span><span class="mini-bar"><i style="width:37.0%"></i></span></div></td><td class="num" title="74.0 311 complaints/1k (noise 34.0, heat 27.0, constr 13.0)"><div class="bar-cell"><span>71.1</span><span class="mini-bar"><i style="width:71.1%"></i></span></div></td><td class="num" title="Dock uptime 78.5% · 11.4 stations/km2"><div class="bar-cell"><span>62.5</span><span class="mini-bar"><i style="width:62.5%"></i></span></div></td><td class="num comp-cell">55.3</td><td class="num rent-cell">$2,400</td><td class="num"><span class="res-pill res-good">-$651</span><span class="res-sub">(-21.3%)</span></td><td class="num">34m</td><td class="center"><span class="pareto-badge">Best Value</span></td></tr>
-<tr data-id="bushwick" class=""><td class="num rank-cell">15</td><td class="name-cell"><div class="nb-name">Bushwick</div><div class="line-row"><span class="line-pill">L</span><span class="line-pill">M</span><span class="line-pill">J</span><span class="line-pill">Z</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#176b53"></span>Brooklyn</span></td><td class="num" title="Wait assessment 83.2% · 4.5 incidents/10k"><div class="bar-cell"><span>69.7</span><span class="mini-bar"><i style="width:69.7%"></i></span></div></td><td class="num" title="120.0 311 complaints/1k (noise 64.5, heat 31.5, constr 24.0)"><div class="bar-cell"><span>20.0</span><span class="mini-bar"><i style="width:20.0%"></i></span></div></td><td class="num" title="Dock uptime 86.2% · 21.5 stations/km2"><div class="bar-cell"><span>77.4</span><span class="mini-bar"><i style="width:77.4%"></i></span></div></td><td class="num comp-cell">54.2</td><td class="num rent-cell">$3,150</td><td class="num"><span class="res-pill res-bad">+$128</span><span class="res-sub">(+4.2%)</span></td><td class="num">28m</td><td class="center"><span class="muted-dash">—</span></td></tr>
-<tr data-id="riverdale" class="pareto-row"><td class="num rank-cell">16</td><td class="name-cell"><div class="nb-name">Riverdale</div><div class="line-row"><span class="line-pill">1</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#b54534"></span>Bronx</span></td><td class="num" title="Wait assessment 80.4% · 5.3 incidents/10k"><div class="bar-cell"><span>44.7</span><span class="mini-bar"><i style="width:44.7%"></i></span></div></td><td class="num" title="48.0 311 complaints/1k (noise 19.5, heat 20.5, constr 8.0)"><div class="bar-cell"><span>100.0</span><span class="mini-bar"><i style="width:100.0%"></i></span></div></td><td class="num" title="Dock uptime 18.0% · 1.1 stations/km2"><div class="bar-cell"><span>5.1</span><span class="mini-bar"><i style="width:5.1%"></i></span></div></td><td class="num comp-cell">54.1</td><td class="num rent-cell">$2,350</td><td class="num"><span class="res-pill res-good">-$669</span><span class="res-sub">(-22.2%)</span></td><td class="num">41m</td><td class="center"><span class="pareto-badge">Best Value</span></td></tr>
-<tr data-id="pelham-bay" class="pareto-row"><td class="num rank-cell">17</td><td class="name-cell"><div class="nb-name">Pelham Bay</div><div class="line-row"><span class="line-pill">6</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#b54534"></span>Bronx</span></td><td class="num" title="Wait assessment 78.8% · 5.9 incidents/10k"><div class="bar-cell"><span>28.9</span><span class="mini-bar"><i style="width:28.9%"></i></span></div></td><td class="num" title="55.0 311 complaints/1k (noise 23.0, heat 23.0, constr 9.0)"><div class="bar-cell"><span>92.2</span><span class="mini-bar"><i style="width:92.2%"></i></span></div></td><td class="num" title="Dock uptime 12.0% · 0.8 stations/km2"><div class="bar-cell"><span>0.0</span><span class="mini-bar"><i style="width:0.0%"></i></span></div></td><td class="num comp-cell">43.9</td><td class="num rent-cell">$2,050</td><td class="num"><span class="res-pill res-good">-$683</span><span class="res-sub">(-25.0%)</span></td><td class="num">43m</td><td class="center"><span class="pareto-badge">Best Value</span></td></tr>
-<tr data-id="bay-ridge" class=""><td class="num rank-cell">18</td><td class="name-cell"><div class="nb-name">Bay Ridge</div><div class="line-row"><span class="line-pill">R</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#176b53"></span>Brooklyn</span></td><td class="num" title="Wait assessment 76.8% · 6.8 incidents/10k"><div class="bar-cell"><span>7.7</span><span class="mini-bar"><i style="width:7.7%"></i></span></div></td><td class="num" title="52.0 311 complaints/1k (noise 24.0, heat 18.0, constr 10.0)"><div class="bar-cell"><span>95.6</span><span class="mini-bar"><i style="width:95.6%"></i></span></div></td><td class="num" title="Dock uptime 42.0% · 3.2 stations/km2"><div class="bar-cell"><span>26.1</span><span class="mini-bar"><i style="width:26.1%"></i></span></div></td><td class="num comp-cell">43.1</td><td class="num rent-cell">$2,300</td><td class="num"><span class="res-pill res-good">-$411</span><span class="res-sub">(-15.2%)</span></td><td class="num">44m</td><td class="center"><span class="muted-dash">—</span></td></tr>
-<tr data-id="washington-heights" class=""><td class="num rank-cell">19</td><td class="name-cell"><div class="nb-name">Washington Heights</div><div class="line-row"><span class="line-pill">A</span><span class="line-pill">1</span><span class="line-pill">C</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#234b7a"></span>Manhattan</span></td><td class="num" title="Wait assessment 80.6% · 5.6 incidents/10k"><div class="bar-cell"><span>42.8</span><span class="mini-bar"><i style="width:42.8%"></i></span></div></td><td class="num" title="120.0 311 complaints/1k (noise 58.5, heat 49.5, constr 12.0)"><div class="bar-cell"><span>20.0</span><span class="mini-bar"><i style="width:20.0%"></i></span></div></td><td class="num" title="Dock uptime 81.2% · 14.8 stations/km2"><div class="bar-cell"><span>67.6</span><span class="mini-bar"><i style="width:67.6%"></i></span></div></td><td class="num comp-cell">41.0</td><td class="num rent-cell">$2,450</td><td class="num"><span class="res-pill res-good">-$205</span><span class="res-sub">(-7.7%)</span></td><td class="num">31m</td><td class="center"><span class="muted-dash">—</span></td></tr>
-<tr data-id="central-harlem" class=""><td class="num rank-cell">20</td><td class="name-cell"><div class="nb-name">Central Harlem</div><div class="line-row"><span class="line-pill">2</span><span class="line-pill">3</span><span class="line-pill">A</span><span class="line-pill">B</span><span class="line-pill">C</span><span class="line-pill line-more">+1</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#234b7a"></span>Manhattan</span></td><td class="num" title="Wait assessment 79.4% · 6.1 incidents/10k"><div class="bar-cell"><span>30.5</span><span class="mini-bar"><i style="width:30.5%"></i></span></div></td><td class="num" title="126.0 311 complaints/1k (noise 62.0, heat 48.0, constr 16.0)"><div class="bar-cell"><span>13.3</span><span class="mini-bar"><i style="width:13.3%"></i></span></div></td><td class="num" title="Dock uptime 84.5% · 19.6 stations/km2"><div class="bar-cell"><span>74.4</span><span class="mini-bar"><i style="width:74.4%"></i></span></div></td><td class="num comp-cell">35.5</td><td class="num rent-cell">$2,850</td><td class="num"><span class="res-pill res-bad">+$350</span><span class="res-sub">(+14.0%)</span></td><td class="num">24m</td><td class="center"><span class="muted-dash">—</span></td></tr>
-<tr data-id="crown-heights" class=""><td class="num rank-cell">21</td><td class="name-cell"><div class="nb-name">Crown Heights</div><div class="line-row"><span class="line-pill">2</span><span class="line-pill">3</span><span class="line-pill">4</span><span class="line-pill">5</span><span class="line-pill">A</span><span class="line-pill line-more">+2</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#176b53"></span>Brooklyn</span></td><td class="num" title="Wait assessment 78.6% · 6.4 incidents/10k"><div class="bar-cell"><span>22.6</span><span class="mini-bar"><i style="width:22.6%"></i></span></div></td><td class="num" title="117.0 311 complaints/1k (noise 56.0, heat 44.0, constr 17.0)"><div class="bar-cell"><span>23.3</span><span class="mini-bar"><i style="width:23.3%"></i></span></div></td><td class="num" title="Dock uptime 83.4% · 17.9 stations/km2"><div class="bar-cell"><span>72.0</span><span class="mini-bar"><i style="width:72.0%"></i></span></div></td><td class="num comp-cell">35.2</td><td class="num rent-cell">$2,950</td><td class="num"><span class="res-pill res-bad">+$457</span><span class="res-sub">(+18.3%)</span></td><td class="num">31m</td><td class="center"><span class="muted-dash">—</span></td></tr>
-<tr data-id="mott-haven" class=""><td class="num rank-cell">22</td><td class="name-cell"><div class="nb-name">Mott Haven</div><div class="line-row"><span class="line-pill">2</span><span class="line-pill">4</span><span class="line-pill">5</span><span class="line-pill">6</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#b54534"></span>Bronx</span></td><td class="num" title="Wait assessment 79.1% · 6.2 incidents/10k"><div class="bar-cell"><span>27.7</span><span class="mini-bar"><i style="width:27.7%"></i></span></div></td><td class="num" title="125.0 311 complaints/1k (noise 58.0, heat 42.0, constr 25.0)"><div class="bar-cell"><span>14.4</span><span class="mini-bar"><i style="width:14.4%"></i></span></div></td><td class="num" title="Dock uptime 80.5% · 16.2 stations/km2"><div class="bar-cell"><span>68.2</span><span class="mini-bar"><i style="width:68.2%"></i></span></div></td><td class="num comp-cell">33.2</td><td class="num rent-cell">$2,550</td><td class="num"><span class="res-pill res-bad">+$113</span><span class="res-sub">(+4.7%)</span></td><td class="num">24m</td><td class="center"><span class="muted-dash">—</span></td></tr>
-<tr data-id="concourse" class=""><td class="num rank-cell">23</td><td class="name-cell"><div class="nb-name">Concourse</div><div class="line-row"><span class="line-pill">B</span><span class="line-pill">D</span><span class="line-pill">4</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#b54534"></span>Bronx</span></td><td class="num" title="Wait assessment 77.9% · 6.6 incidents/10k"><div class="bar-cell"><span>16.4</span><span class="mini-bar"><i style="width:16.4%"></i></span></div></td><td class="num" title="126.0 311 complaints/1k (noise 59.0, heat 54.0, constr 13.0)"><div class="bar-cell"><span>13.3</span><span class="mini-bar"><i style="width:13.3%"></i></span></div></td><td class="num" title="Dock uptime 76.2% · 12.1 stations/km2"><div class="bar-cell"><span>61.2</span><span class="mini-bar"><i style="width:61.2%"></i></span></div></td><td class="num comp-cell">26.5</td><td class="num rent-cell">$2,150</td><td class="num"><span class="res-pill res-good">-$102</span><span class="res-sub">(-4.5%)</span></td><td class="num">29m</td><td class="center"><span class="muted-dash">—</span></td></tr>
-<tr data-id="fordham" class="pareto-row"><td class="num rank-cell">24</td><td class="name-cell"><div class="nb-name">Fordham</div><div class="line-row"><span class="line-pill">B</span><span class="line-pill">D</span><span class="line-pill">4</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#b54534"></span>Bronx</span></td><td class="num" title="Wait assessment 76.2% · 7.2 incidents/10k"><div class="bar-cell"><span>0.0</span><span class="mini-bar"><i style="width:0.0%"></i></span></div></td><td class="num" title="138.0 311 complaints/1k (noise 66.0, heat 58.0, constr 14.0)"><div class="bar-cell"><span>0.0</span><span class="mini-bar"><i style="width:0.0%"></i></span></div></td><td class="num" title="Dock uptime 71.5% · 10.4 stations/km2"><div class="bar-cell"><span>56.0</span><span class="mini-bar"><i style="width:56.0%"></i></span></div></td><td class="num comp-cell">14.0</td><td class="num rent-cell">$1,950</td><td class="num"><span class="res-pill res-flat">+$46</span><span class="res-sub">(+2.4%)</span></td><td class="num">34m</td><td class="center"><span class="pareto-badge">Best Value</span></td></tr>
+          <tr data-id="long-island-city" class="pareto-row"><td class="num rank-cell">1</td><td class="name-cell"><div class="nb-name">Long Island City</div><div class="line-row"><span class="line-pill">7</span><span class="line-pill">E</span><span class="line-pill">M</span><span class="line-pill">G</span><span class="line-pill">N</span><span class="line-pill line-more">+1</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#c47a1c"></span>Queens</span></td><td class="num" title="Wait assessment 86.2% · 3.3 incidents/10k"><div class="bar-cell"><span>100.0</span><span class="mini-bar"><i style="width:100.0%"></i></span></div></td><td class="num" title="67.0 311 complaints/1k (noise 30.5, heat 10.5, constr 26.0)"><div class="bar-cell"><span>78.9</span><span class="mini-bar"><i style="width:78.9%"></i></span></div></td><td class="num" title="Dock uptime 92.2% · 26.4 stations/km2"><div class="bar-cell"><span>86.5</span><span class="mini-bar"><i style="width:86.5%"></i></span></div></td><td class="num" title="13m raw + 0 transfer(s) (13m effective)"><div class="bar-cell"><span>100.0</span><span class="mini-bar"><i style="width:100.0%"></i></span></div></td><td class="num comp-cell">92.0</td><td class="num rent-cell">$3,900</td><td class="num"><span class="res-pill res-good">-$429</span><span class="res-sub">(-9.9%)</span></td><td class="num" title="13m raw + 0 transfer(s) (13m effective)"><strong>13m</strong><span class="res-sub">13m · direct</span></td><td class="center"><span class="pareto-badge">Best Value</span></td></tr>
+<tr data-id="upper-east-side" class=""><td class="num rank-cell">2</td><td class="name-cell"><div class="nb-name">Upper East Side</div><div class="line-row"><span class="line-pill">4</span><span class="line-pill">5</span><span class="line-pill">6</span><span class="line-pill">Q</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#234b7a"></span>Manhattan</span></td><td class="num" title="Wait assessment 85.8% · 3.5 incidents/10k"><div class="bar-cell"><span>95.5</span><span class="mini-bar"><i style="width:95.5%"></i></span></div></td><td class="num" title="62.0 311 complaints/1k (noise 29.5, heat 15.5, constr 17.0)"><div class="bar-cell"><span>84.4</span><span class="mini-bar"><i style="width:84.4%"></i></span></div></td><td class="num" title="Dock uptime 91.4% · 29.2 stations/km2"><div class="bar-cell"><span>88.2</span><span class="mini-bar"><i style="width:88.2%"></i></span></div></td><td class="num" title="17m raw + 0 transfer(s) (17m effective)"><div class="bar-cell"><span>88.9</span><span class="mini-bar"><i style="width:88.9%"></i></span></div></td><td class="num comp-cell">89.6</td><td class="num rent-cell">$4,150</td><td class="num"><span class="res-pill res-good">-$96</span><span class="res-sub">(-2.3%)</span></td><td class="num" title="17m raw + 0 transfer(s) (17m effective)"><strong>17m</strong><span class="res-sub">17m · direct</span></td><td class="center"><span class="muted-dash">—</span></td></tr>
+<tr data-id="sunnyside" class="pareto-row"><td class="num rank-cell">3</td><td class="name-cell"><div class="nb-name">Sunnyside</div><div class="line-row"><span class="line-pill">7</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#c47a1c"></span>Queens</span></td><td class="num" title="Wait assessment 84.6% · 3.9 incidents/10k"><div class="bar-cell"><span>84.2</span><span class="mini-bar"><i style="width:84.2%"></i></span></div></td><td class="num" title="70.0 311 complaints/1k (noise 34.0, heat 23.0, constr 13.0)"><div class="bar-cell"><span>75.6</span><span class="mini-bar"><i style="width:75.6%"></i></span></div></td><td class="num" title="Dock uptime 84.8% · 14.5 stations/km2"><div class="bar-cell"><span>70.2</span><span class="mini-bar"><i style="width:70.2%"></i></span></div></td><td class="num" title="20m raw + 0 transfer(s) (20m effective)"><div class="bar-cell"><span>80.6</span><span class="mini-bar"><i style="width:80.6%"></i></span></div></td><td class="num comp-cell">78.3</td><td class="num rent-cell">$2,650</td><td class="num"><span class="res-pill res-good">-$1,203</span><span class="res-sub">(-31.2%)</span></td><td class="num" title="20m raw + 0 transfer(s) (20m effective)"><strong>20m</strong><span class="res-sub">20m · direct</span></td><td class="center"><span class="pareto-badge">Best Value</span></td></tr>
+<tr data-id="upper-west-side" class=""><td class="num rank-cell">4</td><td class="name-cell"><div class="nb-name">Upper West Side</div><div class="line-row"><span class="line-pill">1</span><span class="line-pill">2</span><span class="line-pill">3</span><span class="line-pill">B</span><span class="line-pill">C</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#234b7a"></span>Manhattan</span></td><td class="num" title="Wait assessment 83.6% · 4.4 incidents/10k"><div class="bar-cell"><span>73.1</span><span class="mini-bar"><i style="width:73.1%"></i></span></div></td><td class="num" title="74.0 311 complaints/1k (noise 36.0, heat 19.5, constr 18.5)"><div class="bar-cell"><span>71.1</span><span class="mini-bar"><i style="width:71.1%"></i></span></div></td><td class="num" title="Dock uptime 91.2% · 27.4 stations/km2"><div class="bar-cell"><span>86.5</span><span class="mini-bar"><i style="width:86.5%"></i></span></div></td><td class="num" title="18m raw + 1 transfer(s) (23m effective)"><div class="bar-cell"><span>72.2</span><span class="mini-bar"><i style="width:72.2%"></i></span></div></td><td class="num comp-cell">75.1</td><td class="num rent-cell">$4,450</td><td class="num"><span class="res-pill res-bad">+$711</span><span class="res-sub">(+19.0%)</span></td><td class="num" title="18m raw + 1 transfer(s) (23m effective)"><strong>23m</strong><span class="res-sub">18m + 1 xfer</span></td><td class="center"><span class="muted-dash">—</span></td></tr>
+<tr data-id="williamsburg" class=""><td class="num rank-cell">5</td><td class="name-cell"><div class="nb-name">Williamsburg</div><div class="line-row"><span class="line-pill">L</span><span class="line-pill">G</span><span class="line-pill">J</span><span class="line-pill">M</span><span class="line-pill">Z</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#176b53"></span>Brooklyn</span></td><td class="num" title="Wait assessment 85.4% · 3.6 incidents/10k"><div class="bar-cell"><span>92.1</span><span class="mini-bar"><i style="width:92.1%"></i></span></div></td><td class="num" title="107.0 311 complaints/1k (noise 61.0, heat 17.5, constr 28.5)"><div class="bar-cell"><span>34.4</span><span class="mini-bar"><i style="width:34.4%"></i></span></div></td><td class="num" title="Dock uptime 92.8% · 31.4 stations/km2"><div class="bar-cell"><span>91.3</span><span class="mini-bar"><i style="width:91.3%"></i></span></div></td><td class="num" title="19m raw + 1 transfer(s) (24m effective)"><div class="bar-cell"><span>69.4</span><span class="mini-bar"><i style="width:69.4%"></i></span></div></td><td class="num comp-cell">71.9</td><td class="num rent-cell">$4,400</td><td class="num"><span class="res-pill res-bad">+$772</span><span class="res-sub">(+21.3%)</span></td><td class="num" title="19m raw + 1 transfer(s) (24m effective)"><strong>24m</strong><span class="res-sub">19m + 1 xfer</span></td><td class="center"><span class="muted-dash">—</span></td></tr>
+<tr data-id="fort-greene" class=""><td class="num rank-cell">6</td><td class="name-cell"><div class="nb-name">Fort Greene</div><div class="line-row"><span class="line-pill">C</span><span class="line-pill">G</span><span class="line-pill">B</span><span class="line-pill">Q</span><span class="line-pill">R</span><span class="line-pill line-more">+4</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#176b53"></span>Brooklyn</span></td><td class="num" title="Wait assessment 82.4% · 4.8 incidents/10k"><div class="bar-cell"><span>61.8</span><span class="mini-bar"><i style="width:61.8%"></i></span></div></td><td class="num" title="79.0 311 complaints/1k (noise 38.0, heat 18.0, constr 23.0)"><div class="bar-cell"><span>65.6</span><span class="mini-bar"><i style="width:65.6%"></i></span></div></td><td class="num" title="Dock uptime 90.4% · 28.1 stations/km2"><div class="bar-cell"><span>86.5</span><span class="mini-bar"><i style="width:86.5%"></i></span></div></td><td class="num" title="22m raw + 0 transfer(s) (22m effective)"><div class="bar-cell"><span>75.0</span><span class="mini-bar"><i style="width:75.0%"></i></span></div></td><td class="num comp-cell">71.0</td><td class="num rent-cell">$3,850</td><td class="num"><span class="res-pill res-bad">+$253</span><span class="res-sub">(+7.0%)</span></td><td class="num" title="22m raw + 0 transfer(s) (22m effective)"><strong>22m</strong><span class="res-sub">22m · direct</span></td><td class="center"><span class="muted-dash">—</span></td></tr>
+<tr data-id="chelsea" class=""><td class="num rank-cell">7</td><td class="name-cell"><div class="nb-name">Chelsea</div><div class="line-row"><span class="line-pill">A</span><span class="line-pill">C</span><span class="line-pill">E</span><span class="line-pill">1</span><span class="line-pill">2</span><span class="line-pill line-more">+4</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#234b7a"></span>Manhattan</span></td><td class="num" title="Wait assessment 82.8% · 4.9 incidents/10k"><div class="bar-cell"><span>63.2</span><span class="mini-bar"><i style="width:63.2%"></i></span></div></td><td class="num" title="106.0 311 complaints/1k (noise 54.0, heat 21.0, constr 31.0)"><div class="bar-cell"><span>35.6</span><span class="mini-bar"><i style="width:35.6%"></i></span></div></td><td class="num" title="Dock uptime 92.4% · 38.5 stations/km2"><div class="bar-cell"><span>97.1</span><span class="mini-bar"><i style="width:97.1%"></i></span></div></td><td class="num" title="12m raw + 1 transfer(s) (17m effective)"><div class="bar-cell"><span>88.9</span><span class="mini-bar"><i style="width:88.9%"></i></span></div></td><td class="num comp-cell">69.5</td><td class="num rent-cell">$4,850</td><td class="num"><span class="res-pill res-bad">+$1,305</span><span class="res-sub">(+36.8%)</span></td><td class="num" title="12m raw + 1 transfer(s) (17m effective)"><strong>17m</strong><span class="res-sub">12m + 1 xfer</span></td><td class="center"><span class="muted-dash">—</span></td></tr>
+<tr data-id="east-village" class=""><td class="num rank-cell">8</td><td class="name-cell"><div class="nb-name">East Village</div><div class="line-row"><span class="line-pill">L</span><span class="line-pill">6</span><span class="line-pill">N</span><span class="line-pill">R</span><span class="line-pill">W</span><span class="line-pill line-more">+1</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#234b7a"></span>Manhattan</span></td><td class="num" title="Wait assessment 83.1% · 4.6 incidents/10k"><div class="bar-cell"><span>68.1</span><span class="mini-bar"><i style="width:68.1%"></i></span></div></td><td class="num" title="121.0 311 complaints/1k (noise 72.5, heat 26.5, constr 22.0)"><div class="bar-cell"><span>18.9</span><span class="mini-bar"><i style="width:18.9%"></i></span></div></td><td class="num" title="Dock uptime 93.1% · 41.2 stations/km2"><div class="bar-cell"><span>100.0</span><span class="mini-bar"><i style="width:100.0%"></i></span></div></td><td class="num" title="16m raw + 0 transfer(s) (16m effective)"><div class="bar-cell"><span>91.7</span><span class="mini-bar"><i style="width:91.7%"></i></span></div></td><td class="num comp-cell">68.1</td><td class="num rent-cell">$4,350</td><td class="num"><span class="res-pill res-bad">+$855</span><span class="res-sub">(+24.4%)</span></td><td class="num" title="16m raw + 0 transfer(s) (16m effective)"><strong>16m</strong><span class="res-sub">16m · direct</span></td><td class="center"><span class="muted-dash">—</span></td></tr>
+<tr data-id="park-slope" class=""><td class="num rank-cell">9</td><td class="name-cell"><div class="nb-name">Park Slope</div><div class="line-row"><span class="line-pill">F</span><span class="line-pill">G</span><span class="line-pill">2</span><span class="line-pill">3</span><span class="line-pill">B</span><span class="line-pill line-more">+2</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#176b53"></span>Brooklyn</span></td><td class="num" title="Wait assessment 81.9% · 5.0 incidents/10k"><div class="bar-cell"><span>56.8</span><span class="mini-bar"><i style="width:56.8%"></i></span></div></td><td class="num" title="57.0 311 complaints/1k (noise 27.5, heat 14.5, constr 15.0)"><div class="bar-cell"><span>90.0</span><span class="mini-bar"><i style="width:90.0%"></i></span></div></td><td class="num" title="Dock uptime 89.8% · 25.2 stations/km2"><div class="bar-cell"><span>83.5</span><span class="mini-bar"><i style="width:83.5%"></i></span></div></td><td class="num" title="27m raw + 1 transfer(s) (32m effective)"><div class="bar-cell"><span>47.2</span><span class="mini-bar"><i style="width:47.2%"></i></span></div></td><td class="num comp-cell">68.0</td><td class="num rent-cell">$3,950</td><td class="num"><span class="res-pill res-bad">+$455</span><span class="res-sub">(+13.0%)</span></td><td class="num" title="27m raw + 1 transfer(s) (32m effective)"><strong>32m</strong><span class="res-sub">27m + 1 xfer</span></td><td class="center"><span class="muted-dash">—</span></td></tr>
+<tr data-id="ridgewood" class=""><td class="num rank-cell">10</td><td class="name-cell"><div class="nb-name">Ridgewood</div><div class="line-row"><span class="line-pill">M</span><span class="line-pill">L</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#c47a1c"></span>Queens</span></td><td class="num" title="Wait assessment 84.1% · 4.0 incidents/10k"><div class="bar-cell"><span>80.2</span><span class="mini-bar"><i style="width:80.2%"></i></span></div></td><td class="num" title="73.0 311 complaints/1k (noise 37.5, heat 20.5, constr 15.0)"><div class="bar-cell"><span>72.2</span><span class="mini-bar"><i style="width:72.2%"></i></span></div></td><td class="num" title="Dock uptime 86.1% · 18.4 stations/km2"><div class="bar-cell"><span>74.6</span><span class="mini-bar"><i style="width:74.6%"></i></span></div></td><td class="num" title="31m raw + 1 transfer(s) (36m effective)"><div class="bar-cell"><span>36.1</span><span class="mini-bar"><i style="width:36.1%"></i></span></div></td><td class="num comp-cell">66.1</td><td class="num rent-cell">$2,850</td><td class="num"><span class="res-pill res-good">-$576</span><span class="res-sub">(-16.8%)</span></td><td class="num" title="31m raw + 1 transfer(s) (36m effective)"><strong>36m</strong><span class="res-sub">31m + 1 xfer</span></td><td class="center"><span class="muted-dash">—</span></td></tr>
+<tr data-id="astoria" class=""><td class="num rank-cell">11</td><td class="name-cell"><div class="nb-name">Astoria</div><div class="line-row"><span class="line-pill">N</span><span class="line-pill">W</span><span class="line-pill">M</span><span class="line-pill">R</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#c47a1c"></span>Queens</span></td><td class="num" title="Wait assessment 81.2% · 5.1 incidents/10k"><div class="bar-cell"><span>51.5</span><span class="mini-bar"><i style="width:51.5%"></i></span></div></td><td class="num" title="72.0 311 complaints/1k (noise 35.0, heat 21.0, constr 16.0)"><div class="bar-cell"><span>73.3</span><span class="mini-bar"><i style="width:73.3%"></i></span></div></td><td class="num" title="Dock uptime 87.9% · 19.8 stations/km2"><div class="bar-cell"><span>77.3</span><span class="mini-bar"><i style="width:77.3%"></i></span></div></td><td class="num" title="21m raw + 1 transfer(s) (26m effective)"><div class="bar-cell"><span>63.9</span><span class="mini-bar"><i style="width:63.9%"></i></span></div></td><td class="num comp-cell">65.2</td><td class="num rent-cell">$2,900</td><td class="num"><span class="res-pill res-good">-$497</span><span class="res-sub">(-14.6%)</span></td><td class="num" title="21m raw + 1 transfer(s) (26m effective)"><strong>26m</strong><span class="res-sub">21m + 1 xfer</span></td><td class="center"><span class="muted-dash">—</span></td></tr>
+<tr data-id="jackson-heights" class="pareto-row"><td class="num rank-cell">12</td><td class="name-cell"><div class="nb-name">Jackson Heights</div><div class="line-row"><span class="line-pill">7</span><span class="line-pill">E</span><span class="line-pill">F</span><span class="line-pill">M</span><span class="line-pill">R</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#c47a1c"></span>Queens</span></td><td class="num" title="Wait assessment 83.9% · 4.3 incidents/10k"><div class="bar-cell"><span>75.9</span><span class="mini-bar"><i style="width:75.9%"></i></span></div></td><td class="num" title="91.0 311 complaints/1k (noise 46.0, heat 31.0, constr 14.0)"><div class="bar-cell"><span>52.2</span><span class="mini-bar"><i style="width:52.2%"></i></span></div></td><td class="num" title="Dock uptime 79.0% · 10.6 stations/km2"><div class="bar-cell"><span>62.2</span><span class="mini-bar"><i style="width:62.2%"></i></span></div></td><td class="num" title="26m raw + 0 transfer(s) (26m effective)"><div class="bar-cell"><span>63.9</span><span class="mini-bar"><i style="width:63.9%"></i></span></div></td><td class="num comp-cell">64.2</td><td class="num rent-cell">$2,500</td><td class="num"><span class="res-pill res-good">-$863</span><span class="res-sub">(-25.7%)</span></td><td class="num" title="26m raw + 0 transfer(s) (26m effective)"><strong>26m</strong><span class="res-sub">26m · direct</span></td><td class="center"><span class="pareto-badge">Best Value</span></td></tr>
+<tr data-id="forest-hills" class=""><td class="num rank-cell">13</td><td class="name-cell"><div class="nb-name">Forest Hills</div><div class="line-row"><span class="line-pill">E</span><span class="line-pill">F</span><span class="line-pill">M</span><span class="line-pill">R</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#c47a1c"></span>Queens</span></td><td class="num" title="Wait assessment 82.1% · 4.7 incidents/10k"><div class="bar-cell"><span>61.0</span><span class="mini-bar"><i style="width:61.0%"></i></span></div></td><td class="num" title="48.0 311 complaints/1k (noise 21.0, heat 16.0, constr 11.0)"><div class="bar-cell"><span>100.0</span><span class="mini-bar"><i style="width:100.0%"></i></span></div></td><td class="num" title="Dock uptime 54.0% · 4.8 stations/km2"><div class="bar-cell"><span>37.1</span><span class="mini-bar"><i style="width:37.1%"></i></span></div></td><td class="num" title="30m raw + 1 transfer(s) (35m effective)"><div class="bar-cell"><span>38.9</span><span class="mini-bar"><i style="width:38.9%"></i></span></div></td><td class="num comp-cell">60.5</td><td class="num rent-cell">$2,750</td><td class="num"><span class="res-pill res-good">-$481</span><span class="res-sub">(-14.9%)</span></td><td class="num" title="30m raw + 1 transfer(s) (35m effective)"><strong>35m</strong><span class="res-sub">30m + 1 xfer</span></td><td class="center"><span class="muted-dash">—</span></td></tr>
+<tr data-id="bushwick" class=""><td class="num rank-cell">14</td><td class="name-cell"><div class="nb-name">Bushwick</div><div class="line-row"><span class="line-pill">L</span><span class="line-pill">M</span><span class="line-pill">J</span><span class="line-pill">Z</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#176b53"></span>Brooklyn</span></td><td class="num" title="Wait assessment 83.2% · 4.5 incidents/10k"><div class="bar-cell"><span>69.7</span><span class="mini-bar"><i style="width:69.7%"></i></span></div></td><td class="num" title="120.0 311 complaints/1k (noise 64.5, heat 31.5, constr 24.0)"><div class="bar-cell"><span>20.0</span><span class="mini-bar"><i style="width:20.0%"></i></span></div></td><td class="num" title="Dock uptime 86.2% · 21.5 stations/km2"><div class="bar-cell"><span>77.4</span><span class="mini-bar"><i style="width:77.4%"></i></span></div></td><td class="num" title="28m raw + 1 transfer(s) (33m effective)"><div class="bar-cell"><span>44.4</span><span class="mini-bar"><i style="width:44.4%"></i></span></div></td><td class="num comp-cell">52.5</td><td class="num rent-cell">$3,150</td><td class="num"><span class="res-pill res-bad">+$196</span><span class="res-sub">(+6.6%)</span></td><td class="num" title="28m raw + 1 transfer(s) (33m effective)"><strong>33m</strong><span class="res-sub">28m + 1 xfer</span></td><td class="center"><span class="muted-dash">—</span></td></tr>
+<tr data-id="sunset-park" class="pareto-row"><td class="num rank-cell">15</td><td class="name-cell"><div class="nb-name">Sunset Park</div><div class="line-row"><span class="line-pill">D</span><span class="line-pill">N</span><span class="line-pill">R</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#176b53"></span>Brooklyn</span></td><td class="num" title="Wait assessment 79.8% · 5.7 incidents/10k"><div class="bar-cell"><span>37.0</span><span class="mini-bar"><i style="width:37.0%"></i></span></div></td><td class="num" title="74.0 311 complaints/1k (noise 34.0, heat 27.0, constr 13.0)"><div class="bar-cell"><span>71.1</span><span class="mini-bar"><i style="width:71.1%"></i></span></div></td><td class="num" title="Dock uptime 78.5% · 11.4 stations/km2"><div class="bar-cell"><span>62.5</span><span class="mini-bar"><i style="width:62.5%"></i></span></div></td><td class="num" title="34m raw + 1 transfer(s) (39m effective)"><div class="bar-cell"><span>27.8</span><span class="mini-bar"><i style="width:27.8%"></i></span></div></td><td class="num comp-cell">48.3</td><td class="num rent-cell">$2,400</td><td class="num"><span class="res-pill res-good">-$409</span><span class="res-sub">(-14.5%)</span></td><td class="num" title="34m raw + 1 transfer(s) (39m effective)"><strong>39m</strong><span class="res-sub">34m + 1 xfer</span></td><td class="center"><span class="pareto-badge">Best Value</span></td></tr>
+<tr data-id="mott-haven" class=""><td class="num rank-cell">16</td><td class="name-cell"><div class="nb-name">Mott Haven</div><div class="line-row"><span class="line-pill">2</span><span class="line-pill">4</span><span class="line-pill">5</span><span class="line-pill">6</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#b54534"></span>Bronx</span></td><td class="num" title="Wait assessment 79.1% · 6.2 incidents/10k"><div class="bar-cell"><span>27.7</span><span class="mini-bar"><i style="width:27.7%"></i></span></div></td><td class="num" title="125.0 311 complaints/1k (noise 58.0, heat 42.0, constr 25.0)"><div class="bar-cell"><span>14.4</span><span class="mini-bar"><i style="width:14.4%"></i></span></div></td><td class="num" title="Dock uptime 80.5% · 16.2 stations/km2"><div class="bar-cell"><span>68.2</span><span class="mini-bar"><i style="width:68.2%"></i></span></div></td><td class="num" title="24m raw + 0 transfer(s) (24m effective)"><div class="bar-cell"><span>69.4</span><span class="mini-bar"><i style="width:69.4%"></i></span></div></td><td class="num comp-cell">42.9</td><td class="num rent-cell">$2,550</td><td class="num"><span class="res-pill res-good">-$71</span><span class="res-sub">(-2.7%)</span></td><td class="num" title="24m raw + 0 transfer(s) (24m effective)"><strong>24m</strong><span class="res-sub">24m · direct</span></td><td class="center"><span class="muted-dash">—</span></td></tr>
+<tr data-id="riverdale" class="pareto-row"><td class="num rank-cell">17</td><td class="name-cell"><div class="nb-name">Riverdale</div><div class="line-row"><span class="line-pill">1</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#b54534"></span>Bronx</span></td><td class="num" title="Wait assessment 80.4% · 5.3 incidents/10k"><div class="bar-cell"><span>44.7</span><span class="mini-bar"><i style="width:44.7%"></i></span></div></td><td class="num" title="48.0 311 complaints/1k (noise 19.5, heat 20.5, constr 8.0)"><div class="bar-cell"><span>100.0</span><span class="mini-bar"><i style="width:100.0%"></i></span></div></td><td class="num" title="Dock uptime 18.0% · 1.1 stations/km2"><div class="bar-cell"><span>5.1</span><span class="mini-bar"><i style="width:5.1%"></i></span></div></td><td class="num" title="41m raw + 1 transfer(s) (46m effective)"><div class="bar-cell"><span>8.3</span><span class="mini-bar"><i style="width:8.3%"></i></span></div></td><td class="num comp-cell">41.5</td><td class="num rent-cell">$2,350</td><td class="num"><span class="res-pill res-good">-$222</span><span class="res-sub">(-8.6%)</span></td><td class="num" title="41m raw + 1 transfer(s) (46m effective)"><strong>46m</strong><span class="res-sub">41m + 1 xfer</span></td><td class="center"><span class="pareto-badge">Best Value</span></td></tr>
+<tr data-id="central-harlem" class=""><td class="num rank-cell">18</td><td class="name-cell"><div class="nb-name">Central Harlem</div><div class="line-row"><span class="line-pill">2</span><span class="line-pill">3</span><span class="line-pill">A</span><span class="line-pill">B</span><span class="line-pill">C</span><span class="line-pill line-more">+1</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#234b7a"></span>Manhattan</span></td><td class="num" title="Wait assessment 79.4% · 6.1 incidents/10k"><div class="bar-cell"><span>30.5</span><span class="mini-bar"><i style="width:30.5%"></i></span></div></td><td class="num" title="126.0 311 complaints/1k (noise 62.0, heat 48.0, constr 16.0)"><div class="bar-cell"><span>13.3</span><span class="mini-bar"><i style="width:13.3%"></i></span></div></td><td class="num" title="Dock uptime 84.5% · 19.6 stations/km2"><div class="bar-cell"><span>74.4</span><span class="mini-bar"><i style="width:74.4%"></i></span></div></td><td class="num" title="24m raw + 1 transfer(s) (29m effective)"><div class="bar-cell"><span>55.6</span><span class="mini-bar"><i style="width:55.6%"></i></span></div></td><td class="num comp-cell">41.2</td><td class="num rent-cell">$2,850</td><td class="num"><span class="res-pill res-bad">+$287</span><span class="res-sub">(+11.2%)</span></td><td class="num" title="24m raw + 1 transfer(s) (29m effective)"><strong>29m</strong><span class="res-sub">24m + 1 xfer</span></td><td class="center"><span class="muted-dash">—</span></td></tr>
+<tr data-id="washington-heights" class=""><td class="num rank-cell">19</td><td class="name-cell"><div class="nb-name">Washington Heights</div><div class="line-row"><span class="line-pill">A</span><span class="line-pill">1</span><span class="line-pill">C</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#234b7a"></span>Manhattan</span></td><td class="num" title="Wait assessment 80.6% · 5.6 incidents/10k"><div class="bar-cell"><span>42.8</span><span class="mini-bar"><i style="width:42.8%"></i></span></div></td><td class="num" title="120.0 311 complaints/1k (noise 58.5, heat 49.5, constr 12.0)"><div class="bar-cell"><span>20.0</span><span class="mini-bar"><i style="width:20.0%"></i></span></div></td><td class="num" title="Dock uptime 81.2% · 14.8 stations/km2"><div class="bar-cell"><span>67.6</span><span class="mini-bar"><i style="width:67.6%"></i></span></div></td><td class="num" title="31m raw + 1 transfer(s) (36m effective)"><div class="bar-cell"><span>36.1</span><span class="mini-bar"><i style="width:36.1%"></i></span></div></td><td class="num comp-cell">40.4</td><td class="num rent-cell">$2,450</td><td class="num"><span class="res-pill res-good">-$83</span><span class="res-sub">(-3.3%)</span></td><td class="num" title="31m raw + 1 transfer(s) (36m effective)"><strong>36m</strong><span class="res-sub">31m + 1 xfer</span></td><td class="center"><span class="muted-dash">—</span></td></tr>
+<tr data-id="crown-heights" class=""><td class="num rank-cell">20</td><td class="name-cell"><div class="nb-name">Crown Heights</div><div class="line-row"><span class="line-pill">2</span><span class="line-pill">3</span><span class="line-pill">4</span><span class="line-pill">5</span><span class="line-pill">A</span><span class="line-pill line-more">+2</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#176b53"></span>Brooklyn</span></td><td class="num" title="Wait assessment 78.6% · 6.4 incidents/10k"><div class="bar-cell"><span>22.6</span><span class="mini-bar"><i style="width:22.6%"></i></span></div></td><td class="num" title="117.0 311 complaints/1k (noise 56.0, heat 44.0, constr 17.0)"><div class="bar-cell"><span>23.3</span><span class="mini-bar"><i style="width:23.3%"></i></span></div></td><td class="num" title="Dock uptime 83.4% · 17.9 stations/km2"><div class="bar-cell"><span>72.0</span><span class="mini-bar"><i style="width:72.0%"></i></span></div></td><td class="num" title="31m raw + 0 transfer(s) (31m effective)"><div class="bar-cell"><span>50.0</span><span class="mini-bar"><i style="width:50.0%"></i></span></div></td><td class="num comp-cell">39.5</td><td class="num rent-cell">$2,950</td><td class="num"><span class="res-pill res-bad">+$447</span><span class="res-sub">(+17.9%)</span></td><td class="num" title="31m raw + 0 transfer(s) (31m effective)"><strong>31m</strong><span class="res-sub">31m · direct</span></td><td class="center"><span class="muted-dash">—</span></td></tr>
+<tr data-id="pelham-bay" class="pareto-row"><td class="num rank-cell">21</td><td class="name-cell"><div class="nb-name">Pelham Bay</div><div class="line-row"><span class="line-pill">6</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#b54534"></span>Bronx</span></td><td class="num" title="Wait assessment 78.8% · 5.9 incidents/10k"><div class="bar-cell"><span>28.9</span><span class="mini-bar"><i style="width:28.9%"></i></span></div></td><td class="num" title="55.0 311 complaints/1k (noise 23.0, heat 23.0, constr 9.0)"><div class="bar-cell"><span>92.2</span><span class="mini-bar"><i style="width:92.2%"></i></span></div></td><td class="num" title="Dock uptime 12.0% · 0.8 stations/km2"><div class="bar-cell"><span>0.0</span><span class="mini-bar"><i style="width:0.0%"></i></span></div></td><td class="num" title="43m raw + 0 transfer(s) (43m effective)"><div class="bar-cell"><span>16.7</span><span class="mini-bar"><i style="width:16.7%"></i></span></div></td><td class="num comp-cell">35.9</td><td class="num rent-cell">$2,050</td><td class="num"><span class="res-pill res-good">-$327</span><span class="res-sub">(-13.7%)</span></td><td class="num" title="43m raw + 0 transfer(s) (43m effective)"><strong>43m</strong><span class="res-sub">43m · direct</span></td><td class="center"><span class="pareto-badge">Best Value</span></td></tr>
+<tr data-id="concourse" class=""><td class="num rank-cell">22</td><td class="name-cell"><div class="nb-name">Concourse</div><div class="line-row"><span class="line-pill">B</span><span class="line-pill">D</span><span class="line-pill">4</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#b54534"></span>Bronx</span></td><td class="num" title="Wait assessment 77.9% · 6.6 incidents/10k"><div class="bar-cell"><span>16.4</span><span class="mini-bar"><i style="width:16.4%"></i></span></div></td><td class="num" title="126.0 311 complaints/1k (noise 59.0, heat 54.0, constr 13.0)"><div class="bar-cell"><span>13.3</span><span class="mini-bar"><i style="width:13.3%"></i></span></div></td><td class="num" title="Dock uptime 76.2% · 12.1 stations/km2"><div class="bar-cell"><span>61.2</span><span class="mini-bar"><i style="width:61.2%"></i></span></div></td><td class="num" title="29m raw + 0 transfer(s) (29m effective)"><div class="bar-cell"><span>55.6</span><span class="mini-bar"><i style="width:55.6%"></i></span></div></td><td class="num comp-cell">34.4</td><td class="num rent-cell">$2,150</td><td class="num"><span class="res-pill res-good">-$174</span><span class="res-sub">(-7.5%)</span></td><td class="num" title="29m raw + 0 transfer(s) (29m effective)"><strong>29m</strong><span class="res-sub">29m · direct</span></td><td class="center"><span class="muted-dash">—</span></td></tr>
+<tr data-id="bay-ridge" class=""><td class="num rank-cell">23</td><td class="name-cell"><div class="nb-name">Bay Ridge</div><div class="line-row"><span class="line-pill">R</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#176b53"></span>Brooklyn</span></td><td class="num" title="Wait assessment 76.8% · 6.8 incidents/10k"><div class="bar-cell"><span>7.7</span><span class="mini-bar"><i style="width:7.7%"></i></span></div></td><td class="num" title="52.0 311 complaints/1k (noise 24.0, heat 18.0, constr 10.0)"><div class="bar-cell"><span>95.6</span><span class="mini-bar"><i style="width:95.6%"></i></span></div></td><td class="num" title="Dock uptime 42.0% · 3.2 stations/km2"><div class="bar-cell"><span>26.1</span><span class="mini-bar"><i style="width:26.1%"></i></span></div></td><td class="num" title="44m raw + 1 transfer(s) (49m effective)"><div class="bar-cell"><span>0.0</span><span class="mini-bar"><i style="width:0.0%"></i></span></div></td><td class="num comp-cell">31.4</td><td class="num rent-cell">$2,300</td><td class="num"><span class="res-pill res-bad">+$79</span><span class="res-sub">(+3.6%)</span></td><td class="num" title="44m raw + 1 transfer(s) (49m effective)"><strong>49m</strong><span class="res-sub">44m + 1 xfer</span></td><td class="center"><span class="muted-dash">—</span></td></tr>
+<tr data-id="fordham" class="pareto-row"><td class="num rank-cell">24</td><td class="name-cell"><div class="nb-name">Fordham</div><div class="line-row"><span class="line-pill">B</span><span class="line-pill">D</span><span class="line-pill">4</span></div></td><td><span class="borough-tag"><span class="b-dot" style="background:#b54534"></span>Bronx</span></td><td class="num" title="Wait assessment 76.2% · 7.2 incidents/10k"><div class="bar-cell"><span>0.0</span><span class="mini-bar"><i style="width:0.0%"></i></span></div></td><td class="num" title="138.0 311 complaints/1k (noise 66.0, heat 58.0, constr 14.0)"><div class="bar-cell"><span>0.0</span><span class="mini-bar"><i style="width:0.0%"></i></span></div></td><td class="num" title="Dock uptime 71.5% · 10.4 stations/km2"><div class="bar-cell"><span>56.0</span><span class="mini-bar"><i style="width:56.0%"></i></span></div></td><td class="num" title="34m raw + 0 transfer(s) (34m effective)"><div class="bar-cell"><span>41.7</span><span class="mini-bar"><i style="width:41.7%"></i></span></div></td><td class="num comp-cell">21.6</td><td class="num rent-cell">$1,950</td><td class="num"><span class="res-pill res-bad">+$70</span><span class="res-sub">(+3.7%)</span></td><td class="num" title="34m raw + 0 transfer(s) (34m effective)"><strong>34m</strong><span class="res-sub">34m · direct</span></td><td class="center"><span class="pareto-badge">Best Value</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -865,17 +930,18 @@
   <section aria-label="Methodology and provenance">
     <div class="section-head">
       <h2>Methodology &amp; Data-Source Provenance</h2>
-      <span class="prov-badge"><span class="prov-dot"></span>Fixture-proven v0.1 benchmark snapshot</span>
+      <span class="prov-badge"><span class="prov-dot"></span>Fixture-proven v0.2 benchmark snapshot</span>
     </div>
     <div class="method-grid">
       <div class="panel">
         <h2>1. Normalization &amp; Composite Score</h2>
-        <p class="panel-sub">Every sub-score scales 0–100 across the full 24-neighborhood benchmark cohort so filter changes never distort a neighborhood's standalone sub-scores.</p>
+        <p class="panel-sub">Every sub-score scales 0–100 across the full 24-neighborhood benchmark cohort per active work hub so filter changes never distort standalone sub-scores.</p>
         <div class="formula-box">
           transit = 0.60·scale(wait_pct) + 0.40·inv(incidents_10k)<br>
           street  = inv(311_complaints_per_1k)<br>
           bike    = 0.65·scale(dock_avail_pct) + 0.35·scale(stations_km2)<br>
-          score   = (w_t·transit + w_s·street + w_b·bike) / (w_t + w_s + w_b)
+          commute = inv(minutes + 5·transfers)  [per active work hub]<br>
+          score   = (w_t·transit + w_s·street + w_b·bike + w_c·commute) / (w_t + w_s + w_b + w_c)
         </div>
       </div>
       <div class="panel">
@@ -893,7 +959,7 @@
     <div class="panel" style="margin-top:16px;">
       <h2>Public Data Sources &amp; Live Fetchers</h2>
       <p class="panel-sub">
-        This v0.1 page renders from <code>data/fixtures/nyc_neighborhoods_benchmark.json</code> (Fixture-proven v0.1 benchmark snapshot). To pull dated live public snapshots directly from Socrata and Citi Bike GBFS without API keys, run <code>python -m nyc_atlas.fetch --out-dir data/snapshots</code> (or <code>--dry-run</code> to inspect queries).
+        This v0.2 page renders from <code>data/fixtures/nyc_neighborhoods_benchmark.json</code> (Fixture-proven v0.2 benchmark snapshot). To pull dated live public snapshots directly from Socrata and Citi Bike GBFS without API keys, run <code>python -m nyc_atlas.fetch --out-dir data/snapshots</code> (or <code>--dry-run</code> to inspect queries).
       </p>
       <div style="overflow-x:auto;">
         <table class="sources-table">
@@ -916,11 +982,12 @@
         </table>
       </div>
       <ul class="caveat-list">
-        <li><strong>Fixture vs live distinction:</strong> Current charts reflect a curated v0.1 benchmark fixture calibrated to public NYC schemas rather than an automated nightly scrape.</li>
+        <li><strong>Fixture vs live distinction:</strong> Current charts reflect a curated v0.2 benchmark fixture calibrated to public NYC schemas rather than an automated nightly scrape.</li>
+        <li><strong>Work-hub transfer penalty:</strong> Effective commute adds a heuristic +5 minutes per required subway transfer across four NYC job hubs (Midtown / Grand Central, Hudson Yards / Penn, FiDi / Fulton St, Downtown Brooklyn).</li>
         <li><strong>Asking rent ≠ effective renewal rent:</strong> Median 1BR asking rents reflect newly listed market-rate inventory and omit rent-stabilized renewals.</li>
         <li><strong>311 reporting propensity:</strong> Complaint density combines physical street/building nuisance with neighborhood reporting propensity.</li>
         <li><strong>Outer-borough Citi Bike coverage:</strong> Neighborhoods outside Citi Bike's core expansion grid (e.g., Riverdale, Pelham Bay, Bay Ridge) score near zero on bike access by design; lower the Bike Access slider if bike share is irrelevant to your commute.</li>
-        <li><strong>Unmeasured amenities:</strong> Fair-value OLS residuals capture rent deviations relative to transit, 311 quietness, and bike access only — not waterfront views, school zoning, or park proximity.</li>
+        <li><strong>Unmeasured amenities:</strong> Fair-value OLS residuals capture rent deviations relative to transit, 311 quietness, bike access, and hub commute speed — not waterfront views, school zoning, or park proximity.</li>
       </ul>
     </div>
   </section>
@@ -931,19 +998,26 @@
   </footer>
 </div>
 
-<script id="atlas-data" type="application/json">{"provenance":"fixture-proven-v0.1-benchmark-snapshot","provenance_badge":"Fixture-proven v0.1 benchmark snapshot","snapshot_date":"2026-11-22","bounds":{"wait_min":76.2,"wait_max":86.2,"incidents_min":3.3,"incidents_max":7.2,"complaints_min":48.0,"complaints_max":138.0,"bike_avail_min":12.0,"bike_avail_max":93.1,"bike_density_min":0.8,"bike_density_max":41.2,"rent_min":1950.0,"rent_max":4850.0},"borough_colors":{"Manhattan":"#234b7a","Brooklyn":"#176b53","Queens":"#c47a1c","Bronx":"#b54534"},"constants":{"transit_wait_weight":0.6,"transit_incidents_weight":0.4,"bike_dock_avail_weight":0.65,"bike_density_weight":0.35},"defaults":{"transit":40,"street":35,"bike":25,"max_rent":4850},"records":[{"id":"chelsea","name":"Chelsea","borough":"Manhattan","subway_lines":["A","C","E","1","2","3","F","M","L"],"midtown_commute_min":12,"mta_wait_assessment_pct":82.8,"mta_incidents_per_10k":4.9,"nyc311_noise_per_1k":54.0,"nyc311_heat_per_1k":21.0,"nyc311_construction_per_1k":31.0,"nyc311_per_1k_pop":106.0,"citibike_dock_avail_pct":92.4,"citibike_stations_per_sqkm":38.5,"median_asking_rent_usd":4850.0,"notes":"Dense multi-line subway hub and top-tier bike density paired with Manhattan core construction and rent premium."},{"id":"upper-west-side","name":"Upper West Side","borough":"Manhattan","subway_lines":["1","2","3","B","C"],"midtown_commute_min":18,"mta_wait_assessment_pct":83.6,"mta_incidents_per_10k":4.4,"nyc311_noise_per_1k":36.0,"nyc311_heat_per_1k":19.5,"nyc311_construction_per_1k":18.5,"nyc311_per_1k_pop":74.0,"citibike_dock_avail_pct":91.2,"citibike_stations_per_sqkm":27.4,"median_asking_rent_usd":4450.0,"notes":"Strong Broadway/CPW transit reliability and calm residential side streets at a high asking-rent baseline."},{"id":"upper-east-side","name":"Upper East Side","borough":"Manhattan","subway_lines":["4","5","6","Q"],"midtown_commute_min":17,"mta_wait_assessment_pct":85.8,"mta_incidents_per_10k":3.5,"nyc311_noise_per_1k":29.5,"nyc311_heat_per_1k":15.5,"nyc311_construction_per_1k":17.0,"nyc311_per_1k_pop":62.0,"citibike_dock_avail_pct":91.4,"citibike_stations_per_sqkm":29.2,"median_asking_rent_usd":4150.0,"notes":"Second Avenue Q relief and high Lexington Avenue frequency give top-quartile transit and quiet residential blocks."},{"id":"east-village","name":"East Village","borough":"Manhattan","subway_lines":["L","6","N","R","W","F"],"midtown_commute_min":16,"mta_wait_assessment_pct":83.1,"mta_incidents_per_10k":4.6,"nyc311_noise_per_1k":72.5,"nyc311_heat_per_1k":26.5,"nyc311_construction_per_1k":22.0,"nyc311_per_1k_pop":121.0,"citibike_dock_avail_pct":93.1,"citibike_stations_per_sqkm":41.2,"median_asking_rent_usd":4350.0,"notes":"Highest Citi Bike station density in cohort; heavy nightlife noise complaints pull down street quietness."},{"id":"central-harlem","name":"Central Harlem","borough":"Manhattan","subway_lines":["2","3","A","B","C","D"],"midtown_commute_min":24,"mta_wait_assessment_pct":79.4,"mta_incidents_per_10k":6.1,"nyc311_noise_per_1k":62.0,"nyc311_heat_per_1k":48.0,"nyc311_construction_per_1k":16.0,"nyc311_per_1k_pop":126.0,"citibike_dock_avail_pct":84.5,"citibike_stations_per_sqkm":19.6,"median_asking_rent_usd":2850.0,"notes":"Multiple express trunks into Midtown with solid bike coverage, offset by elevated winter heat/hot-water filings."},{"id":"washington-heights","name":"Washington Heights","borough":"Manhattan","subway_lines":["A","1","C"],"midtown_commute_min":31,"mta_wait_assessment_pct":80.6,"mta_incidents_per_10k":5.6,"nyc311_noise_per_1k":58.5,"nyc311_heat_per_1k":49.5,"nyc311_construction_per_1k":12.0,"nyc311_per_1k_pop":120.0,"citibike_dock_avail_pct":81.2,"citibike_stations_per_sqkm":14.8,"median_asking_rent_usd":2450.0,"notes":"Express A-train access at upper-Manhattan rents; pre-war heating complaints dominate 311 totals."},{"id":"park-slope","name":"Park Slope","borough":"Brooklyn","subway_lines":["F","G","2","3","B","Q","R"],"midtown_commute_min":27,"mta_wait_assessment_pct":81.9,"mta_incidents_per_10k":5.0,"nyc311_noise_per_1k":27.5,"nyc311_heat_per_1k":14.5,"nyc311_construction_per_1k":15.0,"nyc311_per_1k_pop":57.0,"citibike_dock_avail_pct":89.8,"citibike_stations_per_sqkm":25.2,"median_asking_rent_usd":3950.0,"notes":"Low 311 nuisance density and reliable bike network with strong brownstone-belt rent pricing."},{"id":"williamsburg","name":"Williamsburg","borough":"Brooklyn","subway_lines":["L","G","J","M","Z"],"midtown_commute_min":19,"mta_wait_assessment_pct":85.4,"mta_incidents_per_10k":3.6,"nyc311_noise_per_1k":61.0,"nyc311_heat_per_1k":17.5,"nyc311_construction_per_1k":28.5,"nyc311_per_1k_pop":107.0,"citibike_dock_avail_pct":92.8,"citibike_stations_per_sqkm":31.4,"median_asking_rent_usd":4400.0,"notes":"CBTC-equipped L line drives top transit metrics alongside dense Citi Bike docks, priced near core Manhattan."},{"id":"fort-greene","name":"Fort Greene","borough":"Brooklyn","subway_lines":["C","G","B","Q","R","2","3","4","5"],"midtown_commute_min":22,"mta_wait_assessment_pct":82.4,"mta_incidents_per_10k":4.8,"nyc311_noise_per_1k":38.0,"nyc311_heat_per_1k":18.0,"nyc311_construction_per_1k":23.0,"nyc311_per_1k_pop":79.0,"citibike_dock_avail_pct":90.4,"citibike_stations_per_sqkm":28.1,"median_asking_rent_usd":3850.0,"notes":"Atlantic Terminal transfer redundancy and dense bike stations balanced against active infill construction."},{"id":"crown-heights","name":"Crown Heights","borough":"Brooklyn","subway_lines":["2","3","4","5","A","C","S"],"midtown_commute_min":31,"mta_wait_assessment_pct":78.6,"mta_incidents_per_10k":6.4,"nyc311_noise_per_1k":56.0,"nyc311_heat_per_1k":44.0,"nyc311_construction_per_1k":17.0,"nyc311_per_1k_pop":117.0,"citibike_dock_avail_pct":83.4,"citibike_stations_per_sqkm":17.9,"median_asking_rent_usd":2950.0,"notes":"Broad Eastern Parkway / Fulton express coverage with moderate rents and higher winter heating 311 load."},{"id":"bushwick","name":"Bushwick","borough":"Brooklyn","subway_lines":["L","M","J","Z"],"midtown_commute_min":28,"mta_wait_assessment_pct":83.2,"mta_incidents_per_10k":4.5,"nyc311_noise_per_1k":64.5,"nyc311_heat_per_1k":31.5,"nyc311_construction_per_1k":24.0,"nyc311_per_1k_pop":120.0,"citibike_dock_avail_pct":86.2,"citibike_stations_per_sqkm":21.5,"median_asking_rent_usd":3150.0,"notes":"Strong L-line spacing and solid Citi Bike coverage, offset by nightlife and renovation noise."},{"id":"sunset-park","name":"Sunset Park","borough":"Brooklyn","subway_lines":["D","N","R"],"midtown_commute_min":34,"mta_wait_assessment_pct":79.8,"mta_incidents_per_10k":5.7,"nyc311_noise_per_1k":34.0,"nyc311_heat_per_1k":27.0,"nyc311_construction_per_1k":13.0,"nyc311_per_1k_pop":74.0,"citibike_dock_avail_pct":78.5,"citibike_stations_per_sqkm":11.4,"median_asking_rent_usd":2400.0,"notes":"Fourth Avenue express trains and quieter residential avenues deliver strong value below $2,500/mo."},{"id":"bay-ridge","name":"Bay Ridge","borough":"Brooklyn","subway_lines":["R"],"midtown_commute_min":44,"mta_wait_assessment_pct":76.8,"mta_incidents_per_10k":6.8,"nyc311_noise_per_1k":24.0,"nyc311_heat_per_1k":18.0,"nyc311_construction_per_1k":10.0,"nyc311_per_1k_pop":52.0,"citibike_dock_avail_pct":42.0,"citibike_stations_per_sqkm":3.2,"median_asking_rent_usd":2300.0,"notes":"Exceptionally quiet streets and low rent traded against single-line R local service and sparse bike docks."},{"id":"long-island-city","name":"Long Island City","borough":"Queens","subway_lines":["7","E","M","G","N","W"],"midtown_commute_min":13,"mta_wait_assessment_pct":86.2,"mta_incidents_per_10k":3.3,"nyc311_noise_per_1k":30.5,"nyc311_heat_per_1k":10.5,"nyc311_construction_per_1k":26.0,"nyc311_per_1k_pop":67.0,"citibike_dock_avail_pct":92.2,"citibike_stations_per_sqkm":26.4,"median_asking_rent_usd":3900.0,"notes":"One-stop CBTC 7-train access to Grand Central and modern building stock with minimal heat filings."},{"id":"astoria","name":"Astoria","borough":"Queens","subway_lines":["N","W","M","R"],"midtown_commute_min":21,"mta_wait_assessment_pct":81.2,"mta_incidents_per_10k":5.1,"nyc311_noise_per_1k":35.0,"nyc311_heat_per_1k":21.0,"nyc311_construction_per_1k":16.0,"nyc311_per_1k_pop":72.0,"citibike_dock_avail_pct":87.9,"citibike_stations_per_sqkm":19.8,"median_asking_rent_usd":2900.0,"notes":"Balanced Queens all-rounder: fast Midtown ride, mature Citi Bike grid, and restrained asking rents."},{"id":"sunnyside","name":"Sunnyside","borough":"Queens","subway_lines":["7"],"midtown_commute_min":20,"mta_wait_assessment_pct":84.6,"mta_incidents_per_10k":3.9,"nyc311_noise_per_1k":34.0,"nyc311_heat_per_1k":23.0,"nyc311_construction_per_1k":13.0,"nyc311_per_1k_pop":70.0,"citibike_dock_avail_pct":84.8,"citibike_stations_per_sqkm":14.5,"median_asking_rent_usd":2650.0,"notes":"CBTC 7-line reliability, calm garden-apartment blocks, and Citi Bike access well below fair-value rent."},{"id":"jackson-heights","name":"Jackson Heights","borough":"Queens","subway_lines":["7","E","F","M","R"],"midtown_commute_min":26,"mta_wait_assessment_pct":83.9,"mta_incidents_per_10k":4.3,"nyc311_noise_per_1k":46.0,"nyc311_heat_per_1k":31.0,"nyc311_construction_per_1k":14.0,"nyc311_per_1k_pop":91.0,"citibike_dock_avail_pct":79.0,"citibike_stations_per_sqkm":10.6,"median_asking_rent_usd":2500.0,"notes":"Five-line transit node at Roosevelt Ave/74th St with strong train reliability at moderate Queens rents."},{"id":"forest-hills","name":"Forest Hills","borough":"Queens","subway_lines":["E","F","M","R"],"midtown_commute_min":30,"mta_wait_assessment_pct":82.1,"mta_incidents_per_10k":4.7,"nyc311_noise_per_1k":21.0,"nyc311_heat_per_1k":16.0,"nyc311_construction_per_1k":11.0,"nyc311_per_1k_pop":48.0,"citibike_dock_avail_pct":54.0,"citibike_stations_per_sqkm":4.8,"median_asking_rent_usd":2750.0,"notes":"Queens Boulevard express service and among the lowest 311 complaint rates citywide; lighter Citi Bike footprint."},{"id":"ridgewood","name":"Ridgewood","borough":"Queens","subway_lines":["M","L"],"midtown_commute_min":31,"mta_wait_assessment_pct":84.1,"mta_incidents_per_10k":4.0,"nyc311_noise_per_1k":37.5,"nyc311_heat_per_1k":20.5,"nyc311_construction_per_1k":15.0,"nyc311_per_1k_pop":73.0,"citibike_dock_avail_pct":86.1,"citibike_stations_per_sqkm":18.4,"median_asking_rent_usd":2850.0,"notes":"L/M reliability and expanding Queens-Brooklyn border Citi Bike docks with calmer blocks than Bushwick."},{"id":"mott-haven","name":"Mott Haven","borough":"Bronx","subway_lines":["2","4","5","6"],"midtown_commute_min":24,"mta_wait_assessment_pct":79.1,"mta_incidents_per_10k":6.2,"nyc311_noise_per_1k":58.0,"nyc311_heat_per_1k":42.0,"nyc311_construction_per_1k":25.0,"nyc311_per_1k_pop":125.0,"citibike_dock_avail_pct":80.5,"citibike_stations_per_sqkm":16.2,"median_asking_rent_usd":2550.0,"notes":"Fastest Bronx subway reach to Midtown and growing waterfront bike network alongside rapid construction."},{"id":"concourse","name":"Concourse","borough":"Bronx","subway_lines":["B","D","4"],"midtown_commute_min":29,"mta_wait_assessment_pct":77.9,"mta_incidents_per_10k":6.6,"nyc311_noise_per_1k":59.0,"nyc311_heat_per_1k":54.0,"nyc311_construction_per_1k":13.0,"nyc311_per_1k_pop":126.0,"citibike_dock_avail_pct":76.2,"citibike_stations_per_sqkm":12.1,"median_asking_rent_usd":2150.0,"notes":"Two direct Manhattan trunks (Grand Concourse and Jerome Ave) with low rent and elevated heating 311 volume."},{"id":"riverdale","name":"Riverdale","borough":"Bronx","subway_lines":["1"],"midtown_commute_min":41,"mta_wait_assessment_pct":80.4,"mta_incidents_per_10k":5.3,"nyc311_noise_per_1k":19.5,"nyc311_heat_per_1k":20.5,"nyc311_construction_per_1k":8.0,"nyc311_per_1k_pop":48.0,"citibike_dock_avail_pct":18.0,"citibike_stations_per_sqkm":1.1,"median_asking_rent_usd":2350.0,"notes":"Tied for lowest 311 complaint density in the cohort; minimal Citi Bike station presence outside Broadway corridor."},{"id":"pelham-bay","name":"Pelham Bay","borough":"Bronx","subway_lines":["6"],"midtown_commute_min":43,"mta_wait_assessment_pct":78.8,"mta_incidents_per_10k":5.9,"nyc311_noise_per_1k":23.0,"nyc311_heat_per_1k":23.0,"nyc311_construction_per_1k":9.0,"nyc311_per_1k_pop":55.0,"citibike_dock_avail_pct":12.0,"citibike_stations_per_sqkm":0.8,"median_asking_rent_usd":2050.0,"notes":"Quiet residential eastern Bronx terminus on the 6 line with low rent and near-zero Citi Bike coverage."},{"id":"fordham","name":"Fordham","borough":"Bronx","subway_lines":["B","D","4"],"midtown_commute_min":34,"mta_wait_assessment_pct":76.2,"mta_incidents_per_10k":7.2,"nyc311_noise_per_1k":66.0,"nyc311_heat_per_1k":58.0,"nyc311_construction_per_1k":14.0,"nyc311_per_1k_pop":138.0,"citibike_dock_avail_pct":71.5,"citibike_stations_per_sqkm":10.4,"median_asking_rent_usd":1950.0,"notes":"Lowest median 1BR asking rent in cohort; commercial corridor noise and winter heat filings weigh on 311 score."}]}</script>
+<script id="atlas-data" type="application/json">{"provenance":"fixture-proven-v0.2-benchmark-snapshot","provenance_badge":"Fixture-proven v0.2 benchmark snapshot","snapshot_date":"2026-11-23","bounds":{"wait_min":76.2,"wait_max":86.2,"incidents_min":3.3,"incidents_max":7.2,"complaints_min":48.0,"complaints_max":138.0,"bike_avail_min":12.0,"bike_avail_max":93.1,"bike_density_min":0.8,"bike_density_max":41.2,"rent_min":1950.0,"rent_max":4850.0,"hub_commute_bounds":{"midtown_grand_central":[13.0,49.0],"hudson_yards_penn":[8.0,53.0],"fidi_fulton":[14.0,55.0],"downtown_brooklyn":[7.0,62.0]}},"borough_colors":{"Manhattan":"#234b7a","Brooklyn":"#176b53","Queens":"#c47a1c","Bronx":"#b54534"},"work_hubs":[{"id":"midtown_grand_central","label":"Midtown / Grand Central"},{"id":"hudson_yards_penn","label":"Hudson Yards / Penn"},{"id":"fidi_fulton","label":"FiDi / Fulton St"},{"id":"downtown_brooklyn","label":"Downtown Brooklyn"}],"constants":{"transit_wait_weight":0.6,"transit_incidents_weight":0.4,"bike_dock_avail_weight":0.65,"bike_density_weight":0.35,"transfer_penalty_min":5.0},"defaults":{"transit":30,"street":25,"bike":20,"commute":25,"hub":"midtown_grand_central","max_rent":4850,"max_commute":65,"commute_min":5,"commute_max":65},"records":[{"id":"chelsea","name":"Chelsea","borough":"Manhattan","subway_lines":["A","C","E","1","2","3","F","M","L"],"midtown_commute_min":12,"mta_wait_assessment_pct":82.8,"mta_incidents_per_10k":4.9,"nyc311_noise_per_1k":54.0,"nyc311_heat_per_1k":21.0,"nyc311_construction_per_1k":31.0,"nyc311_per_1k_pop":106.0,"citibike_dock_avail_pct":92.4,"citibike_stations_per_sqkm":38.5,"median_asking_rent_usd":4850.0,"notes":"Dense multi-line subway hub and top-tier bike density paired with Manhattan core construction and rent premium.","hub_commutes":{"midtown_grand_central":{"minutes":12,"transfers":1},"hudson_yards_penn":{"minutes":8,"transfers":0},"fidi_fulton":{"minutes":14,"transfers":0},"downtown_brooklyn":{"minutes":22,"transfers":0}}},{"id":"upper-west-side","name":"Upper West Side","borough":"Manhattan","subway_lines":["1","2","3","B","C"],"midtown_commute_min":18,"mta_wait_assessment_pct":83.6,"mta_incidents_per_10k":4.4,"nyc311_noise_per_1k":36.0,"nyc311_heat_per_1k":19.5,"nyc311_construction_per_1k":18.5,"nyc311_per_1k_pop":74.0,"citibike_dock_avail_pct":91.2,"citibike_stations_per_sqkm":27.4,"median_asking_rent_usd":4450.0,"notes":"Strong Broadway/CPW transit reliability and calm residential side streets at a high asking-rent baseline.","hub_commutes":{"midtown_grand_central":{"minutes":18,"transfers":1},"hudson_yards_penn":{"minutes":14,"transfers":0},"fidi_fulton":{"minutes":23,"transfers":0},"downtown_brooklyn":{"minutes":31,"transfers":0}}},{"id":"upper-east-side","name":"Upper East Side","borough":"Manhattan","subway_lines":["4","5","6","Q"],"midtown_commute_min":17,"mta_wait_assessment_pct":85.8,"mta_incidents_per_10k":3.5,"nyc311_noise_per_1k":29.5,"nyc311_heat_per_1k":15.5,"nyc311_construction_per_1k":17.0,"nyc311_per_1k_pop":62.0,"citibike_dock_avail_pct":91.4,"citibike_stations_per_sqkm":29.2,"median_asking_rent_usd":4150.0,"notes":"Second Avenue Q relief and high Lexington Avenue frequency give top-quartile transit and quiet residential blocks.","hub_commutes":{"midtown_grand_central":{"minutes":17,"transfers":0},"hudson_yards_penn":{"minutes":22,"transfers":1},"fidi_fulton":{"minutes":22,"transfers":0},"downtown_brooklyn":{"minutes":30,"transfers":0}}},{"id":"east-village","name":"East Village","borough":"Manhattan","subway_lines":["L","6","N","R","W","F"],"midtown_commute_min":16,"mta_wait_assessment_pct":83.1,"mta_incidents_per_10k":4.6,"nyc311_noise_per_1k":72.5,"nyc311_heat_per_1k":26.5,"nyc311_construction_per_1k":22.0,"nyc311_per_1k_pop":121.0,"citibike_dock_avail_pct":93.1,"citibike_stations_per_sqkm":41.2,"median_asking_rent_usd":4350.0,"notes":"Highest Citi Bike station density in cohort; heavy nightlife noise complaints pull down street quietness.","hub_commutes":{"midtown_grand_central":{"minutes":16,"transfers":0},"hudson_yards_penn":{"minutes":17,"transfers":1},"fidi_fulton":{"minutes":15,"transfers":1},"downtown_brooklyn":{"minutes":20,"transfers":0}}},{"id":"central-harlem","name":"Central Harlem","borough":"Manhattan","subway_lines":["2","3","A","B","C","D"],"midtown_commute_min":24,"mta_wait_assessment_pct":79.4,"mta_incidents_per_10k":6.1,"nyc311_noise_per_1k":62.0,"nyc311_heat_per_1k":48.0,"nyc311_construction_per_1k":16.0,"nyc311_per_1k_pop":126.0,"citibike_dock_avail_pct":84.5,"citibike_stations_per_sqkm":19.6,"median_asking_rent_usd":2850.0,"notes":"Multiple express trunks into Midtown with solid bike coverage, offset by elevated winter heat/hot-water filings.","hub_commutes":{"midtown_grand_central":{"minutes":24,"transfers":1},"hudson_yards_penn":{"minutes":19,"transfers":0},"fidi_fulton":{"minutes":28,"transfers":0},"downtown_brooklyn":{"minutes":36,"transfers":0}}},{"id":"washington-heights","name":"Washington Heights","borough":"Manhattan","subway_lines":["A","1","C"],"midtown_commute_min":31,"mta_wait_assessment_pct":80.6,"mta_incidents_per_10k":5.6,"nyc311_noise_per_1k":58.5,"nyc311_heat_per_1k":49.5,"nyc311_construction_per_1k":12.0,"nyc311_per_1k_pop":120.0,"citibike_dock_avail_pct":81.2,"citibike_stations_per_sqkm":14.8,"median_asking_rent_usd":2450.0,"notes":"Express A-train access at upper-Manhattan rents; pre-war heating complaints dominate 311 totals.","hub_commutes":{"midtown_grand_central":{"minutes":31,"transfers":1},"hudson_yards_penn":{"minutes":26,"transfers":0},"fidi_fulton":{"minutes":35,"transfers":0},"downtown_brooklyn":{"minutes":43,"transfers":0}}},{"id":"park-slope","name":"Park Slope","borough":"Brooklyn","subway_lines":["F","G","2","3","B","Q","R"],"midtown_commute_min":27,"mta_wait_assessment_pct":81.9,"mta_incidents_per_10k":5.0,"nyc311_noise_per_1k":27.5,"nyc311_heat_per_1k":14.5,"nyc311_construction_per_1k":15.0,"nyc311_per_1k_pop":57.0,"citibike_dock_avail_pct":89.8,"citibike_stations_per_sqkm":25.2,"median_asking_rent_usd":3950.0,"notes":"Low 311 nuisance density and reliable bike network with strong brownstone-belt rent pricing.","hub_commutes":{"midtown_grand_central":{"minutes":27,"transfers":1},"hudson_yards_penn":{"minutes":26,"transfers":0},"fidi_fulton":{"minutes":20,"transfers":0},"downtown_brooklyn":{"minutes":11,"transfers":0}}},{"id":"williamsburg","name":"Williamsburg","borough":"Brooklyn","subway_lines":["L","G","J","M","Z"],"midtown_commute_min":19,"mta_wait_assessment_pct":85.4,"mta_incidents_per_10k":3.6,"nyc311_noise_per_1k":61.0,"nyc311_heat_per_1k":17.5,"nyc311_construction_per_1k":28.5,"nyc311_per_1k_pop":107.0,"citibike_dock_avail_pct":92.8,"citibike_stations_per_sqkm":31.4,"median_asking_rent_usd":4400.0,"notes":"CBTC-equipped L line drives top transit metrics alongside dense Citi Bike docks, priced near core Manhattan.","hub_commutes":{"midtown_grand_central":{"minutes":19,"transfers":1},"hudson_yards_penn":{"minutes":22,"transfers":1},"fidi_fulton":{"minutes":18,"transfers":0},"downtown_brooklyn":{"minutes":18,"transfers":0}}},{"id":"fort-greene","name":"Fort Greene","borough":"Brooklyn","subway_lines":["C","G","B","Q","R","2","3","4","5"],"midtown_commute_min":22,"mta_wait_assessment_pct":82.4,"mta_incidents_per_10k":4.8,"nyc311_noise_per_1k":38.0,"nyc311_heat_per_1k":18.0,"nyc311_construction_per_1k":23.0,"nyc311_per_1k_pop":79.0,"citibike_dock_avail_pct":90.4,"citibike_stations_per_sqkm":28.1,"median_asking_rent_usd":3850.0,"notes":"Atlantic Terminal transfer redundancy and dense bike stations balanced against active infill construction.","hub_commutes":{"midtown_grand_central":{"minutes":22,"transfers":0},"hudson_yards_penn":{"minutes":23,"transfers":0},"fidi_fulton":{"minutes":14,"transfers":0},"downtown_brooklyn":{"minutes":7,"transfers":0}}},{"id":"crown-heights","name":"Crown Heights","borough":"Brooklyn","subway_lines":["2","3","4","5","A","C","S"],"midtown_commute_min":31,"mta_wait_assessment_pct":78.6,"mta_incidents_per_10k":6.4,"nyc311_noise_per_1k":56.0,"nyc311_heat_per_1k":44.0,"nyc311_construction_per_1k":17.0,"nyc311_per_1k_pop":117.0,"citibike_dock_avail_pct":83.4,"citibike_stations_per_sqkm":17.9,"median_asking_rent_usd":2950.0,"notes":"Broad Eastern Parkway / Fulton express coverage with moderate rents and higher winter heating 311 load.","hub_commutes":{"midtown_grand_central":{"minutes":31,"transfers":0},"hudson_yards_penn":{"minutes":32,"transfers":0},"fidi_fulton":{"minutes":23,"transfers":0},"downtown_brooklyn":{"minutes":15,"transfers":0}}},{"id":"bushwick","name":"Bushwick","borough":"Brooklyn","subway_lines":["L","M","J","Z"],"midtown_commute_min":28,"mta_wait_assessment_pct":83.2,"mta_incidents_per_10k":4.5,"nyc311_noise_per_1k":64.5,"nyc311_heat_per_1k":31.5,"nyc311_construction_per_1k":24.0,"nyc311_per_1k_pop":120.0,"citibike_dock_avail_pct":86.2,"citibike_stations_per_sqkm":21.5,"median_asking_rent_usd":3150.0,"notes":"Strong L-line spacing and solid Citi Bike coverage, offset by nightlife and renovation noise.","hub_commutes":{"midtown_grand_central":{"minutes":28,"transfers":1},"hudson_yards_penn":{"minutes":31,"transfers":1},"fidi_fulton":{"minutes":26,"transfers":0},"downtown_brooklyn":{"minutes":25,"transfers":1}}},{"id":"sunset-park","name":"Sunset Park","borough":"Brooklyn","subway_lines":["D","N","R"],"midtown_commute_min":34,"mta_wait_assessment_pct":79.8,"mta_incidents_per_10k":5.7,"nyc311_noise_per_1k":34.0,"nyc311_heat_per_1k":27.0,"nyc311_construction_per_1k":13.0,"nyc311_per_1k_pop":74.0,"citibike_dock_avail_pct":78.5,"citibike_stations_per_sqkm":11.4,"median_asking_rent_usd":2400.0,"notes":"Fourth Avenue express trains and quieter residential avenues deliver strong value below $2,500/mo.","hub_commutes":{"midtown_grand_central":{"minutes":34,"transfers":1},"hudson_yards_penn":{"minutes":33,"transfers":1},"fidi_fulton":{"minutes":27,"transfers":1},"downtown_brooklyn":{"minutes":18,"transfers":0}}},{"id":"bay-ridge","name":"Bay Ridge","borough":"Brooklyn","subway_lines":["R"],"midtown_commute_min":44,"mta_wait_assessment_pct":76.8,"mta_incidents_per_10k":6.8,"nyc311_noise_per_1k":24.0,"nyc311_heat_per_1k":18.0,"nyc311_construction_per_1k":10.0,"nyc311_per_1k_pop":52.0,"citibike_dock_avail_pct":42.0,"citibike_stations_per_sqkm":3.2,"median_asking_rent_usd":2300.0,"notes":"Exceptionally quiet streets and low rent traded against single-line R local service and sparse bike docks.","hub_commutes":{"midtown_grand_central":{"minutes":44,"transfers":1},"hudson_yards_penn":{"minutes":44,"transfers":1},"fidi_fulton":{"minutes":36,"transfers":0},"downtown_brooklyn":{"minutes":28,"transfers":0}}},{"id":"long-island-city","name":"Long Island City","borough":"Queens","subway_lines":["7","E","M","G","N","W"],"midtown_commute_min":13,"mta_wait_assessment_pct":86.2,"mta_incidents_per_10k":3.3,"nyc311_noise_per_1k":30.5,"nyc311_heat_per_1k":10.5,"nyc311_construction_per_1k":26.0,"nyc311_per_1k_pop":67.0,"citibike_dock_avail_pct":92.2,"citibike_stations_per_sqkm":26.4,"median_asking_rent_usd":3900.0,"notes":"One-stop CBTC 7-train access to Grand Central and modern building stock with minimal heat filings.","hub_commutes":{"midtown_grand_central":{"minutes":13,"transfers":0},"hudson_yards_penn":{"minutes":17,"transfers":0},"fidi_fulton":{"minutes":24,"transfers":1},"downtown_brooklyn":{"minutes":24,"transfers":0}}},{"id":"astoria","name":"Astoria","borough":"Queens","subway_lines":["N","W","M","R"],"midtown_commute_min":21,"mta_wait_assessment_pct":81.2,"mta_incidents_per_10k":5.1,"nyc311_noise_per_1k":35.0,"nyc311_heat_per_1k":21.0,"nyc311_construction_per_1k":16.0,"nyc311_per_1k_pop":72.0,"citibike_dock_avail_pct":87.9,"citibike_stations_per_sqkm":19.8,"median_asking_rent_usd":2900.0,"notes":"Balanced Queens all-rounder: fast Midtown ride, mature Citi Bike grid, and restrained asking rents.","hub_commutes":{"midtown_grand_central":{"minutes":21,"transfers":1},"hudson_yards_penn":{"minutes":25,"transfers":1},"fidi_fulton":{"minutes":31,"transfers":0},"downtown_brooklyn":{"minutes":37,"transfers":1}}},{"id":"sunnyside","name":"Sunnyside","borough":"Queens","subway_lines":["7"],"midtown_commute_min":20,"mta_wait_assessment_pct":84.6,"mta_incidents_per_10k":3.9,"nyc311_noise_per_1k":34.0,"nyc311_heat_per_1k":23.0,"nyc311_construction_per_1k":13.0,"nyc311_per_1k_pop":70.0,"citibike_dock_avail_pct":84.8,"citibike_stations_per_sqkm":14.5,"median_asking_rent_usd":2650.0,"notes":"CBTC 7-line reliability, calm garden-apartment blocks, and Citi Bike access well below fair-value rent.","hub_commutes":{"midtown_grand_central":{"minutes":20,"transfers":0},"hudson_yards_penn":{"minutes":23,"transfers":0},"fidi_fulton":{"minutes":30,"transfers":1},"downtown_brooklyn":{"minutes":36,"transfers":1}}},{"id":"jackson-heights","name":"Jackson Heights","borough":"Queens","subway_lines":["7","E","F","M","R"],"midtown_commute_min":26,"mta_wait_assessment_pct":83.9,"mta_incidents_per_10k":4.3,"nyc311_noise_per_1k":46.0,"nyc311_heat_per_1k":31.0,"nyc311_construction_per_1k":14.0,"nyc311_per_1k_pop":91.0,"citibike_dock_avail_pct":79.0,"citibike_stations_per_sqkm":10.6,"median_asking_rent_usd":2500.0,"notes":"Five-line transit node at Roosevelt Ave/74th St with strong train reliability at moderate Queens rents.","hub_commutes":{"midtown_grand_central":{"minutes":26,"transfers":0},"hudson_yards_penn":{"minutes":27,"transfers":0},"fidi_fulton":{"minutes":34,"transfers":1},"downtown_brooklyn":{"minutes":38,"transfers":0}}},{"id":"forest-hills","name":"Forest Hills","borough":"Queens","subway_lines":["E","F","M","R"],"midtown_commute_min":30,"mta_wait_assessment_pct":82.1,"mta_incidents_per_10k":4.7,"nyc311_noise_per_1k":21.0,"nyc311_heat_per_1k":16.0,"nyc311_construction_per_1k":11.0,"nyc311_per_1k_pop":48.0,"citibike_dock_avail_pct":54.0,"citibike_stations_per_sqkm":4.8,"median_asking_rent_usd":2750.0,"notes":"Queens Boulevard express service and among the lowest 311 complaint rates citywide; lighter Citi Bike footprint.","hub_commutes":{"midtown_grand_central":{"minutes":30,"transfers":1},"hudson_yards_penn":{"minutes":31,"transfers":0},"fidi_fulton":{"minutes":39,"transfers":1},"downtown_brooklyn":{"minutes":43,"transfers":0}}},{"id":"ridgewood","name":"Ridgewood","borough":"Queens","subway_lines":["M","L"],"midtown_commute_min":31,"mta_wait_assessment_pct":84.1,"mta_incidents_per_10k":4.0,"nyc311_noise_per_1k":37.5,"nyc311_heat_per_1k":20.5,"nyc311_construction_per_1k":15.0,"nyc311_per_1k_pop":73.0,"citibike_dock_avail_pct":86.1,"citibike_stations_per_sqkm":18.4,"median_asking_rent_usd":2850.0,"notes":"L/M reliability and expanding Queens-Brooklyn border Citi Bike docks with calmer blocks than Bushwick.","hub_commutes":{"midtown_grand_central":{"minutes":31,"transfers":1},"hudson_yards_penn":{"minutes":34,"transfers":1},"fidi_fulton":{"minutes":33,"transfers":1},"downtown_brooklyn":{"minutes":31,"transfers":1}}},{"id":"mott-haven","name":"Mott Haven","borough":"Bronx","subway_lines":["2","4","5","6"],"midtown_commute_min":24,"mta_wait_assessment_pct":79.1,"mta_incidents_per_10k":6.2,"nyc311_noise_per_1k":58.0,"nyc311_heat_per_1k":42.0,"nyc311_construction_per_1k":25.0,"nyc311_per_1k_pop":125.0,"citibike_dock_avail_pct":80.5,"citibike_stations_per_sqkm":16.2,"median_asking_rent_usd":2550.0,"notes":"Fastest Bronx subway reach to Midtown and growing waterfront bike network alongside rapid construction.","hub_commutes":{"midtown_grand_central":{"minutes":24,"transfers":0},"hudson_yards_penn":{"minutes":28,"transfers":0},"fidi_fulton":{"minutes":32,"transfers":0},"downtown_brooklyn":{"minutes":40,"transfers":0}}},{"id":"concourse","name":"Concourse","borough":"Bronx","subway_lines":["B","D","4"],"midtown_commute_min":29,"mta_wait_assessment_pct":77.9,"mta_incidents_per_10k":6.6,"nyc311_noise_per_1k":59.0,"nyc311_heat_per_1k":54.0,"nyc311_construction_per_1k":13.0,"nyc311_per_1k_pop":126.0,"citibike_dock_avail_pct":76.2,"citibike_stations_per_sqkm":12.1,"median_asking_rent_usd":2150.0,"notes":"Two direct Manhattan trunks (Grand Concourse and Jerome Ave) with low rent and elevated heating 311 volume.","hub_commutes":{"midtown_grand_central":{"minutes":29,"transfers":0},"hudson_yards_penn":{"minutes":32,"transfers":1},"fidi_fulton":{"minutes":37,"transfers":0},"downtown_brooklyn":{"minutes":44,"transfers":0}}},{"id":"riverdale","name":"Riverdale","borough":"Bronx","subway_lines":["1"],"midtown_commute_min":41,"mta_wait_assessment_pct":80.4,"mta_incidents_per_10k":5.3,"nyc311_noise_per_1k":19.5,"nyc311_heat_per_1k":20.5,"nyc311_construction_per_1k":8.0,"nyc311_per_1k_pop":48.0,"citibike_dock_avail_pct":18.0,"citibike_stations_per_sqkm":1.1,"median_asking_rent_usd":2350.0,"notes":"Tied for lowest 311 complaint density in the cohort; minimal Citi Bike station presence outside Broadway corridor.","hub_commutes":{"midtown_grand_central":{"minutes":41,"transfers":1},"hudson_yards_penn":{"minutes":35,"transfers":0},"fidi_fulton":{"minutes":46,"transfers":1},"downtown_brooklyn":{"minutes":55,"transfers":1}}},{"id":"pelham-bay","name":"Pelham Bay","borough":"Bronx","subway_lines":["6"],"midtown_commute_min":43,"mta_wait_assessment_pct":78.8,"mta_incidents_per_10k":5.9,"nyc311_noise_per_1k":23.0,"nyc311_heat_per_1k":23.0,"nyc311_construction_per_1k":9.0,"nyc311_per_1k_pop":55.0,"citibike_dock_avail_pct":12.0,"citibike_stations_per_sqkm":0.8,"median_asking_rent_usd":2050.0,"notes":"Quiet residential eastern Bronx terminus on the 6 line with low rent and near-zero Citi Bike coverage.","hub_commutes":{"midtown_grand_central":{"minutes":43,"transfers":0},"hudson_yards_penn":{"minutes":48,"transfers":1},"fidi_fulton":{"minutes":50,"transfers":1},"downtown_brooklyn":{"minutes":57,"transfers":1}}},{"id":"fordham","name":"Fordham","borough":"Bronx","subway_lines":["B","D","4"],"midtown_commute_min":34,"mta_wait_assessment_pct":76.2,"mta_incidents_per_10k":7.2,"nyc311_noise_per_1k":66.0,"nyc311_heat_per_1k":58.0,"nyc311_construction_per_1k":14.0,"nyc311_per_1k_pop":138.0,"citibike_dock_avail_pct":71.5,"citibike_stations_per_sqkm":10.4,"median_asking_rent_usd":1950.0,"notes":"Lowest median 1BR asking rent in cohort; commercial corridor noise and winter heat filings weigh on 311 score.","hub_commutes":{"midtown_grand_central":{"minutes":34,"transfers":0},"hudson_yards_penn":{"minutes":37,"transfers":1},"fidi_fulton":{"minutes":41,"transfers":0},"downtown_brooklyn":{"minutes":49,"transfers":0}}}]}</script>
 <script>
 (() => {
   const DATA = JSON.parse(document.getElementById("atlas-data").textContent);
   const C = DATA.constants;
   const BOUNDS = DATA.bounds;
   const COLORS = DATA.borough_colors;
+  const HUB_LABELS = {};
+  (DATA.work_hubs || []).forEach((h) => {
+    HUB_LABELS[h.id] = h.label;
+  });
 
   const state = {
     wTransit: DATA.defaults.transit,
     wStreet: DATA.defaults.street,
     wBike: DATA.defaults.bike,
+    wCommute: DATA.defaults.commute,
+    hub: DATA.defaults.hub,
     maxRent: DATA.defaults.max_rent,
+    maxCommute: DATA.defaults.max_commute,
     boroughs: new Set(["ALL"]),
     sortKey: "rank",
     sortDir: "asc",
@@ -951,10 +1025,13 @@
   };
 
   const el = (id) => document.getElementById(id);
+  const selHub = el("select-hub");
   const sTransit = el("slider-transit");
   const sStreet = el("slider-street");
   const sBike = el("slider-bike");
+  const sCommute = el("slider-commute");
   const sMaxRent = el("slider-max-rent");
+  const sMaxCommute = el("slider-max-commute");
   const tooltip = el("scatter-tooltip");
   const svgShell = el("svg-shell");
 
@@ -983,6 +1060,18 @@
     let ratio = Math.max(0, Math.min(1, (val - lo) / (hi - lo)));
     if (invert) ratio = 1 - ratio;
     return ratio * 100.0;
+  }
+
+  function commuteFor(rec, hub) {
+    if (rec.hub_commutes && Object.prototype.hasOwnProperty.call(rec.hub_commutes, hub)) {
+      return rec.hub_commutes[hub];
+    }
+    return { minutes: rec.midtown_commute_min, transfers: 0 };
+  }
+
+  function effectiveCommuteMin(rec, hub, transferPenalty) {
+    const hc = commuteFor(rec, hub);
+    return Number(hc.minutes) + Number(transferPenalty) * Number(hc.transfers || 0);
   }
 
   function fitOls(xs, ys) {
@@ -1060,30 +1149,64 @@
     return [uniq[0][0], uniq[0][1], uniq[uniq.length - 1][0], uniq[uniq.length - 1][1]];
   }
 
-  function computeCohort() {
-    const sumW = state.wTransit + state.wStreet + state.wBike;
-    const zeroWarn = sumW <= 0;
-    el("weight-warn").style.display = zeroWarn ? "block" : "none";
-    const wt = zeroWarn ? 1 / 3 : state.wTransit / sumW;
-    const ws = zeroWarn ? 1 / 3 : state.wStreet / sumW;
-    const wb = zeroWarn ? 1 / 3 : state.wBike / sumW;
+  function computeAtlas(records, bounds, constants, options) {
+    const opts = options || {};
+    const wTransit = opts.wTransit ?? 30;
+    const wStreet = opts.wStreet ?? 25;
+    const wBike = opts.wBike ?? 20;
+    const wCommute = opts.wCommute ?? 25;
+    const hub = opts.hub || "midtown_grand_central";
+    const maxRent = opts.maxRent ?? null;
+    const maxCommute = opts.maxCommute ?? null;
+    const boroughs = opts.boroughs instanceof Set
+      ? opts.boroughs
+      : new Set(Array.isArray(opts.boroughs) ? opts.boroughs : ["ALL"]);
+    const transferPenalty = opts.transferPenalty ?? constants.transfer_penalty_min ?? 5;
 
-    const filtered = DATA.records.filter((r) => {
-      if (r.median_asking_rent_usd > state.maxRent) return false;
-      if (!state.boroughs.has("ALL") && !state.boroughs.has(r.borough)) return false;
+    const sumW = wTransit + wStreet + wBike + wCommute;
+    const zeroWarn = sumW <= 0;
+    const wt = zeroWarn ? 0.25 : wTransit / sumW;
+    const ws = zeroWarn ? 0.25 : wStreet / sumW;
+    const wb = zeroWarn ? 0.25 : wBike / sumW;
+    const wc = zeroWarn ? 0.25 : wCommute / sumW;
+
+    const cBounds = (bounds.hub_commute_bounds && bounds.hub_commute_bounds[hub]) || [0, 0];
+    const filtered = records.filter((r) => {
+      if (maxRent !== null && r.median_asking_rent_usd > maxRent) return false;
+      const eff = effectiveCommuteMin(r, hub, transferPenalty);
+      if (maxCommute !== null && eff > maxCommute) return false;
+      if (!boroughs.has("ALL") && !boroughs.has(r.borough)) return false;
       return true;
     });
 
     const pre = filtered.map((r) => {
-      const waitN = scale(r.mta_wait_assessment_pct, BOUNDS.wait_min, BOUNDS.wait_max, false);
-      const incN = scale(r.mta_incidents_per_10k, BOUNDS.incidents_min, BOUNDS.incidents_max, true);
-      const transit_score = C.transit_wait_weight * waitN + C.transit_incidents_weight * incN;
-      const street_score = scale(r.nyc311_per_1k_pop, BOUNDS.complaints_min, BOUNDS.complaints_max, true);
-      const availN = scale(r.citibike_dock_avail_pct, BOUNDS.bike_avail_min, BOUNDS.bike_avail_max, false);
-      const densN = scale(r.citibike_stations_per_sqkm, BOUNDS.bike_density_min, BOUNDS.bike_density_max, false);
-      const bike_score = C.bike_dock_avail_weight * availN + C.bike_density_weight * densN;
-      const composite_score = wt * transit_score + ws * street_score + wb * bike_score;
-      return { record: r, transit_score, street_score, bike_score, composite_score };
+      const waitN = scale(r.mta_wait_assessment_pct, bounds.wait_min, bounds.wait_max, false);
+      const incN = scale(r.mta_incidents_per_10k, bounds.incidents_min, bounds.incidents_max, true);
+      const transit_score = constants.transit_wait_weight * waitN + constants.transit_incidents_weight * incN;
+      const street_score = scale(r.nyc311_per_1k_pop, bounds.complaints_min, bounds.complaints_max, true);
+      const availN = scale(r.citibike_dock_avail_pct, bounds.bike_avail_min, bounds.bike_avail_max, false);
+      const densN = scale(r.citibike_stations_per_sqkm, bounds.bike_density_min, bounds.bike_density_max, false);
+      const bike_score = constants.bike_dock_avail_weight * availN + constants.bike_density_weight * densN;
+      const hc = commuteFor(r, hub);
+      const commute_minutes = Number(hc.minutes);
+      const commute_transfers = Number(hc.transfers || 0);
+      const effective_commute_min = commute_minutes + Number(transferPenalty) * commute_transfers;
+      const commute_score = scale(effective_commute_min, cBounds[0], cBounds[1], true);
+      const rent_index = scale(r.median_asking_rent_usd, bounds.rent_min, bounds.rent_max, false);
+      const composite_score = wt * transit_score + ws * street_score + wb * bike_score + wc * commute_score;
+      return {
+        record: r,
+        transit_score,
+        street_score,
+        bike_score,
+        commute_score,
+        commute_hub: hub,
+        commute_minutes,
+        commute_transfers,
+        effective_commute_min,
+        rent_index,
+        composite_score,
+      };
     });
 
     const xs = pre.map((p) => p.composite_score);
@@ -1096,35 +1219,58 @@
       const rent_residual_usd = p.record.median_asking_rent_usd - expected_rent_usd;
       const value_surplus_usd = -rent_residual_usd;
       const value_surplus_pct = expected_rent_usd > 0 ? (value_surplus_usd / expected_rent_usd) * 100 : 0;
+      const points_per_1k_rent = p.record.median_asking_rent_usd > 0
+        ? p.composite_score / (p.record.median_asking_rent_usd / 1000.0)
+        : 0;
       return {
         ...p,
         expected_rent_usd,
         rent_residual_usd,
         value_surplus_usd,
         value_surplus_pct,
+        points_per_1k_rent,
         is_pareto: pFlags[i],
         rank: 0,
         value_rank: 0,
       };
     });
 
+    const round9 = (v) => Math.round(v * 1e9);
+    const strCmp = (a, b) => (a < b ? -1 : (a > b ? 1 : 0));
+
     const compOrder = [...items].sort(
       (a, b) =>
-        (Math.round(b.composite_score * 1e6) - Math.round(a.composite_score * 1e6)) ||
+        (round9(b.composite_score) - round9(a.composite_score)) ||
         (a.record.median_asking_rent_usd - b.record.median_asking_rent_usd) ||
-        a.record.name.localeCompare(b.record.name)
+        strCmp(a.record.name, b.record.name)
     );
     compOrder.forEach((item, idx) => { item.rank = idx + 1; });
 
     const valOrder = [...items].sort(
       (a, b) =>
-        (Math.round(b.value_surplus_usd * 1e6) - Math.round(a.value_surplus_usd * 1e6)) ||
-        (Math.round(b.composite_score * 1e6) - Math.round(a.composite_score * 1e6)) ||
-        a.record.name.localeCompare(b.record.name)
+        (round9(b.value_surplus_usd) - round9(a.value_surplus_usd)) ||
+        (round9(b.composite_score) - round9(a.composite_score)) ||
+        strCmp(a.record.name, b.record.name)
     );
     valOrder.forEach((item, idx) => { item.value_rank = idx + 1; });
 
-    return { items: compOrder, reg, weights: [wt, ws, wb] };
+    return { items: compOrder, reg, weights: [wt, ws, wb, wc], zeroWarn };
+  }
+
+  function computeCohort() {
+    const out = computeAtlas(DATA.records, BOUNDS, C, {
+      wTransit: state.wTransit,
+      wStreet: state.wStreet,
+      wBike: state.wBike,
+      wCommute: state.wCommute,
+      hub: state.hub,
+      maxRent: state.maxRent,
+      maxCommute: state.maxCommute,
+      boroughs: state.boroughs,
+      transferPenalty: C.transfer_penalty_min,
+    });
+    el("weight-warn").style.display = out.zeroWarn ? "block" : "none";
+    return out;
   }
 
   function renderSvg(items, reg) {
@@ -1137,7 +1283,7 @@
     if (!items.length) {
       svg.innerHTML =
         '<text x="410" y="230" text-anchor="middle" class="empty-msg">' +
-        "No neighborhoods match the active rent and borough filters.</text>";
+        "No neighborhoods match the active rent, commute, and borough filters.</text>";
       return;
     }
 
@@ -1249,13 +1395,14 @@
 
   function tooltipHtml(item) {
     const r = item.record;
+    const hubLabel = HUB_LABELS[item.commute_hub] || item.commute_hub;
     const resStr = fmtSignedCur(item.rent_residual_usd) + "/mo";
     return (
       `<div class="tt-title">${escHtml(r.name)} ${item.is_pareto ? "· Best Value" : ""}</div>` +
-      `<div class="tt-sub">${escHtml(r.borough)} · Lines: ${escHtml(r.subway_lines.join(", "))} · ${r.midtown_commute_min}m to Midtown</div>` +
+      `<div class="tt-sub">${escHtml(r.borough)} · Lines: ${escHtml(r.subway_lines.join(", "))} · ${Math.round(item.effective_commute_min)}m eff. (${item.commute_minutes}m, ${item.commute_transfers} xfer) to ${escHtml(hubLabel)}</div>` +
       `<div class="tt-grid">` +
       `<span>Composite score</span><strong>${item.composite_score.toFixed(1)} (#${item.rank})</strong>` +
-      `<span>Transit / Quiet / Bike</span><span>${item.transit_score.toFixed(0)} / ${item.street_score.toFixed(0)} / ${item.bike_score.toFixed(0)}</span>` +
+      `<span>Transit / Quiet / Bike / Commute</span><span>${item.transit_score.toFixed(0)} / ${item.street_score.toFixed(0)} / ${item.bike_score.toFixed(0)} / ${item.commute_score.toFixed(0)}</span>` +
       `<span>Actual 1BR rent</span><strong>${fmtCur(r.median_asking_rent_usd)}</strong>` +
       `<span>OLS fair-value rent</span><span>${fmtCur(item.expected_rent_usd)}</span>` +
       `<span>Fair-value residual</span><strong>${resStr} (${(-item.value_surplus_pct).toFixed(1)}%)</strong>` +
@@ -1302,12 +1449,13 @@
   function sortItems(items) {
     const key = state.sortKey;
     const mult = state.sortDir === "asc" ? 1 : -1;
+    const strCmp = (a, b) => (a < b ? -1 : (a > b ? 1 : 0));
     return [...items].sort((a, b) => {
       const va = key in a ? a[key] : a.record[key];
       const vb = key in b ? b[key] : b.record[key];
       if (typeof va === "boolean") return (Number(va) - Number(vb)) * mult || (a.rank - b.rank);
-      if (typeof va === "string") return va.localeCompare(vb) * mult;
-      return (va - vb) * mult || a.record.name.localeCompare(b.record.name);
+      if (typeof va === "string") return strCmp(va, vb) * mult;
+      return (va - vb) * mult || strCmp(a.record.name, b.record.name);
     });
   }
 
@@ -1318,7 +1466,7 @@
       `Click any column header to sort · Showing ${sorted.length} neighborhood${sorted.length === 1 ? "" : "s"}`;
 
     if (!sorted.length) {
-      tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:24px;">No neighborhoods match the active rent and borough filters.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;color:var(--muted);padding:24px;">No neighborhoods match the active rent, commute, and borough filters.</td></tr>';
       return;
     }
 
@@ -1330,6 +1478,10 @@
       const resCls = s.rent_residual_usd <= -50 ? "res-good" : (s.rent_residual_usd >= 50 ? "res-bad" : "res-flat");
       const pareto = s.is_pareto ? '<span class="pareto-badge">Best Value</span>' : '<span class="muted-dash">—</span>';
       const rowCls = [s.is_pareto ? "pareto-row" : "", state.selectedId === r.id ? "selected-row" : ""].filter(Boolean).join(" ");
+      const commuteSub = s.commute_transfers === 0
+        ? `${s.commute_minutes}m · direct`
+        : `${s.commute_minutes}m + ${s.commute_transfers} xfer`;
+      const commuteTitle = `${s.commute_minutes}m raw + ${s.commute_transfers} transfer(s) (${Math.round(s.effective_commute_min)}m effective)`;
       return (
         `<tr data-id="${escHtml(r.id)}" class="${rowCls}">` +
         `<td class="num rank-cell">${s.rank}</td>` +
@@ -1338,10 +1490,11 @@
         `<td class="num" title="Wait assessment ${r.mta_wait_assessment_pct.toFixed(1)}% · ${r.mta_incidents_per_10k.toFixed(1)} incidents/10k"><div class="bar-cell"><span>${s.transit_score.toFixed(1)}</span><span class="mini-bar"><i style="width:${s.transit_score.toFixed(1)}%"></i></span></div></td>` +
         `<td class="num" title="${r.nyc311_per_1k_pop.toFixed(1)} 311 complaints/1k (noise ${r.nyc311_noise_per_1k.toFixed(1)}, heat ${r.nyc311_heat_per_1k.toFixed(1)}, constr ${r.nyc311_construction_per_1k.toFixed(1)})"><div class="bar-cell"><span>${s.street_score.toFixed(1)}</span><span class="mini-bar"><i style="width:${s.street_score.toFixed(1)}%"></i></span></div></td>` +
         `<td class="num" title="Dock uptime ${r.citibike_dock_avail_pct.toFixed(1)}% · ${r.citibike_stations_per_sqkm.toFixed(1)} stations/km2"><div class="bar-cell"><span>${s.bike_score.toFixed(1)}</span><span class="mini-bar"><i style="width:${s.bike_score.toFixed(1)}%"></i></span></div></td>` +
+        `<td class="num" title="${escHtml(commuteTitle)}"><div class="bar-cell"><span>${s.commute_score.toFixed(1)}</span><span class="mini-bar"><i style="width:${s.commute_score.toFixed(1)}%"></i></span></div></td>` +
         `<td class="num comp-cell">${s.composite_score.toFixed(1)}</td>` +
         `<td class="num rent-cell">${fmtCur(r.median_asking_rent_usd)}</td>` +
         `<td class="num"><span class="res-pill ${resCls}">${fmtSignedCur(s.rent_residual_usd)}</span><span class="res-sub">(${(-s.value_surplus_pct).toFixed(1)}%)</span></td>` +
-        `<td class="num">${r.midtown_commute_min}m</td>` +
+        `<td class="num" title="${escHtml(commuteTitle)}"><strong>${Math.round(s.effective_commute_min)}m</strong><span class="res-sub">${commuteSub}</span></td>` +
         `<td class="center">${pareto}</td>` +
         `</tr>`
       );
@@ -1356,26 +1509,34 @@
     const box = el("selected-detail");
     const found = items.find((s) => s.record.id === state.selectedId);
     if (!found) {
-      box.innerHTML = "<span><strong>Tip:</strong> Hover any dot for full metrics, or click a dot or table row to inspect its 311 complaint mix and subway lines.</span>";
+      box.innerHTML = "<span><strong>Tip:</strong> Hover any dot for full metrics, or click a dot or table row to inspect its commute transfers, 311 complaint mix, and subway lines.</span>";
       return;
     }
     const r = found.record;
+    const hubLabel = HUB_LABELS[found.commute_hub] || found.commute_hub;
     box.innerHTML =
-      `<span><strong>${escHtml(r.name)} (${escHtml(r.borough)})</strong> · Lines ${escHtml(r.subway_lines.join(", "))} · ${r.midtown_commute_min} min to Midtown</span>` +
+      `<span><strong>${escHtml(r.name)} (${escHtml(r.borough)})</strong> · Lines ${escHtml(r.subway_lines.join(", "))} · ${Math.round(found.effective_commute_min)}m eff. (${found.commute_minutes}m + ${found.commute_transfers} xfer) to ${escHtml(hubLabel)}</span>` +
       `<span>MTA wait ${r.mta_wait_assessment_pct.toFixed(1)}% · ${r.mta_incidents_per_10k.toFixed(1)} inc/10k · 311: ${r.nyc311_per_1k_pop.toFixed(0)}/1k (noise ${r.nyc311_noise_per_1k.toFixed(0)}, heat ${r.nyc311_heat_per_1k.toFixed(0)}, constr ${r.nyc311_construction_per_1k.toFixed(0)}) · Citi Bike ${r.citibike_dock_avail_pct.toFixed(1)}% uptime (${r.citibike_stations_per_sqkm.toFixed(1)}/km²)</span>` +
       `<span style="color:var(--ink-2);width:100%;">${escHtml(r.notes)}</span>`;
   }
 
   function updateKpis(items, reg, weights) {
-    const [wt, ws, wb] = weights;
-    const pT = Math.round(wt * 100), pS = Math.round(ws * 100), pB = Math.round(wb * 100);
+    const [wt, ws, wb, wc] = weights;
+    const pT = Math.round(wt * 100);
+    const pS = Math.round(ws * 100);
+    const pB = Math.round(wb * 100);
+    const pC = Math.round(wc * 100);
+    const hubLabel = HUB_LABELS[state.hub] || state.hub;
+
     el("val-transit").textContent = pT + "%";
     el("val-street").textContent = pS + "%";
     el("val-bike").textContent = pB + "%";
+    el("val-commute").textContent = pC + "%";
     el("val-max-rent").textContent = fmtCur(state.maxRent);
+    el("val-max-commute").textContent = `${state.maxCommute}m eff.`;
 
     el("kpi-count").textContent = `${items.length} / ${DATA.records.length}`;
-    el("kpi-weights").textContent = `Weights: ${pT}% / ${pS}% / ${pB}%`;
+    el("kpi-weights").textContent = `Weights: ${pT}% / ${pS}% / ${pB}% / ${pC}% · ${hubLabel}`;
 
     if (!items.length) {
       el("kpi-med-rent").textContent = "—";
@@ -1384,7 +1545,7 @@
       el("kpi-r2").textContent = "R² = —";
       el("kpi-pareto-count").textContent = "0 neighborhoods";
       el("kpi-bargain").textContent = "Top bargain: —";
-      el("ols-caption").textContent = "Adjust the rent ceiling or borough toggles to display neighborhoods.";
+      el("ols-caption").textContent = "Adjust the rent ceiling, commute cap, or borough toggles to display neighborhoods.";
       return;
     }
 
@@ -1405,6 +1566,80 @@
       `OLS fair-value line: ŷ = ${fmtCur(reg.intercept)} + ${reg.slope.toFixed(1)} × score (R² = ${reg.r_squared.toFixed(2)}). Points below the line trade at a discount to livability.`;
   }
 
+  function csvEscape(val) {
+    const s = String(val ?? "");
+    if (/[",\r\n]/.test(s)) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+
+  function buildCsv(items, hub, hubLabel) {
+    const headers = [
+      "rank",
+      "name",
+      "borough",
+      "work_hub",
+      "work_hub_label",
+      "commute_minutes",
+      "commute_transfers",
+      "effective_commute_min",
+      "commute_score",
+      "transit_score",
+      "street_score",
+      "bike_score",
+      "composite_score",
+      "median_asking_rent_usd",
+      "expected_rent_usd",
+      "rent_residual_usd",
+      "value_surplus_pct",
+      "is_pareto",
+      "subway_lines",
+    ];
+    const rows = [headers.join(",")];
+    for (const s of items) {
+      const r = s.record;
+      rows.push([
+        s.rank,
+        r.name,
+        r.borough,
+        hub,
+        hubLabel,
+        s.commute_minutes,
+        s.commute_transfers,
+        Math.round(s.effective_commute_min * 100) / 100,
+        s.commute_score.toFixed(2),
+        s.transit_score.toFixed(2),
+        s.street_score.toFixed(2),
+        s.bike_score.toFixed(2),
+        s.composite_score.toFixed(2),
+        Math.round(r.median_asking_rent_usd),
+        Math.round(s.expected_rent_usd),
+        Math.round(s.rent_residual_usd),
+        s.value_surplus_pct.toFixed(2),
+        s.is_pareto ? "true" : "false",
+        (r.subway_lines || []).join(", "),
+      ].map(csvEscape).join(","));
+    }
+    return rows.join("\r\n") + "\r\n";
+  }
+
+  function downloadFilteredCsv() {
+    const { items } = computeCohort();
+    const sorted = sortItems(items);
+    const hubLabel = HUB_LABELS[state.hub] || state.hub;
+    const csv = buildCsv(sorted, state.hub, hubLabel);
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `nyc-atlas-${state.hub}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   function selectNeighborhood(id) {
     state.selectedId = state.selectedId === id ? null : id;
     renderAll();
@@ -1418,12 +1653,19 @@
     renderSelectedDetail(items);
   }
 
+  selHub.addEventListener("change", () => {
+    state.hub = selHub.value;
+    renderAll();
+  });
+
   // Slider bindings
   [
     [sTransit, "wTransit"],
     [sStreet, "wStreet"],
     [sBike, "wBike"],
+    [sCommute, "wCommute"],
     [sMaxRent, "maxRent"],
+    [sMaxCommute, "maxCommute"],
   ].forEach(([input, field]) => {
     input.addEventListener("input", () => {
       state[field] = Number(input.value);
@@ -1453,11 +1695,12 @@
 
   // Quick presets
   const PRESETS = {
-    balanced: { t: 40, s: 35, b: 25, maxRent: DATA.defaults.max_rent },
-    subway: { t: 70, s: 20, b: 10, maxRent: DATA.defaults.max_rent },
-    quiet: { t: 20, s: 70, b: 10, maxRent: DATA.defaults.max_rent },
-    bike: { t: 20, s: 15, b: 65, maxRent: DATA.defaults.max_rent },
-    budget: { t: 40, s: 35, b: 25, maxRent: Math.min(3000, DATA.defaults.max_rent) },
+    balanced: { t: 30, s: 25, b: 20, c: 25, maxRent: DATA.defaults.max_rent, maxCommute: DATA.defaults.max_commute },
+    commute: { t: 20, s: 15, b: 10, c: 55, maxRent: DATA.defaults.max_rent, maxCommute: DATA.defaults.max_commute },
+    subway: { t: 55, s: 15, b: 10, c: 20, maxRent: DATA.defaults.max_rent, maxCommute: DATA.defaults.max_commute },
+    quiet: { t: 15, s: 60, b: 10, c: 15, maxRent: DATA.defaults.max_rent, maxCommute: DATA.defaults.max_commute },
+    bike: { t: 15, s: 15, b: 55, c: 15, maxRent: DATA.defaults.max_rent, maxCommute: DATA.defaults.max_commute },
+    budget: { t: 30, s: 25, b: 20, c: 25, maxRent: Math.min(3000, DATA.defaults.max_rent), maxCommute: DATA.defaults.max_commute },
   };
   el("preset-buttons").addEventListener("click", (ev) => {
     const btn = ev.target.closest("button[data-preset]");
@@ -1467,13 +1710,20 @@
     state.wTransit = p.t;
     state.wStreet = p.s;
     state.wBike = p.b;
+    state.wCommute = p.c;
     state.maxRent = p.maxRent;
+    state.maxCommute = p.maxCommute;
     sTransit.value = String(p.t);
     sStreet.value = String(p.s);
     sBike.value = String(p.b);
+    sCommute.value = String(p.c);
     sMaxRent.value = String(p.maxRent);
+    sMaxCommute.value = String(p.maxCommute);
     renderAll();
   });
+
+  // CSV export button
+  el("download-csv").addEventListener("click", downloadFilteredCsv);
 
   // Table header sorting
   document.querySelectorAll("#scorecard-table th.sortable").forEach((th) => {
@@ -1483,7 +1733,15 @@
         state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
       } else {
         state.sortKey = key;
-        state.sortDir = (key === "rank" || key === "name" || key === "borough" || key === "median_asking_rent_usd" || key === "rent_residual_usd" || key === "midtown_commute_min") ? "asc" : "desc";
+        state.sortDir = (
+          key === "rank" ||
+          key === "name" ||
+          key === "borough" ||
+          key === "median_asking_rent_usd" ||
+          key === "rent_residual_usd" ||
+          key === "effective_commute_min" ||
+          key === "midtown_commute_min"
+        ) ? "asc" : "desc";
       }
       document.querySelectorAll("#scorecard-table th.sortable").forEach((h) => {
         h.classList.remove("sort-asc", "sort-desc");
@@ -1508,6 +1766,18 @@
     const next = current ? (current === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
     root.setAttribute("data-theme", next);
   });
+
+  // Expose deterministic pure engine for parity testing
+  globalThis.__NYC_ATLAS_ENGINE__ = {
+    scale,
+    fitOls,
+    paretoFlags,
+    commuteFor,
+    effectiveCommuteMin,
+    computeAtlas,
+    buildCsv,
+    DATA,
+  };
 
   // Wire initial interactive listeners without losing static SSR parity
   renderAll();
