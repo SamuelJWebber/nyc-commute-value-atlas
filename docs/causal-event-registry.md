@@ -13,18 +13,23 @@ is directly observable; mileage is NOT - only a straight-line station-pair
 distance proxy and trip duration. Every entry lists confounds; none is
 confound-free.
 
-## Rating scale
+## Rating scale (design-candidate promise, NOT validated identification)
 
-- STRONG: sharp date/time, clear exposed group, credible comparison group
-  in the same data, plausibly exogenous timing.
-- MODERATE: real discrete event but anticipation, simultaneity or
-  comparison-group problems need explicit handling.
-- WEAK: system-wide or entangled with another shock; usable only as a
-  covariate or with a differential-intensity design.
+Ratings describe how promising a design CANDIDATE looks before diagnostics.
+A rating is never a validated identification claim: every candidate must
+pass pretrend, placebo and held-out-validation diagnostics first, and the
+status line records what happened when it was tested.
+
+- STRONG candidate: sharp date/time, clear exposed group, credible
+  comparison group in the same data, plausibly exogenous timing.
+- MODERATE candidate: real discrete event but anticipation, simultaneity
+  or comparison-group problems need explicit handling.
+- WEAK candidate: system-wide or entangled with another shock; usable only
+  as a covariate or with a differential-intensity design.
 
 ## Registry
 
-### E1 - G train summer 2024 shutdown - STRONG - CHOSEN PILOT
+### E1 - G train summer 2024 shutdown - STRONG candidate - PILOT TESTED, comparison INVALID
 - What: 24/7 segment closures for CBTC signal work, three phases.
 - Dates (exact, official): Phase 1 Fri 2024-06-28 21:45 to Fri 2024-07-05
   21:45, no G between Court Sq and Nassau Av. Phase 2 Fri 2024-07-05 21:45
@@ -45,7 +50,17 @@ confound-free.
   station openings/closures in window (tracked via first/last active dates);
   weekday/holiday/weather differences (Jul 4, Labor Day, NOAA daily).
 - Source: https://www.mta.info/article/service-changes-g-line-summer-2024
-- Status: pilot in progress (station-day panels being built).
+- Status: PILOT TESTED (results/g_pilot_eventstudy_*.json,
+  results/g_pilot_matching_c1_r250.json). Diagnostics FAILED: pretrend
+  rejection at 250m, cohort-2 placebo failure, no effect surviving 500m +
+  group-trend robustness, and matched-control validation failure (matched
+  controls diverge from treated in held-out pretreatment weeks).
+  Observed Greenpoint ridership increases during the phase-1 week are
+  labeled ASSOCIATIONS ONLY, not causal effects. Recorded design limits:
+  tiny treated cohorts (11-12 stations at 250m), differential local
+  trends not removable by pretreatment matching, station clustering
+  understating common-shock dependence, dock saturation capping
+  measurable ridership, no rider IDs.
 
 ### E2 - Congestion pricing launch - MODERATE
 - What: first US cordon toll; $9 peak E-ZPass for cars entering Manhattan
@@ -62,19 +77,24 @@ confound-free.
 - Source: https://www.mta.info/press-release/new-york-joins-world-cities-launch-of-first-nation-program-deliver-cleaner-air-less
 - Status: verified facts; design not yet built.
 
-### E3 - Citi Bike service-area expansion - MODERATE/STRONG (supply side)
+### E3 - Citi Bike service-area expansion - MODERATE candidate (supply side; supply-shock label PREMATURE)
 - What: 250+ new stations, 2,900 bikes (~half ebike), Bronx (Norwood,
   Riverdale), Brooklyn (Brownsville, East New York, Kensington, Bay Ridge),
   Queens (west of Flushing Meadows), plus infill docks in busy areas.
-- Dates: announced 2024-12-13; installations BEGIN fall 2025; per-station
-  go-live dates are recoverable from tripdata itself (first day a station
-  appears = first_active in the station-day panels).
+- Dates: announced 2024-12-13; installations BEGIN fall 2025. Per-station
+  ACTIVATION dates are recoverable from tripdata (first day a station
+  shows trips = first_active), but that is an activation PROXY: it is not
+  a verified installation or go-live date, sparse trips can delay it, and
+  a station's last trip is NOT evidence of closure or removal.
 - Geography/mechanism: access shock - new docks make riding possible where
   it was not; also adds supply (bikes), which is a treatment in itself.
 - Comparison: similar neighborhoods without new stations (propensity-style
   matching on baseline density); phased roll-out gives staggered timing.
-- Confounds: site selection is not random (demand-driven targeting - the
-  core endogeneity to discuss); simultaneous fleet-size changes.
+- Confounds: site selection is demand-driven (the core endogeneity: new
+  stations go where ridership was already growing, and the activation
+  proxy is coupled to the outcome itself, so a strong supply-shock label
+  is premature without siting-model controls); simultaneous fleet-size
+  changes.
 - Source: https://www.nyc.gov/mayors-office/news/2024/12/mayor-adams-major-expansion-citi-bike-service-outer-boroughs-ridership-continues
 - Status: verified announcement; needs per-station install dating from
   tripdata (supported by existing panels) + status research on completion.
@@ -88,15 +108,17 @@ confound-free.
   the delivered price/usage analysis; causal upgrade only via a
   differential-exposure design.
 
-### E5 - Subway/bus base fare $2.90 -> $3.00 - WEAK standalone
-- What/date: MTA Board approved 2025-09-30; takes effect January 2026 with
-  the full OMNY rollout (exact January date to pin down before use).
+### E5 - Subway/bus base fare $2.90 -> $3.00 - WEAK candidate standalone
+- What/date: MTA Board approved 2025-09-30; effective with the January
+  2026 OMNY rollout. The EXACT effective date must be verified from an
+  official MTA source before any event window is built; do not use the
+  "January 2026" generalization.
 - Mechanism: substitute price rises - could push short trips to bike share.
 - Problem: same month as Citi Bike's own Jan 2026 increases - entangled;
   system-wide. Use as covariate/context, not as its own event study.
 - Source: https://www.mta.info/press-release/mta-board-adopts-fare-and-toll-increases-take-effect-january-2026
 
-### E6 - G train 2026 weekend closures - MODERATE (pending enumeration)
+### E6 - G train 2026 weekend closures - MODERATE candidate (pending enumeration)
 - What: 16 closure weekends in 2026 (9 on the Bedford-Nostrand-Court Sq
   segment) for continued signal work; documented Citi Bike surge and
   dock-full saturation in Greenpoint during closures.
@@ -110,10 +132,12 @@ confound-free.
 - Source: https://nyc.streetsblog.org/2026/08/20/citi-bike-is-stranding-cyclists-in-greenpoint-during-g-train-shutdowns
 - Status: counts verified; date enumeration pending.
 
-### E7 - Gasoline prices - NOT AN EVENT
-- Continuous price path, not a discrete shock; excluded from event-study
-  designs. Possible covariate (EIA weekly NY harbor/retail series) if a
-  model needs substitute-price controls.
+### E7 - Gasoline prices - NO DISCRETE EVENT VERIFIED YET (category preserved)
+- The continuous retail price path is not itself a discrete shock and is
+  excluded from event-study designs. The CATEGORY is preserved per Sam's
+  brief: discrete fuel events may exist (NYS fuel-tax changes, supply
+  shocks) and remain to be researched before any use. Continuous series
+  (EIA weekly NY harbor/retail) could still serve as a covariate.
 
 ### E8 - Extreme weather (e.g. Feb 2026 snowfall 22.3") - CONTROL, not a treatment
 - Discrete and dated, but affects the whole system and both groups; use as
