@@ -162,11 +162,36 @@ status line records what happened when it was tested.
 ## Atomic expansion toward 50 candidates (Sam, 2026-11-25 16:01)
 
 Sam asked for 50 DISTINCT meaningful candidate questions/events. Counting
-rule: one atomic candidate = one dated event or one well-posed question
-with its own exposure window and comparison design. Families above (E1-E10)
-count once each; this section adds atomic candidates. Plan: 10 family
-entries + 40 atomic candidates = 50. Research queues and milestones live at
-the bottom of this section.
+rule (deduplicated, Main 16:19): one atomic candidate = one dated event or
+one well-posed question with its own exposure window and comparison design.
+A family entry that CONTAINS atomic events is a non-counted container: the
+G-2026 family (E6) does not count on top of its weekends, and the price
+family (E4) does not count on top of its dates. A family counts only through
+its distinct atomic children (E1 counts as its three tested phases).
+
+Status taxonomy (kept separate, never merged into one number):
+- TESTED-REJECTED: design executed, diagnostics failed (associations only).
+- CANDIDATE-CORROBORATED: dates from official/verified sources, design not
+  yet run.
+- CANDIDATE-PLANNED: dates from MTA planned-service publications; NOT
+  execution-ready until the closure is corroborated as actually run.
+- BLOCKED: real event, execution blocked on a named gap.
+- UNRESEARCHED: queue slot, no verified date yet.
+
+DEDUP LEDGER (current unique count: 23/50):
+- E1 phases P1/P2/P3 (2024-06-28, 07-05, 08-12): 3, TESTED-REJECTED.
+- A1-A12 G-2026 full-closure weekends: 12, CANDIDATE-PLANNED (A8 also low
+  source confidence).
+- A13-A17 Citi Bike price dates: 5, CANDIDATE-CORROBORATED (system-wide;
+  differential-exposure designs only).
+- E2 congestion pricing launch: 1, CANDIDATE-CORROBORATED.
+- E3 service-area expansion: 1, BLOCKED on per-station install dating.
+- E5 subway fare hike: 1, CANDIDATE-CORROBORATED (weak standalone).
+Non-counted: E4/E6 containers; E7 (no discrete event); E8 (control, not a
+treatment candidate); E9/E10 (queues); Nov 2026 partial stop-skips (2 dated
+exposures held in reserve pending a decision on whether partial exposures
+count); Nov 27-30 future window; December cancellation (placebo, not a
+treatment).
 
 ### Batch 1 (GROUNDED 2026-11-25): 12 G-2026 full-closure weekends + 5 Citi Bike price dates = 17 atomic candidates
 
@@ -219,7 +244,7 @@ each is a differential-exposure design, not a clean event study):
 - A16 2026-01-05 price increase (same month as subway fare E5).
 - A17 2026-01-28 annual membership fee increase.
 
-### Remaining research queues to reach 50 (23 slots)
+### Remaining research queues to reach 50 (27 slots)
 
 - Q-TRANSIT (from E10, target 8-12): other MTA line segment closures
   2024-2026 (L, F, J/M, A/C, 7, N/R) + PATH Hoboken closure Jan-Feb 2025.
@@ -239,13 +264,19 @@ each is a differential-exposure design, not a clean event study):
 
 ### Milestones
 
-- M1 (DONE 2026-11-25): batch 1, 17 atomic candidates written (27/50).
+- M1 (DONE 2026-11-25): batch 1 written; deduplicated ledger = 23/50
+  (3 tested-rejected, 8 candidate-corroborated, 12 candidate-planned,
+  1 blocked).
+- M1b: official-source date verification for every A1-A12 weekend (each
+  keeps a corroboration checkbox; A8 low-confidence fragment needs an
+  official MTA source or demotion).
 - M2: Q-TRANSIT enumeration with official MTA sources.
-- M3: Q-ROAD + Q-WEATHER + Q-POLICY + Q-SYSTEM batches (23 total to 50).
+- M3: Q-ROAD + Q-WEATHER + Q-POLICY + Q-SYSTEM batches (27 slots to 50).
 - M4: feasibility classification (data windows, corroboration status,
   comparison-group availability) for all 50.
 - M5: execute feasible designs in batches; hard blockers documented, not
-  papered over.
+  papered over. Enumeration is not execution: Sam's ask is "do them all",
+  so every candidate ends in results or a documented hard blocker.
 
 ## What the data cannot do (applies to every entry)
 
