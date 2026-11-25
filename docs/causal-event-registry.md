@@ -319,7 +319,7 @@ exist, compute only).
 2025 (10 weekends):
 - A22 2025-02-15 (Bedford-Nostrand to Hoyt-Schermerhorn, 3 south). EXECUTED (run 3: clintonhill_febmar2025, results/g_weekend_clintonhill_febmar2025_did.json).
 - A23 2025-03-29 (south, 3). EXECUTED (run 3, same file; pooled with A22).
-- A24 2025-06-14 (partial north, 2).
+- A24 2025-06-14 (partial north, 2). EXECUTED (run 7: north_jun2025_partial, results/g_weekend_north_jun2025_partial_did.json; window Jun 1 - Jul 20 to keep the Jul 26+ closures out of the placebo pool; 7 treated: 21 St x4, Greenpoint x3). Contrast +0.201 (SE 0.062), CI95 [+0.081, +0.322] - POSITIVE, rides UP ~22% on the closure weekend vs ordinary weekends; placebo -0.072 (CI includes zero). Single weekend, proxy-treatment, exploratory; partial-closure substitution hypothesis (bike replaces the truncated northern trip) is a label, not an established mechanism.
 - A25 2025-07-26 (north, 6). EXECUTED (run 1: north_julaug2025, results/g_weekend_north_julaug2025_did.json; 4 weekends pooled).
 - A26 2025-08-02 (north, 6). EXECUTED (run 1: north_julaug2025, results/g_weekend_north_julaug2025_did.json; 4 weekends pooled).
 - A27 2025-08-09 (north, 6). EXECUTED (run 1: north_julaug2025, results/g_weekend_north_julaug2025_did.json; 4 weekends pooled).
@@ -349,13 +349,14 @@ a different treated geography. Choose per design, do not pool blindly.
 
 ### Model-run accounting (2026-11-25)
 
-6 model runs + 1 descriptive execution cover 11 registry entries: run 1 north_julaug2025 (A25-A28
+7 model runs + 1 descriptive execution cover 13 registry entries: run 1 north_julaug2025 (A25-A28
 pooled), run 2 north_oct2025 (A29), run 3 clintonhill_febmar2025 (A22+A23
 pooled), run 4 north_dec2025 (A30+A31 pooled; contrast -0.095, SE 0.298,
 CI95 [-0.679, +0.490], very imprecise), run 5 congestion_pause_2024 (A48;
 pretrend diagnostic FAILED - keep any no-effect claim out), run 6
 path_hoboken_2025 (A49; large terminal-station drop, clean pretrends, tiny
-cohort). A50 executed-descriptive. A24 unexecuted. All weekend runs:
+cohort), run 7 north_jun2025_partial (A24; positive contrast, single weekend).
+A50 executed-descriptive. All 10 detected 2025 weekends now executed. All weekend runs:
 proxy-treatment, exploratory; contrasts design-corrected after initial model
 review, not pre-declared. first_active audit 2026-11-25: min-across-months
 verified in classification and weekend-study loaders; only the new pause
