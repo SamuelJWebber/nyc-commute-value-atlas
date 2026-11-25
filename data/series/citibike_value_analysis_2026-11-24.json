@@ -1,0 +1,518 @@
+{
+  "data": {
+    "availability_vs_rent": {
+      "balanced_station_pct": {
+        "metric": "balanced_station_pct",
+        "most_over_served": [
+          {
+            "balanced_station_pct": 100.0,
+            "expected": 78.48,
+            "neighborhood": "Riverdale",
+            "rent_usd": 2350,
+            "residual": 21.52
+          },
+          {
+            "balanced_station_pct": 96.15,
+            "expected": 77.17,
+            "neighborhood": "Concourse",
+            "rent_usd": 2150,
+            "residual": 18.98
+          },
+          {
+            "balanced_station_pct": 95.45,
+            "expected": 82.08,
+            "neighborhood": "Astoria",
+            "rent_usd": 2900,
+            "residual": 13.37
+          },
+          {
+            "balanced_station_pct": 100.0,
+            "expected": 88.29,
+            "neighborhood": "Fort Greene",
+            "rent_usd": 3850,
+            "residual": 11.71
+          },
+          {
+            "balanced_station_pct": 90.62,
+            "expected": 79.79,
+            "neighborhood": "Mott Haven",
+            "rent_usd": 2550,
+            "residual": 10.83
+          }
+        ],
+        "most_under_served": [
+          {
+            "balanced_station_pct": 37.21,
+            "expected": 79.13,
+            "neighborhood": "Washington Heights",
+            "rent_usd": 2450,
+            "residual": -41.92
+          },
+          {
+            "balanced_station_pct": 55.36,
+            "expected": 82.4,
+            "neighborhood": "Crown Heights",
+            "rent_usd": 2950,
+            "residual": -27.04
+          },
+          {
+            "balanced_station_pct": 63.64,
+            "expected": 81.75,
+            "neighborhood": "Ridgewood",
+            "rent_usd": 2850,
+            "residual": -18.11
+          },
+          {
+            "balanced_station_pct": 78.95,
+            "expected": 91.88,
+            "neighborhood": "Williamsburg",
+            "rent_usd": 4400,
+            "residual": -12.93
+          },
+          {
+            "balanced_station_pct": 70.27,
+            "expected": 81.1,
+            "neighborhood": "Forest Hills",
+            "rent_usd": 2750,
+            "residual": -10.83
+          }
+        ],
+        "n_neighborhoods": 23,
+        "pearson_r": 0.3608,
+        "slope_per_1k_rent": 6.537
+      },
+      "bike_availability_pct": {
+        "metric": "bike_availability_pct",
+        "most_over_served": [
+          {
+            "bike_availability_pct": 68.61,
+            "expected": 32.65,
+            "neighborhood": "Forest Hills",
+            "rent_usd": 2750,
+            "residual": 35.96
+          },
+          {
+            "bike_availability_pct": 61.23,
+            "expected": 29.09,
+            "neighborhood": "Bay Ridge",
+            "rent_usd": 2300,
+            "residual": 32.14
+          },
+          {
+            "bike_availability_pct": 71.59,
+            "expected": 41.77,
+            "neighborhood": "Long Island City",
+            "rent_usd": 3900,
+            "residual": 29.82
+          },
+          {
+            "bike_availability_pct": 72.78,
+            "expected": 45.73,
+            "neighborhood": "Williamsburg",
+            "rent_usd": 4400,
+            "residual": 27.05
+          },
+          {
+            "bike_availability_pct": 61.09,
+            "expected": 41.37,
+            "neighborhood": "Fort Greene",
+            "rent_usd": 3850,
+            "residual": 19.72
+          }
+        ],
+        "most_under_served": [
+          {
+            "bike_availability_pct": 13.9,
+            "expected": 46.12,
+            "neighborhood": "Upper West Side",
+            "rent_usd": 4450,
+            "residual": -32.22
+          },
+          {
+            "bike_availability_pct": 8.64,
+            "expected": 34.24,
+            "neighborhood": "Crown Heights",
+            "rent_usd": 2950,
+            "residual": -25.6
+          },
+          {
+            "bike_availability_pct": 9.45,
+            "expected": 30.28,
+            "neighborhood": "Washington Heights",
+            "rent_usd": 2450,
+            "residual": -20.83
+          },
+          {
+            "bike_availability_pct": 26.32,
+            "expected": 43.75,
+            "neighborhood": "Upper East Side",
+            "rent_usd": 4150,
+            "residual": -17.43
+          },
+          {
+            "bike_availability_pct": 20.43,
+            "expected": 33.45,
+            "neighborhood": "Ridgewood",
+            "rent_usd": 2850,
+            "residual": -13.02
+          }
+        ],
+        "n_neighborhoods": 23,
+        "pearson_r": 0.3447,
+        "slope_per_1k_rent": 7.924
+      }
+    },
+    "gbfs_last_updated": 1795550598,
+    "neighborhood_availability": {
+      "Astoria": {
+        "active_stations": 66,
+        "balanced_station_pct": 95.45,
+        "balanced_stations": 63,
+        "bike_availability_pct": 38.35,
+        "bikes_available": 624,
+        "capacity": 1627,
+        "dock_open_pct": 50.22,
+        "docks_available": 817,
+        "ebikes_available": 203,
+        "empty_stations": 2,
+        "full_stations": 1,
+        "stations": 68
+      },
+      "Bay Ridge": {
+        "active_stations": 51,
+        "balanced_station_pct": 86.27,
+        "balanced_stations": 44,
+        "bike_availability_pct": 61.23,
+        "bikes_available": 488,
+        "capacity": 797,
+        "dock_open_pct": 26.47,
+        "docks_available": 211,
+        "ebikes_available": 197,
+        "empty_stations": 0,
+        "full_stations": 7,
+        "stations": 51
+      },
+      "Bushwick": {
+        "active_stations": 60,
+        "balanced_station_pct": 80.0,
+        "balanced_stations": 48,
+        "bike_availability_pct": 29.26,
+        "bikes_available": 424,
+        "capacity": 1449,
+        "dock_open_pct": 58.59,
+        "docks_available": 849,
+        "ebikes_available": 150,
+        "empty_stations": 9,
+        "full_stations": 3,
+        "stations": 60
+      },
+      "Central Harlem": {
+        "active_stations": 39,
+        "balanced_station_pct": 87.18,
+        "balanced_stations": 34,
+        "bike_availability_pct": 21.93,
+        "bikes_available": 245,
+        "capacity": 1117,
+        "dock_open_pct": 62.76,
+        "docks_available": 701,
+        "ebikes_available": 38,
+        "empty_stations": 4,
+        "full_stations": 1,
+        "stations": 40
+      },
+      "Chelsea": {
+        "active_stations": 40,
+        "balanced_station_pct": 92.5,
+        "balanced_stations": 37,
+        "bike_availability_pct": 54.15,
+        "bikes_available": 1377,
+        "capacity": 2543,
+        "dock_open_pct": 30.87,
+        "docks_available": 785,
+        "ebikes_available": 734,
+        "empty_stations": 0,
+        "full_stations": 3,
+        "stations": 43
+      },
+      "Concourse": {
+        "active_stations": 26,
+        "balanced_station_pct": 96.15,
+        "balanced_stations": 25,
+        "bike_availability_pct": 31.14,
+        "bikes_available": 189,
+        "capacity": 607,
+        "dock_open_pct": 52.39,
+        "docks_available": 318,
+        "ebikes_available": 33,
+        "empty_stations": 1,
+        "full_stations": 0,
+        "stations": 26
+      },
+      "Crown Heights": {
+        "active_stations": 56,
+        "balanced_station_pct": 55.36,
+        "balanced_stations": 31,
+        "bike_availability_pct": 8.64,
+        "bikes_available": 112,
+        "capacity": 1297,
+        "dock_open_pct": 74.33,
+        "docks_available": 964,
+        "ebikes_available": 23,
+        "empty_stations": 24,
+        "full_stations": 1,
+        "stations": 59
+      },
+      "East Village": {
+        "active_stations": 39,
+        "balanced_station_pct": 97.44,
+        "balanced_stations": 38,
+        "bike_availability_pct": 37.08,
+        "bikes_available": 894,
+        "capacity": 2411,
+        "dock_open_pct": 57.32,
+        "docks_available": 1382,
+        "ebikes_available": 272,
+        "empty_stations": 0,
+        "full_stations": 1,
+        "stations": 39
+      },
+      "Fordham": {
+        "active_stations": 22,
+        "balanced_station_pct": 68.18,
+        "balanced_stations": 15,
+        "bike_availability_pct": 15.6,
+        "bikes_available": 88,
+        "capacity": 564,
+        "dock_open_pct": 59.22,
+        "docks_available": 334,
+        "ebikes_available": 37,
+        "empty_stations": 7,
+        "full_stations": 0,
+        "stations": 25
+      },
+      "Forest Hills": {
+        "active_stations": 37,
+        "balanced_station_pct": 70.27,
+        "balanced_stations": 26,
+        "bike_availability_pct": 68.61,
+        "bikes_available": 459,
+        "capacity": 669,
+        "dock_open_pct": 20.63,
+        "docks_available": 138,
+        "ebikes_available": 246,
+        "empty_stations": 0,
+        "full_stations": 11,
+        "stations": 37
+      },
+      "Fort Greene": {
+        "active_stations": 20,
+        "balanced_station_pct": 100.0,
+        "balanced_stations": 20,
+        "bike_availability_pct": 61.09,
+        "bikes_available": 504,
+        "capacity": 825,
+        "dock_open_pct": 28.97,
+        "docks_available": 239,
+        "ebikes_available": 109,
+        "empty_stations": 0,
+        "full_stations": 0,
+        "stations": 23
+      },
+      "Jackson Heights": {
+        "active_stations": 44,
+        "balanced_station_pct": 88.64,
+        "balanced_stations": 39,
+        "bike_availability_pct": 18.71,
+        "bikes_available": 183,
+        "capacity": 978,
+        "dock_open_pct": 70.65,
+        "docks_available": 691,
+        "ebikes_available": 43,
+        "empty_stations": 5,
+        "full_stations": 0,
+        "stations": 44
+      },
+      "Long Island City": {
+        "active_stations": 26,
+        "balanced_station_pct": 92.31,
+        "balanced_stations": 24,
+        "bike_availability_pct": 71.59,
+        "bikes_available": 572,
+        "capacity": 799,
+        "dock_open_pct": 20.28,
+        "docks_available": 162,
+        "ebikes_available": 250,
+        "empty_stations": 0,
+        "full_stations": 2,
+        "stations": 26
+      },
+      "Mott Haven": {
+        "active_stations": 32,
+        "balanced_station_pct": 90.62,
+        "balanced_stations": 29,
+        "bike_availability_pct": 22.53,
+        "bikes_available": 148,
+        "capacity": 657,
+        "dock_open_pct": 59.51,
+        "docks_available": 391,
+        "ebikes_available": 43,
+        "empty_stations": 3,
+        "full_stations": 0,
+        "stations": 33
+      },
+      "Park Slope": {
+        "active_stations": 26,
+        "balanced_station_pct": 88.46,
+        "balanced_stations": 23,
+        "bike_availability_pct": 37.1,
+        "bikes_available": 312,
+        "capacity": 841,
+        "dock_open_pct": 50.3,
+        "docks_available": 423,
+        "ebikes_available": 105,
+        "empty_stations": 3,
+        "full_stations": 0,
+        "stations": 27
+      },
+      "Pelham Bay": {
+        "active_stations": 0,
+        "balanced_station_pct": 0.0,
+        "balanced_stations": 0,
+        "bike_availability_pct": 0.0,
+        "bikes_available": 0,
+        "capacity": 0,
+        "dock_open_pct": 0.0,
+        "docks_available": 0,
+        "ebikes_available": 0,
+        "empty_stations": 0,
+        "full_stations": 0,
+        "stations": 0
+      },
+      "Ridgewood": {
+        "active_stations": 44,
+        "balanced_station_pct": 63.64,
+        "balanced_stations": 28,
+        "bike_availability_pct": 20.43,
+        "bikes_available": 181,
+        "capacity": 886,
+        "dock_open_pct": 68.28,
+        "docks_available": 605,
+        "ebikes_available": 105,
+        "empty_stations": 16,
+        "full_stations": 0,
+        "stations": 44
+      },
+      "Riverdale": {
+        "active_stations": 16,
+        "balanced_station_pct": 100.0,
+        "balanced_stations": 16,
+        "bike_availability_pct": 37.34,
+        "bikes_available": 87,
+        "capacity": 233,
+        "dock_open_pct": 44.21,
+        "docks_available": 103,
+        "ebikes_available": 73,
+        "empty_stations": 0,
+        "full_stations": 0,
+        "stations": 16
+      },
+      "Sunnyside": {
+        "active_stations": 34,
+        "balanced_station_pct": 82.35,
+        "balanced_stations": 28,
+        "bike_availability_pct": 29.79,
+        "bikes_available": 238,
+        "capacity": 799,
+        "dock_open_pct": 56.57,
+        "docks_available": 452,
+        "ebikes_available": 141,
+        "empty_stations": 5,
+        "full_stations": 1,
+        "stations": 35
+      },
+      "Sunset Park": {
+        "active_stations": 56,
+        "balanced_station_pct": 82.14,
+        "balanced_stations": 46,
+        "bike_availability_pct": 38.49,
+        "bikes_available": 580,
+        "capacity": 1507,
+        "dock_open_pct": 41.07,
+        "docks_available": 619,
+        "ebikes_available": 98,
+        "empty_stations": 7,
+        "full_stations": 3,
+        "stations": 59
+      },
+      "Upper East Side": {
+        "active_stations": 49,
+        "balanced_station_pct": 95.92,
+        "balanced_stations": 47,
+        "bike_availability_pct": 26.32,
+        "bikes_available": 563,
+        "capacity": 2139,
+        "dock_open_pct": 60.78,
+        "docks_available": 1300,
+        "ebikes_available": 323,
+        "empty_stations": 1,
+        "full_stations": 1,
+        "stations": 50
+      },
+      "Upper West Side": {
+        "active_stations": 42,
+        "balanced_station_pct": 97.62,
+        "balanced_stations": 41,
+        "bike_availability_pct": 13.9,
+        "bikes_available": 290,
+        "capacity": 2086,
+        "dock_open_pct": 66.11,
+        "docks_available": 1379,
+        "ebikes_available": 181,
+        "empty_stations": 1,
+        "full_stations": 0,
+        "stations": 46
+      },
+      "Washington Heights": {
+        "active_stations": 43,
+        "balanced_station_pct": 37.21,
+        "balanced_stations": 16,
+        "bike_availability_pct": 9.45,
+        "bikes_available": 100,
+        "capacity": 1058,
+        "dock_open_pct": 76.75,
+        "docks_available": 812,
+        "ebikes_available": 61,
+        "empty_stations": 26,
+        "full_stations": 1,
+        "stations": 43
+      },
+      "Williamsburg": {
+        "active_stations": 38,
+        "balanced_station_pct": 78.95,
+        "balanced_stations": 30,
+        "bike_availability_pct": 72.78,
+        "bikes_available": 1206,
+        "capacity": 1657,
+        "dock_open_pct": 16.05,
+        "docks_available": 266,
+        "ebikes_available": 289,
+        "empty_stations": 0,
+        "full_stations": 8,
+        "stations": 39
+      }
+    },
+    "stations_total": 2519
+  },
+  "endpoints": {
+    "citibike_station_info": "https://gbfs.citibikenyc.com/gbfs/en/station_information.json",
+    "citibike_station_status": "https://gbfs.citibikenyc.com/gbfs/en/station_status.json",
+    "mta_major_incidents": "https://data.ny.gov/resource/ereg-mcvp.json",
+    "mta_wait_assessment": "https://data.ny.gov/resource/s666-h6b7.json",
+    "nyc_311": "https://data.cityofnewyork.us/resource/erm2-nwe9.json"
+  },
+  "fetched_at_utc": "2026-11-24T20:03:49Z",
+  "provenance": "live-public-api-snapshot",
+  "schema_version": "0.1.0",
+  "snapshot_date": "2026-11-24",
+  "user_agent": "nyc-commute-value-atlas/0.1.0 (+https://github.com/SamuelJWebber/nyc-commute-value-atlas)"
+}

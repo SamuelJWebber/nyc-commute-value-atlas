@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: python -m pip install --upgrade pip pytest
+
+      - name: Run full offline test suite
+        run: python -m pytest -v
+
+      - name: Verify live fetcher CLI dry-run (offline)
+        run: PYTHONPATH=src python -m nyc_atlas.fetch --dry-run
+
+      - name: Verify docs/index.html matches fresh render
+        run: |
+          PYTHONPATH=src python -m nyc_atlas.render --output /tmp/rendered_index.html
+          diff -u docs/index.html /tmp/rendered_index.html
