@@ -16,6 +16,15 @@ plus a sha256 sidecar.
 
 ## Versions
 
+### v41 - HEAD 1fbaa3f (2026-11-25) - runs 8-18 corrections, 202404 panel, full-sample primaries
+- sha256 (assembled bundle): fba6caf17783683f979e020f98534de8309f67693c53a714d956c77358e02b4f
+- part-aa: Drive id `1ytKRWvs7HKy_NLJJwD8ace5Lg8xynrE3` (16,000,000 bytes)
+- part-ab: Drive id `1R7Ghbp8elv_RWz7_ev0OJx-T6rKHVr7J` (16,000,000 bytes)
+- part-ac: Drive id `1tFBXrz7jIpxb2rnfUpy46a1WTt3aXr_b` (4,300,768 bytes)
+- sidecar: `nyc-commute-value-atlas-v41.sha256.txt`, Drive id `1bw-r7lLNEiSn2-Ta_d03Z_3sF5YjOvoa`
+- Transport validation 2026-11-25: parts re-downloaded, hash matched,
+  fresh clone from remote bytes showed HEAD 1fbaa3f.
+
 ### v40 - HEAD bb26f5f (2026-11-25) - Kaggle 2025 GBFS validated, A49 supply verified + inference caveats
 (v39 was built at 9c9b2d0 and locally verified but superseded by v40 before upload.)
 - sha256 (assembled bundle): ff8121e0cb012d9c541155fbd498f37e8c8899bbb925c930028ef80560bcf2b8
