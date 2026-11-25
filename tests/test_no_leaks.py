@@ -29,6 +29,12 @@ ALLOWED_EMAIL = re.compile(
     r"@(?:users\.noreply\.github\.com|noreply\.github\.com|example\.(?:com|org|net))$",
     re.I,
 )
+# Public institutional contacts cited in docs (not personal addresses):
+# Lyft's official bike-data contact and NYC DOT's FOIL appeals office.
+ALLOWED_EMAIL_EXACT = re.compile(
+    r"^(?:bike-data@lyft\.com|foilappeal@dot\.nyc\.gov)$",
+    re.I,
+)
 
 SKIP_DIRS = {
     ".git",
@@ -80,7 +86,9 @@ def scan_text(text: str) -> list[tuple[str, str]]:
             if pat.search(line):
                 hits.append((name, line.strip()))
         for match in EMAIL.finditer(line):
-            if not ALLOWED_EMAIL.search(match.group(0)):
+            if not ALLOWED_EMAIL.search(match.group(0)) and not ALLOWED_EMAIL_EXACT.match(
+                match.group(0)
+            ):
                 hits.append(("email address", line.strip()))
     return hits
 
