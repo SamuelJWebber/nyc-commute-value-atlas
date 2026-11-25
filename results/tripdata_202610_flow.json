@@ -1,0 +1,876 @@
+{
+ "month": "2026-10",
+ "metric": "station flow imbalance (departures - arrivals) = rebalancing pressure, NOT observed availability (GBFS collector held off)",
+ "peak_windows_local": {
+  "am": "07-09",
+  "pm": "16-19"
+ },
+ "total_rides": 5071577,
+ "rows_skipped": 16788,
+ "duplicate_rides_skipped": 0,
+ "file_parts": {
+  "202610-citibike-tripdata-part1.csv": 1267322,
+  "202610-citibike-tripdata-part2.csv": 1268635,
+  "202610-citibike-tripdata-part3.csv": 1267135,
+  "202610-citibike-tripdata-part4.csv": 1268485
+ },
+ "n_stations": 2442,
+ "top_all_day": {
+  "net_inflow": [
+   {
+    "station_id": "5382.07",
+    "name": "Forsyth St & Grand St",
+    "net": -1185,
+    "departures": 7753,
+    "arrivals": 8938
+   },
+   {
+    "station_id": "5730.08",
+    "name": "Greenwich St & W Houston St",
+    "net": -705,
+    "departures": 6725,
+    "arrivals": 7430
+   },
+   {
+    "station_id": "6157.04",
+    "name": "10 Ave & W 14 St",
+    "net": -590,
+    "departures": 11926,
+    "arrivals": 12516
+   },
+   {
+    "station_id": "6708.04",
+    "name": "Broadway & W 48 St",
+    "net": -367,
+    "departures": 7478,
+    "arrivals": 7845
+   },
+   {
+    "station_id": "5755.01",
+    "name": "Washington Pl & Broadway",
+    "net": -363,
+    "departures": 4562,
+    "arrivals": 4925
+   },
+   {
+    "station_id": "5288.08",
+    "name": "Park Pl & Church St",
+    "net": -341,
+    "departures": 4095,
+    "arrivals": 4436
+   },
+   {
+    "station_id": "5470.10",
+    "name": "Greenwich St & Hubert St",
+    "net": -255,
+    "departures": 4549,
+    "arrivals": 4804
+   },
+   {
+    "station_id": "4169.04",
+    "name": "Pioneer St & Van Brunt St",
+    "net": -253,
+    "departures": 1968,
+    "arrivals": 2221
+   },
+   {
+    "station_id": "5411.08",
+    "name": "Driggs Ave & N 9 St",
+    "net": -252,
+    "departures": 7280,
+    "arrivals": 7532
+   },
+   {
+    "station_id": "6072.16",
+    "name": "Gansevoort St & Hudson St",
+    "net": -236,
+    "departures": 8795,
+    "arrivals": 9031
+   },
+   {
+    "station_id": "5712.10",
+    "name": "Lafayette St & Astor Pl",
+    "net": -222,
+    "departures": 11638,
+    "arrivals": 11860
+   },
+   {
+    "station_id": "6098.02",
+    "name": "W 20 St & 5 Ave",
+    "net": -216,
+    "departures": 7065,
+    "arrivals": 7281
+   },
+   {
+    "station_id": "5653.12",
+    "name": "Spring St & Hudson St",
+    "net": -209,
+    "departures": 6183,
+    "arrivals": 6392
+   },
+   {
+    "station_id": "4013.08",
+    "name": "Columbia St & Lorraine St",
+    "net": -206,
+    "departures": 432,
+    "arrivals": 638
+   },
+   {
+    "station_id": "5489.06",
+    "name": "N 9 St & Wythe Ave",
+    "net": -197,
+    "departures": 3100,
+    "arrivals": 3297
+   },
+   {
+    "station_id": "4137.10",
+    "name": "Coffey St & Conover St",
+    "net": -196,
+    "departures": 1252,
+    "arrivals": 1448
+   },
+   {
+    "station_id": "5569.06",
+    "name": "W Broadway & Spring St",
+    "net": -195,
+    "departures": 6368,
+    "arrivals": 6563
+   },
+   {
+    "station_id": "5520.09",
+    "name": "N 15 St & Wythe Ave",
+    "net": -192,
+    "departures": 3165,
+    "arrivals": 3357
+   },
+   {
+    "station_id": "6224.05",
+    "name": "W 20 St & 8 Ave",
+    "net": -186,
+    "departures": 8559,
+    "arrivals": 8745
+   },
+   {
+    "station_id": "5470.12",
+    "name": "North Moore St & Greenwich St",
+    "net": -174,
+    "departures": 7375,
+    "arrivals": 7549
+   }
+  ],
+  "net_outflow": [
+   {
+    "station_id": "5779.09",
+    "name": "E 13 St & Ave A",
+    "net": 701,
+    "departures": 6041,
+    "arrivals": 5340
+   },
+   {
+    "station_id": "4611.03",
+    "name": "Willoughby Ave & Hall St",
+    "net": 664,
+    "departures": 5470,
+    "arrivals": 4806
+   },
+   {
+    "station_id": "6389.09",
+    "name": "E 39 St & Lexington Ave",
+    "net": 539,
+    "departures": 6982,
+    "arrivals": 6443
+   },
+   {
+    "station_id": "6280.13",
+    "name": "E 33 St & Park Ave",
+    "net": 533,
+    "departures": 4133,
+    "arrivals": 3600
+   },
+   {
+    "station_id": "3902.06",
+    "name": "Eastern Pkwy & Kingston Ave",
+    "net": 525,
+    "departures": 5054,
+    "arrivals": 4529
+   },
+   {
+    "station_id": "6345.08",
+    "name": "E 39 St & 2 Ave",
+    "net": 475,
+    "departures": 6712,
+    "arrivals": 6237
+   },
+   {
+    "station_id": "6920.05",
+    "name": "W 54 St & 9 Ave",
+    "net": 462,
+    "departures": 6682,
+    "arrivals": 6220
+   },
+   {
+    "station_id": "6209.08",
+    "name": "46 St & Queens Blvd",
+    "net": 390,
+    "departures": 1854,
+    "arrivals": 1464
+   },
+   {
+    "station_id": "4608.01",
+    "name": "Broadway & Kosciuszko St",
+    "net": 380,
+    "departures": 1538,
+    "arrivals": 1158
+   },
+   {
+    "station_id": "6280.12",
+    "name": "E 32 St & Park Ave",
+    "net": 340,
+    "departures": 6924,
+    "arrivals": 6584
+   },
+   {
+    "station_id": "6441.02",
+    "name": "Broadway & W 37 St",
+    "net": 324,
+    "departures": 2190,
+    "arrivals": 1866
+   },
+   {
+    "station_id": "4441.06",
+    "name": "Broadway & Hancock St",
+    "net": 312,
+    "departures": 1396,
+    "arrivals": 1084
+   },
+   {
+    "station_id": "6422.08",
+    "name": "E 43 St & 2 Ave",
+    "net": 302,
+    "departures": 3761,
+    "arrivals": 3459
+   },
+   {
+    "station_id": "3928.08",
+    "name": "Eastern Pkwy & Washington Ave",
+    "net": 302,
+    "departures": 2769,
+    "arrivals": 2467
+   },
+   {
+    "station_id": "6747.06",
+    "name": "W 49 St & 8 Ave",
+    "net": 295,
+    "departures": 4641,
+    "arrivals": 4346
+   },
+   {
+    "station_id": "4010.01",
+    "name": "Plaza St East & Flatbush Ave",
+    "net": 286,
+    "departures": 5908,
+    "arrivals": 5622
+   },
+   {
+    "station_id": "3862.07",
+    "name": "Eastern Pkwy & Troy Ave",
+    "net": 269,
+    "departures": 1358,
+    "arrivals": 1089
+   },
+   {
+    "station_id": "6209.05",
+    "name": "43 Ave & 47 St",
+    "net": 265,
+    "departures": 1395,
+    "arrivals": 1130
+   },
+   {
+    "station_id": "6575.03",
+    "name": "E 51 St & 2 Ave",
+    "net": 262,
+    "departures": 4925,
+    "arrivals": 4663
+   },
+   {
+    "station_id": "4651.02",
+    "name": "Clinton Ave & Myrtle Ave",
+    "net": 250,
+    "departures": 5236,
+    "arrivals": 4986
+   }
+  ]
+ },
+ "top_am_peak": {
+  "net_inflow": [
+   {
+    "station_id": "6492.08",
+    "name": "9 Ave & W 33 St",
+    "am_net": -3174,
+    "departures": 14707,
+    "arrivals": 14805
+   },
+   {
+    "station_id": "6584.12",
+    "name": "E 47 St & Park Ave",
+    "am_net": -2104,
+    "departures": 7078,
+    "arrivals": 7051
+   },
+   {
+    "station_id": "5470.10",
+    "name": "Greenwich St & Hubert St",
+    "am_net": -2027,
+    "departures": 4549,
+    "arrivals": 4804
+   },
+   {
+    "station_id": "6173.08",
+    "name": "Broadway & W 25 St",
+    "am_net": -2002,
+    "departures": 13673,
+    "arrivals": 13679
+   },
+   {
+    "station_id": "4804.02",
+    "name": "Dock 72 Way & Market St",
+    "am_net": -1905,
+    "departures": 2568,
+    "arrivals": 2608
+   },
+   {
+    "station_id": "5980.11",
+    "name": "Broadway & E 19 St",
+    "am_net": -1759,
+    "departures": 9320,
+    "arrivals": 9327
+   },
+   {
+    "station_id": "6432.11",
+    "name": "E 40 St & Park Ave",
+    "am_net": -1715,
+    "departures": 4937,
+    "arrivals": 4871
+   },
+   {
+    "station_id": "6157.04",
+    "name": "10 Ave & W 14 St",
+    "am_net": -1700,
+    "departures": 11926,
+    "arrivals": 12516
+   },
+   {
+    "station_id": "6474.11",
+    "name": "E 40 St & 5 Ave",
+    "am_net": -1681,
+    "departures": 8018,
+    "arrivals": 7950
+   },
+   {
+    "station_id": "6578.01",
+    "name": "W 34 St & 11 Ave",
+    "am_net": -1605,
+    "departures": 7863,
+    "arrivals": 7878
+   },
+   {
+    "station_id": "5730.08",
+    "name": "Greenwich St & W Houston St",
+    "am_net": -1604,
+    "departures": 6725,
+    "arrivals": 7430
+   },
+   {
+    "station_id": "6498.10",
+    "name": "E 47 St & 2 Ave",
+    "am_net": -1481,
+    "departures": 7218,
+    "arrivals": 7142
+   },
+   {
+    "station_id": "5980.10",
+    "name": "E 17 St & Broadway",
+    "am_net": -1432,
+    "departures": 15656,
+    "arrivals": 15713
+   },
+   {
+    "station_id": "6708.04",
+    "name": "Broadway & W 48 St",
+    "am_net": -1415,
+    "departures": 7478,
+    "arrivals": 7845
+   },
+   {
+    "station_id": "6432.09",
+    "name": "Park Ave & E 42 St",
+    "am_net": -1415,
+    "departures": 15582,
+    "arrivals": 15727
+   },
+   {
+    "station_id": "6541.03",
+    "name": "E 48 St & 3 Ave",
+    "am_net": -1404,
+    "departures": 6238,
+    "arrivals": 6277
+   },
+   {
+    "station_id": "6691.11",
+    "name": "E 56 St & 3 Ave",
+    "am_net": -1393,
+    "departures": 5556,
+    "arrivals": 5525
+   },
+   {
+    "station_id": "6432.08",
+    "name": "Park Ave & E 41 St",
+    "am_net": -1369,
+    "departures": 6288,
+    "arrivals": 6249
+   },
+   {
+    "station_id": "6140.05",
+    "name": "W 21 St & 6 Ave",
+    "am_net": -1368,
+    "departures": 18491,
+    "arrivals": 18526
+   },
+   {
+    "station_id": "6822.09",
+    "name": "1 Ave & E 68 St",
+    "am_net": -1294,
+    "departures": 10896,
+    "arrivals": 11002
+   }
+  ],
+  "net_outflow": [
+   {
+    "station_id": "6756.01",
+    "name": "W 43 St & 10 Ave",
+    "am_net": 1737,
+    "departures": 10843,
+    "arrivals": 10634
+   },
+   {
+    "station_id": "5584.04",
+    "name": "E 6 St & Ave B",
+    "am_net": 1613,
+    "departures": 5637,
+    "arrivals": 5416
+   },
+   {
+    "station_id": "5659.05",
+    "name": "E 10 St & Ave A",
+    "am_net": 1461,
+    "departures": 8387,
+    "arrivals": 8334
+   },
+   {
+    "station_id": "5779.09",
+    "name": "E 13 St & Ave A",
+    "am_net": 1320,
+    "departures": 6041,
+    "arrivals": 5340
+   },
+   {
+    "station_id": "5515.02",
+    "name": "E 2 St & Ave B",
+    "am_net": 1318,
+    "departures": 8628,
+    "arrivals": 8484
+   },
+   {
+    "station_id": "6756.05",
+    "name": "W 44 St & 11 Ave",
+    "am_net": 1310,
+    "departures": 7398,
+    "arrivals": 7180
+   },
+   {
+    "station_id": "7183.03",
+    "name": "Riverside Blvd & W 67 St",
+    "am_net": 1288,
+    "departures": 6953,
+    "arrivals": 6890
+   },
+   {
+    "station_id": "6230.04",
+    "name": "FDR Drive & E 35 St",
+    "am_net": 1269,
+    "departures": 6923,
+    "arrivals": 6784
+   },
+   {
+    "station_id": "5335.07",
+    "name": "Grand St & Samuel Dickstein Plaza",
+    "am_net": 1253,
+    "departures": 4567,
+    "arrivals": 4593
+   },
+   {
+    "station_id": "5476.03",
+    "name": "E 2 St & Ave C",
+    "am_net": 1243,
+    "departures": 6097,
+    "arrivals": 6096
+   },
+   {
+    "station_id": "5584.05",
+    "name": "E 7 St & Ave B",
+    "am_net": 1054,
+    "departures": 6252,
+    "arrivals": 6107
+   },
+   {
+    "station_id": "5553.10",
+    "name": "E 2 St & Ave A",
+    "am_net": 1040,
+    "departures": 7760,
+    "arrivals": 7823
+   },
+   {
+    "station_id": "5445.02",
+    "name": "Suffolk St & Stanton St",
+    "am_net": 1020,
+    "departures": 6988,
+    "arrivals": 7026
+   },
+   {
+    "station_id": "5659.11",
+    "name": "E 11 St & Ave B",
+    "am_net": 1018,
+    "departures": 6392,
+    "arrivals": 6347
+   },
+   {
+    "station_id": "5971.08",
+    "name": "E 20 St & 2 Ave",
+    "am_net": 984,
+    "departures": 6101,
+    "arrivals": 5996
+   },
+   {
+    "station_id": "6765.01",
+    "name": "12 Ave & W 40 St",
+    "am_net": 968,
+    "departures": 10400,
+    "arrivals": 10360
+   },
+   {
+    "station_id": "5886.13",
+    "name": "E 20 St & FDR Dr",
+    "am_net": 949,
+    "departures": 5419,
+    "arrivals": 5311
+   },
+   {
+    "station_id": "5626.13",
+    "name": "St Marks Pl & 1 Ave",
+    "am_net": 944,
+    "departures": 8526,
+    "arrivals": 8523
+   },
+   {
+    "station_id": "5746.14",
+    "name": "E 11 St & 1 Ave",
+    "am_net": 936,
+    "departures": 7958,
+    "arrivals": 7978
+   },
+   {
+    "station_id": "6266.06",
+    "name": "9 Ave & W 22 St",
+    "am_net": 936,
+    "departures": 10348,
+    "arrivals": 10341
+   }
+  ]
+ },
+ "top_pm_peak": {
+  "net_inflow": [
+   {
+    "station_id": "6756.01",
+    "name": "W 43 St & 10 Ave",
+    "pm_net": -1508,
+    "departures": 10843,
+    "arrivals": 10634
+   },
+   {
+    "station_id": "6230.04",
+    "name": "FDR Drive & E 35 St",
+    "pm_net": -1473,
+    "departures": 6923,
+    "arrivals": 6784
+   },
+   {
+    "station_id": "5626.13",
+    "name": "St Marks Pl & 1 Ave",
+    "pm_net": -1339,
+    "departures": 8526,
+    "arrivals": 8523
+   },
+   {
+    "station_id": "5515.02",
+    "name": "E 2 St & Ave B",
+    "pm_net": -1311,
+    "departures": 8628,
+    "arrivals": 8484
+   },
+   {
+    "station_id": "5659.05",
+    "name": "E 10 St & Ave A",
+    "pm_net": -1230,
+    "departures": 8387,
+    "arrivals": 8334
+   },
+   {
+    "station_id": "5584.04",
+    "name": "E 6 St & Ave B",
+    "pm_net": -1170,
+    "departures": 5637,
+    "arrivals": 5416
+   },
+   {
+    "station_id": "5553.10",
+    "name": "E 2 St & Ave A",
+    "pm_net": -1142,
+    "departures": 7760,
+    "arrivals": 7823
+   },
+   {
+    "station_id": "5669.12",
+    "name": "E 6 St & 2 Ave",
+    "pm_net": -1103,
+    "departures": 5948,
+    "arrivals": 5960
+   },
+   {
+    "station_id": "5445.02",
+    "name": "Suffolk St & Stanton St",
+    "pm_net": -1090,
+    "departures": 6988,
+    "arrivals": 7026
+   },
+   {
+    "station_id": "5703.13",
+    "name": "Ave A & E 11 St",
+    "pm_net": -1079,
+    "departures": 7482,
+    "arrivals": 7610
+   },
+   {
+    "station_id": "5746.14",
+    "name": "E 11 St & 1 Ave",
+    "pm_net": -1058,
+    "departures": 7958,
+    "arrivals": 7978
+   },
+   {
+    "station_id": "5593.01",
+    "name": "E 1 St & 1 Ave",
+    "pm_net": -1023,
+    "departures": 10597,
+    "arrivals": 10713
+   },
+   {
+    "station_id": "5669.10",
+    "name": "St Marks Pl & 2 Ave",
+    "pm_net": -1014,
+    "departures": 7724,
+    "arrivals": 7734
+   },
+   {
+    "station_id": "7183.03",
+    "name": "Riverside Blvd & W 67 St",
+    "pm_net": -966,
+    "departures": 6953,
+    "arrivals": 6890
+   },
+   {
+    "station_id": "5820.08",
+    "name": "E 13 St & 2 Ave",
+    "pm_net": -934,
+    "departures": 8898,
+    "arrivals": 8883
+   },
+   {
+    "station_id": "5593.04",
+    "name": "E 4 St & 2 Ave",
+    "pm_net": -923,
+    "departures": 6886,
+    "arrivals": 6950
+   },
+   {
+    "station_id": "6756.05",
+    "name": "W 44 St & 11 Ave",
+    "pm_net": -921,
+    "departures": 7398,
+    "arrivals": 7180
+   },
+   {
+    "station_id": "5626.06",
+    "name": "E 5 St & Ave A",
+    "pm_net": -913,
+    "departures": 6707,
+    "arrivals": 6743
+   },
+   {
+    "station_id": "5335.07",
+    "name": "Grand St & Samuel Dickstein Plaza",
+    "pm_net": -903,
+    "departures": 4567,
+    "arrivals": 4593
+   },
+   {
+    "station_id": "5584.05",
+    "name": "E 7 St & Ave B",
+    "pm_net": -867,
+    "departures": 6252,
+    "arrivals": 6107
+   }
+  ],
+  "net_outflow": [
+   {
+    "station_id": "6492.08",
+    "name": "9 Ave & W 33 St",
+    "pm_net": 3011,
+    "departures": 14707,
+    "arrivals": 14805
+   },
+   {
+    "station_id": "6584.12",
+    "name": "E 47 St & Park Ave",
+    "pm_net": 2602,
+    "departures": 7078,
+    "arrivals": 7051
+   },
+   {
+    "station_id": "5470.12",
+    "name": "North Moore St & Greenwich St",
+    "pm_net": 2235,
+    "departures": 7375,
+    "arrivals": 7549
+   },
+   {
+    "station_id": "5470.10",
+    "name": "Greenwich St & Hubert St",
+    "pm_net": 2198,
+    "departures": 4549,
+    "arrivals": 4804
+   },
+   {
+    "station_id": "6822.09",
+    "name": "1 Ave & E 68 St",
+    "pm_net": 1974,
+    "departures": 10896,
+    "arrivals": 11002
+   },
+   {
+    "station_id": "4804.02",
+    "name": "Dock 72 Way & Market St",
+    "pm_net": 1927,
+    "departures": 2568,
+    "arrivals": 2608
+   },
+   {
+    "station_id": "6173.08",
+    "name": "Broadway & W 25 St",
+    "pm_net": 1900,
+    "departures": 13673,
+    "arrivals": 13679
+   },
+   {
+    "station_id": "6432.08",
+    "name": "Park Ave & E 41 St",
+    "pm_net": 1896,
+    "departures": 6288,
+    "arrivals": 6249
+   },
+   {
+    "station_id": "6432.11",
+    "name": "E 40 St & Park Ave",
+    "pm_net": 1855,
+    "departures": 4937,
+    "arrivals": 4871
+   },
+   {
+    "station_id": "6474.11",
+    "name": "E 40 St & 5 Ave",
+    "pm_net": 1725,
+    "departures": 8018,
+    "arrivals": 7950
+   },
+   {
+    "station_id": "6432.09",
+    "name": "Park Ave & E 42 St",
+    "pm_net": 1649,
+    "departures": 15582,
+    "arrivals": 15727
+   },
+   {
+    "station_id": "6578.01",
+    "name": "W 34 St & 11 Ave",
+    "pm_net": 1556,
+    "departures": 7863,
+    "arrivals": 7878
+   },
+   {
+    "station_id": "5980.11",
+    "name": "Broadway & E 19 St",
+    "pm_net": 1526,
+    "departures": 9320,
+    "arrivals": 9327
+   },
+   {
+    "station_id": "6498.10",
+    "name": "E 47 St & 2 Ave",
+    "pm_net": 1397,
+    "departures": 7218,
+    "arrivals": 7142
+   },
+   {
+    "station_id": "6708.04",
+    "name": "Broadway & W 48 St",
+    "pm_net": 1323,
+    "departures": 7478,
+    "arrivals": 7845
+   },
+   {
+    "station_id": "6839.04",
+    "name": "E 58 St & Madison Ave",
+    "pm_net": 1300,
+    "departures": 4621,
+    "arrivals": 4579
+   },
+   {
+    "station_id": "6064.08",
+    "name": "W 18 St & 6 Ave",
+    "pm_net": 1281,
+    "departures": 9130,
+    "arrivals": 9161
+   },
+   {
+    "station_id": "6740.10",
+    "name": "W 51 St & 6 Ave",
+    "pm_net": 1271,
+    "departures": 4642,
+    "arrivals": 4648
+   },
+   {
+    "station_id": "6131.12",
+    "name": "Madison Ave & E 26 St",
+    "pm_net": 1266,
+    "departures": 6231,
+    "arrivals": 6276
+   },
+   {
+    "station_id": "6551.02",
+    "name": "W 44 St & 5 Ave",
+    "pm_net": 1259,
+    "departures": 5881,
+    "arrivals": 5892
+   }
+  ]
+ }
+}

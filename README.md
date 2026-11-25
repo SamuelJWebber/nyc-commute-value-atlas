@@ -49,6 +49,7 @@ PYTHONPATH=src python -m nyc_atlas.fetch --out-dir data/snapshots
 3. **311 complaint density:** 311 filings reflect both physical conditions and neighborhood reporting propensity.
 4. **Citi Bike geographic footprint:** Outer-borough neighborhoods outside Citi Bike's core expansion grid score near zero on Bike Access by design; reduce the Bike Access slider if bike share is irrelevant to your commute.
 5. **Unmeasured amenities:** OLS residuals measure rent relative to the three scored livability dimensions only, not school zones, waterfront views, or park frontage.
+6. **Station flow imbalance (results/tripdata_202610_flow.json, 2026-11-25):** per-station departures minus arrivals from October 2026 tripdata, all-day and AM (07-09) / PM (16-19) peaks. This is rebalancing PRESSURE (where bikes drain/accumulate without intervention), NOT observed availability - dock empty/full rates need GBFS station status, and the availability collector is deliberately off. Rows missing an end station are skipped (5,071,577 of 5,085,486 October rides carry both endpoints). The pattern is the classic commute: residential stations (e.g. W 43 St & 10 Ave, East Village A/B) show strong AM-peak net outflow while job-center stations (9 Ave & W 33 St / Penn, E 47 St & Park Ave / Grand Central) show AM-peak net inflow. src/nyc_atlas/bike_flow.py, offline tests in tests/test_bike_flow.py.
 
 ## Repository Layout
 
