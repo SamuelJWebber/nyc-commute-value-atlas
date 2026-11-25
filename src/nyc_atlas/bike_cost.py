@@ -108,8 +108,8 @@ def _parse_minutes(started: str, ended: str) -> float | None:
 
 
 def cost_trip_rows(rows: Iterable[Mapping[str, str]],
-                   borough_of, seen_ride_ids: set | None = None
-                   ) -> dict[str, Any]:
+                   borough_of, seen_ride_ids: set | None = None,
+                   neighborhood_of=None) -> dict[str, Any]:
     """Stream-aggregate counterfactual ride costs.
 
     borough_of(lng, lat) -> borough name or None; results are cached per
@@ -119,6 +119,7 @@ def cost_trip_rows(rows: Iterable[Mapping[str, str]],
     the flow/aggregate results.
     """
     groups: dict[str, dict[str, Any]] = {}
+    hoods: dict[str, dict[str, Any]] = {}
     total = 0
     skipped = 0
     duplicates = 0
@@ -168,6 +169,28 @@ def cost_trip_rows(rows: Iterable[Mapping[str, str]],
         g["casual_cost_total"] += ccost
         g["member_cost_buckets"][_bucket(mcost)] += 1
         g["casual_cost_buckets"][_bucket(ccost)] += 1
+        if neighborhood_of is not None:
+            hname = neighborhood_of(s_lng, s_lat)
+            h = hoods.setdefault(hname, {
+                "rides": 0, "own_plan_fees_total": 0.0,
+                "member_cost_total": 0.0, "casual_cost_total": 0.0,
+                "ebike_rides": 0, "casual_rides": 0})
+            h["rides"] += 1
+            h["own_plan_fees_total"] += mcost if is_member else ccost
+            h["member_cost_total"] += mcost
+            h["casual_cost_total"] += ccost
+            h["ebike_rides"] += bt == "electric_bike"
+            h["casual_rides"] += not is_member
+    for h in hoods.values():
+        if h["rides"]:
+            h["own_plan_fees_mean"] = round(h["own_plan_fees_total"] / h["rides"], 4)
+            h["member_cost_mean"] = round(h["member_cost_total"] / h["rides"], 4)
+            h["casual_cost_mean"] = round(h["casual_cost_total"] / h["rides"], 4)
+            h["ebike_share"] = round(h["ebike_rides"] / h["rides"], 4)
+            h["casual_share"] = round(h["casual_rides"] / h["rides"], 4)
+        h["own_plan_fees_total"] = round(h["own_plan_fees_total"], 2)
+        h["member_cost_total"] = round(h["member_cost_total"], 2)
+        h["casual_cost_total"] = round(h["casual_cost_total"], 2)
     for g in groups.values():
         if g["rides"]:
             g["member_cost_mean"] = round(g["member_cost_total"] / g["rides"], 4)
@@ -177,18 +200,35 @@ def cost_trip_rows(rows: Iterable[Mapping[str, str]],
         g["casual_cost_total"] = round(g["casual_cost_total"], 2)
         g["member_cost_buckets"] = dict(g["member_cost_buckets"])
         g["casual_cost_buckets"] = dict(g["casual_cost_buckets"])
-    return {"rides": total, "skipped": skipped, "duplicates": duplicates,
-            "manhattan_touching_rides": manhattan_rides,
-            "member_ebike_cap_applied_rides": capped_rides,
-            "own_plan_fees_total_usd": round(own_plan_total, 2),
-            "groups": groups}
+    result = {"rides": total, "skipped": skipped, "duplicates": duplicates,
+              "manhattan_touching_rides": manhattan_rides,
+              "member_ebike_cap_applied_rides": capped_rides,
+              "own_plan_fees_total_usd": round(own_plan_total, 2),
+              "groups": groups}
+    if neighborhood_of is not None:
+        result["neighborhoods"] = hoods
+    return result
 
 
 def run_month_cost(zip_path: Path, output_dir: Path | str = Path("results")
                    ) -> dict[str, Any]:
     """MANUAL ONLY: counterfactual ride costs for every CSV part of a monthly zip."""
     polygons = load_nta_polygons(FULL_NTA_PATH)  # full NTA-2020, all boroughs
+    subset_polygons = load_nta_polygons()  # curated atlas subset
+    from .geo import NEIGHBORHOOD_NTA_MAP, assign_point
+    code_to_hood = {code: name for name, codes in NEIGHBORHOOD_NTA_MAP.items()
+                    for code in codes}
     cache: dict[tuple[float, float], str | None] = {}
+    hood_cache: dict[tuple[float, float], str] = {}
+
+    def neighborhood_of(lng: float, lat: float) -> str:
+        if math.isnan(lng) or math.isnan(lat):
+            return "UNKNOWN"
+        key = (round(lng, 5), round(lat, 5))
+        if key not in hood_cache:
+            code = assign_point(key[0], key[1], subset_polygons)
+            hood_cache[key] = code_to_hood.get(code, "OUTSIDE_ATLAS_NEIGHBORHOODS")
+        return hood_cache[key]
 
     def borough_of(lng: float, lat: float) -> str | None:
         if math.isnan(lng) or math.isnan(lat):
@@ -205,6 +245,7 @@ def run_month_cost(zip_path: Path, output_dir: Path | str = Path("results")
 
     parts: dict[str, dict[str, Any]] = {}
     merged: dict[str, dict[str, Any]] = {}
+    merged_hoods: dict[str, dict[str, Any]] = {}
     seen: set = set()
     totals = {"rides": 0, "skipped": 0, "duplicates": 0,
               "manhattan_touching_rides": 0,
@@ -215,7 +256,8 @@ def run_month_cost(zip_path: Path, output_dir: Path | str = Path("results")
                 continue
             with zf.open(name) as fh:
                 text = io.TextIOWrapper(fh, encoding="utf-8", errors="replace")
-                part = cost_trip_rows(csv.DictReader(text), borough_of, seen)
+                part = cost_trip_rows(csv.DictReader(text), borough_of, seen,
+                                      neighborhood_of)
             parts[name] = {"rides": part["rides"], "skipped": part["skipped"],
                            "duplicates": part["duplicates"]}
             for k in totals:
@@ -231,6 +273,23 @@ def run_month_cost(zip_path: Path, output_dir: Path | str = Path("results")
                 m["casual_cost_total"] += g["casual_cost_total"]
                 m["member_cost_buckets"].update(g["member_cost_buckets"])
                 m["casual_cost_buckets"].update(g["casual_cost_buckets"])
+            for hname, h in part.get("neighborhoods", {}).items():
+                mh = merged_hoods.setdefault(hname, {
+                    "rides": 0, "own_plan_fees_total": 0.0,
+                    "member_cost_total": 0.0, "casual_cost_total": 0.0,
+                    "ebike_rides": 0, "casual_rides": 0})
+                for k in mh:
+                    mh[k] += h[k]
+    for h in merged_hoods.values():
+        if h["rides"]:
+            h["own_plan_fees_mean"] = round(h["own_plan_fees_total"] / h["rides"], 4)
+            h["member_cost_mean"] = round(h["member_cost_total"] / h["rides"], 4)
+            h["casual_cost_mean"] = round(h["casual_cost_total"] / h["rides"], 4)
+            h["ebike_share"] = round(h["ebike_rides"] / h["rides"], 4)
+            h["casual_share"] = round(h["casual_rides"] / h["rides"], 4)
+        h["own_plan_fees_total"] = round(h["own_plan_fees_total"], 2)
+        h["member_cost_total"] = round(h["member_cost_total"], 2)
+        h["casual_cost_total"] = round(h["casual_cost_total"], 2)
     for g in merged.values():
         if g["rides"]:
             g["member_cost_mean"] = round(g["member_cost_total"] / g["rides"], 4)
@@ -257,6 +316,11 @@ def run_month_cost(zip_path: Path, output_dir: Path | str = Path("results")
         "totals": {k: (round(v, 2) if isinstance(v, float) else v)
                    for k, v in totals.items()},
         "groups": merged,
+        "neighborhoods": dict(sorted(merged_hoods.items(),
+                                     key=lambda kv: -kv[1]["rides"])),
+        "neighborhood_basis": "start-station coordinate assigned to the curated "
+                              "atlas NTA-2020 subset (36 NTAs); rides outside "
+                              "those polygons under OUTSIDE_ATLAS_NEIGHBORHOODS",
     }
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

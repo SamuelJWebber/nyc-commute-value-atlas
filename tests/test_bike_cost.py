@@ -106,3 +106,33 @@ class TestCostTripRows:
         result = cost_trip_rows(rows, lambda lng, lat: None)
         assert result["rides"] == 1
         assert result["manhattan_touching_rides"] == 0
+
+
+class TestNeighborhoodRollup:
+    def test_rollup_by_start_neighborhood(self):
+        rows = [
+            {"started_at": "2026-10-01 08:00:00", "ended_at": "2026-10-01 08:10:00",
+             "member_casual": "member", "rideable_type": "electric_bike",
+             "start_lng": "-73.9855", "start_lat": "40.7580",
+             "end_lng": "-73.9900", "end_lat": "40.7500"},
+            {"started_at": "2026-10-01 09:00:00", "ended_at": "2026-10-01 09:20:00",
+             "member_casual": "casual", "rideable_type": "classic_bike",
+             "start_lng": "-73.9855", "start_lat": "40.7580",
+             "end_lng": "-73.9900", "end_lat": "40.7500"},
+        ]
+        result = cost_trip_rows(rows, lambda lng, lat: "Manhattan",
+                                neighborhood_of=lambda lng, lat: "Midtown")
+        h = result["neighborhoods"]["Midtown"]
+        assert h["rides"] == 2
+        assert h["ebike_rides"] == 1
+        assert h["casual_rides"] == 1
+        # member ebike 10 min Manhattan = 2.70; casual classic 20 min = 4.99
+        assert h["own_plan_fees_total"] == pytest.approx(2.70 + 4.99, abs=0.01)
+
+    def test_rollup_absent_without_callable(self):
+        rows = [{"started_at": "2026-10-01 08:00:00",
+                 "ended_at": "2026-10-01 08:10:00",
+                 "member_casual": "member", "rideable_type": "classic_bike",
+                 "start_lng": "-73.9855", "start_lat": "40.7580",
+                 "end_lng": "-73.9900", "end_lat": "40.7500"}]
+        assert "neighborhoods" not in cost_trip_rows(rows, lambda lng, lat: None)
