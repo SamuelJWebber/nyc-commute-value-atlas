@@ -16,6 +16,19 @@ plus a sha256 sidecar.
 
 ## Versions
 
+### v36 - HEAD 33af00f (2026-11-25) - 3 cohort results, corrected estimands (3 parts now)
+- sha256 (assembled bundle): 496e06f5a8fe0cb924e8d30510dba10b2e47f156c57a544d10869f10abe50fab
+- part-aa: `nyc-commute-value-atlas-v36.bundle.part-aa`, 16,000,000 bytes,
+  Drive id `1_KbGucCP60bvdrBsLZm2EWd9UIGoGn3m`
+- part-ab: `nyc-commute-value-atlas-v36.bundle.part-ab`, 16,000,000 bytes,
+  Drive id `1rYdlWExkkAUkFNCfWzafmp8Zko1CA7ME`
+- part-ac: `nyc-commute-value-atlas-v36.bundle.part-ac`, 19,118 bytes,
+  Drive id `1j1FvFSGC1nSnNnZDHKIGoDFqUBQDdCnA`
+- sidecar: `nyc-commute-value-atlas-v36.sha256.txt`, Drive id `1DjZ86bgXP-c9pJ9RGK5LlpFzYgLwV-lN`
+- Transport validation 2026-11-25: 3 parts re-downloaded from Drive,
+  concatenation hash matched, fresh clone from re-downloaded bytes showed
+  HEAD 33af00f. NOTE: repo now needs 3 parts (past 32MB).
+
 ### v35 - HEAD 8d05024 (2026-11-25) - corrected weekend DiD estimands + 2025 weather
 - sha256 (assembled bundle): 653d46b59ff79863017ea3aef391d9abd8854913c955074f62ddc3d524003024
 - part-aa: `nyc-commute-value-atlas-v35.bundle.part-aa`, 16,000,000 bytes,
