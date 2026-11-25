@@ -1,0 +1,33 @@
+{
+  "event": "E6 - G train 2026 weekend/weeknight closures",
+  "enumeration_method": "Wayback snapshots of https://www.mta.info/article/service-changes-g-line-2026 (22 captures 2026-01-17 to 2026-10-24) + live page (Nov 25 2026). The MTA page carries only the current period, so earlier windows come from archived snapshots.",
+  "status_rule": "Every entry is PLANNED exposure from an MTA publication until positive actual evidence (post-window MTA recap or contemporaneous coverage of the closure running). Absence of a cancellation notice is NOT corroboration. December 2026 weekends were planned then cancelled (Time Out 2026-10-09).",
+  "coverage_gap": "No archived snapshot between 2026-07-10 and 2026-09-03; any closures in Jul 17-Aug 31 are unenumerated.",
+  "weekends": [
+    {"dates": "2026-04-17 to 2026-04-20", "segment": null, "source_snapshot": "20260411023358", "status": "planned"},
+    {"dates": "2026-05-29 to 2026-06-01", "segment": "Bedford-Nostrand Avs to Church Av", "source_snapshot": "20260504221415", "status": "planned"},
+    {"dates": "2026-06-06 to 2026-06-07", "segment": null, "source_snapshot": "20260504221415 (announced list)", "status": "planned"},
+    {"dates": "2026-06-12 to 2026-06-15", "segment": null, "source_snapshot": "20260504221415 (announced list)", "status": "planned"},
+    {"dates": "2026-06-19 to 2026-06-22", "segment": "Court Sq to Bedford-Nostrand Avs", "source_snapshot": "20260618174424", "status": "planned"},
+    {"dates": "2026-07-10 to 2026-07-13", "segment": "Court Sq to Bedford-Nostrand Avs", "source_snapshot": "20260710061108", "status": "planned"},
+    {"dates": "2026-09-11 to 2026-09-14", "segment": "Court Sq to Bedford-Nostrand Avs (per snapshot text)", "source_snapshot": "20260903103416", "status": "planned"},
+    {"dates": "2026-09-18 to 2026-09-21", "segment": null, "source_snapshot": "20260903103416 (fragment, lower confidence)", "status": "planned", "confidence": "low"},
+    {"dates": "2026-09-25 to 2026-09-28", "segment": null, "source_snapshot": "20260903103416", "status": "planned"},
+    {"dates": "2026-10-09 to 2026-10-12", "segment": null, "source_snapshot": "20261024005601", "status": "planned"},
+    {"dates": "2026-10-16 to 2026-10-19", "segment": null, "source_snapshot": "20261010021933", "status": "planned"},
+    {"dates": "2026-10-23 to 2026-10-26", "segment": null, "source_snapshot": "20261024005601", "status": "planned"},
+    {"dates": "2026-11-13 to 2026-11-16", "segment": "partial: Church Av-bound trains skip 4 Av-9 St, 15 St-Prospect Park, Fort Hamilton Pkwy", "source_snapshot": "live 2026-11-25", "status": "planned_partial"},
+    {"dates": "2026-11-20 to 2026-11-23", "segment": "partial: trains skip 4 Av-9 St, 15 St-Prospect Park, Fort Hamilton Pkwy", "source_snapshot": "live 2026-11-25", "status": "planned_partial"},
+    {"dates": "2026-11-27 to 2026-11-30", "segment": "Hoyt-Schermerhorn Sts to Church Av (two sections)", "source_snapshot": "live 2026-11-25", "status": "planned_future"},
+    {"dates": "December 2026 weekends", "segment": null, "source_snapshot": "Time Out 2026-10-09", "status": "planned_then_cancelled"}
+  ],
+  "weeknights": [
+    "2026-04-13..15, 2026-04-20..24", "2026-05-04..08 (Hoyt-Schermerhorn to Church Av)",
+    "2026-05-26..28 (Court Sq to Bedford-Nostrand)", "2026-06-09..12", "2026-06-15..17/19",
+    "2026-07-13..17 (Court Sq to Bedford-Nostrand)", "2026-08-31..09-04", "2026-09-08..11",
+    "2026-09-14..18", "2026-10-05..09", "2026-10-12..16 (Bedford-Nostrand to Court Sq)",
+    "2026-10-19..23", "2026-11-02..06 (Bedford-Nostrand to Court Sq)", "2026-11-09..13", "2026-11-23..25"
+  ],
+  "typical_window": "9:30-9:45pm Friday to 5am Monday for full-weekend closures; 9:30/9:45/10:45pm to 5am for weeknights",
+  "consistency_check": "Streetsblog 2026-08-20 reports 16 closure weekends in 2026, 9 on Bedford-Nostrand to Court Sq; enumerated full-closure weekends + cancelled December weekends are consistent with that count."
+}
