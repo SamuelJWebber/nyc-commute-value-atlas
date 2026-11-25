@@ -1,0 +1,121 @@
+{
+  "source_zip": "/tmp/tripdata-202610.zip",
+  "basis": "counterfactual per-ride cost of every observed ride under the published 2026 Citi Bike fare structure; member rides at annual-member rates, casual rides at single-ride rates, and both alternatives shown per group. Per-minute prices rounded up to whole minutes; member ebike capped at $5.40 for <=45-min rides touching Manhattan (NTA-2020 polygons). Marginal fees only - membership fixed fee not amortised; NJ per-minute difference not modeled; see module docstring.",
+  "fare_source": "https://citibikenyc.com/pricing",
+  "fare_verified": "2026-11-25",
+  "announced_2027_change": {
+    "effective": "2027-01-19",
+    "member_ebike_cap_usd": 3.65,
+    "freeze_through": "2029-05-26",
+    "source": "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-and-lyft-cap-citi-bike-member-e-bike-fares-at--3-6",
+    "announced": "2026-11-23"
+  },
+  "file_parts": {
+    "202610-citibike-tripdata-part1.csv": {
+      "rides": 1271783,
+      "skipped": 309,
+      "duplicates": 0
+    },
+    "202610-citibike-tripdata-part2.csv": {
+      "rides": 1271923,
+      "skipped": 169,
+      "duplicates": 0
+    },
+    "202610-citibike-tripdata-part3.csv": {
+      "rides": 1271809,
+      "skipped": 283,
+      "duplicates": 0
+    },
+    "202610-citibike-tripdata-part4.csv": {
+      "rides": 1271927,
+      "skipped": 162,
+      "duplicates": 0
+    }
+  },
+  "totals": {
+    "rides": 5087442,
+    "skipped": 923,
+    "duplicates": 0,
+    "manhattan_touching_rides": 3314743,
+    "member_ebike_cap_applied_rides": 282727,
+    "own_plan_fees_total_usd": 19530534.92
+  },
+  "groups": {
+    "member|classic_bike": {
+      "rides": 1146005,
+      "total_minutes": 13148283.4,
+      "member_cost_total": 189163.35,
+      "casual_cost_total": 6218935.1,
+      "member_cost_buckets": {
+        "0": 1132115,
+        "0-2": 6267,
+        "2-5": 4020,
+        "10+": 2037,
+        "5-10": 1566
+      },
+      "casual_cost_buckets": {
+        "2-5": 1083795,
+        "5-10": 42897,
+        "10+": 19313
+      },
+      "member_cost_mean": 0.1651,
+      "casual_cost_mean": 5.4266
+    },
+    "member|electric_bike": {
+      "rides": 3034683,
+      "total_minutes": 35215441.5,
+      "member_cost_total": 9318537.54,
+      "casual_cost_total": 30193896.34,
+      "member_cost_buckets": {
+        "0-2": 1125955,
+        "5-10": 482483,
+        "2-5": 1388009,
+        "10+": 38236
+      },
+      "casual_cost_buckets": {
+        "5-10": 1978028,
+        "10+": 1056655
+      },
+      "member_cost_mean": 3.0707,
+      "casual_cost_mean": 9.9496
+    },
+    "casual|electric_bike": {
+      "rides": 707821,
+      "total_minutes": 11974215.0,
+      "member_cost_total": 3073911.39,
+      "casual_cost_total": 8584429.73,
+      "member_cost_buckets": {
+        "2-5": 329170,
+        "10+": 39247,
+        "0-2": 170507,
+        "5-10": 168897
+      },
+      "casual_cost_buckets": {
+        "10+": 348566,
+        "5-10": 359255
+      },
+      "member_cost_mean": 4.3428,
+      "casual_cost_mean": 12.128
+    },
+    "casual|classic_bike": {
+      "rides": 198933,
+      "total_minutes": 4379789.0,
+      "member_cost_total": 203669.64,
+      "casual_cost_total": 1438404.3,
+      "member_cost_buckets": {
+        "0": 185589,
+        "10+": 3222,
+        "2-5": 3398,
+        "5-10": 2701,
+        "0-2": 4023
+      },
+      "casual_cost_buckets": {
+        "2-5": 164578,
+        "10+": 15634,
+        "5-10": 18721
+      },
+      "member_cost_mean": 1.0238,
+      "casual_cost_mean": 7.2306
+    }
+  }
+}
