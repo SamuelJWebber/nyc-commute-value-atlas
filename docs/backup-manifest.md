@@ -1,0 +1,43 @@
+# Backup manifest
+
+Durable backup = numbered git bundle uploaded to Google Drive. Since v33 the repo
+exceeds the 25 MB single-file Drive limit, so bundles ship as ordered part files
+plus a sha256 sidecar.
+
+## Restore procedure (v33 and later)
+
+1. Download every part for the version, in name order (part-aa, part-ab, ...).
+2. Concatenate in order: `cat *.part-aa *.part-ab > repo.bundle`
+3. Verify: `sha256sum repo.bundle` must equal the hash in the version's
+   `.sha256.txt` sidecar (and below).
+4. `git clone repo.bundle restored && cd restored && git checkout <branch>`
+   (clone warns "remote HEAD refers to nonexistent ref"; check out the branch
+   listed by `git branch -a`).
+
+## Versions
+
+### v33 — HEAD f4fda62 (2026-11-25) — 2025 station-day panels complete
+- sha256 (assembled bundle): 507580748dd6675be2c058146481e9dfb6b561fc5dd94d4c057880063f3acb88
+- part-aa: `nyc-commute-value-atlas-v33.bundle.part-aa`, 16,000,000 bytes,
+  Drive id `1ahQDUHKmr1DCzqztrUKcJFlVd35tiVpM`
+- part-ab: `nyc-commute-value-atlas-v33.bundle.part-ab`, 15,988,852 bytes,
+  Drive id `1n8__i9duHMtcWAx_Kle5vM-Txu0gXsBQ`
+- sidecar: `nyc-commute-value-atlas-v33.sha256.txt`, Drive id `1v1ysKwljJOcWqLijhnWLIhSGtjHu-w-h`
+- Transport validation 2026-11-25: parts re-downloaded from Drive, concatenation
+  hash matched, fresh clone from the re-downloaded bytes showed HEAD f4fda62
+  with all 12 2025 panels present.
+
+### v32 — HEAD 13d822c (single file, 18,803,137 bytes)
+- `nyc-commute-value-atlas-v32.bundle`, Drive id `1pI9cETnNYWHs4xVOpalIZ-5UyTZGFWGX`
+
+### v31 — HEAD f70f14d
+- `nyc-commute-value-atlas-v31.bundle`, Drive id `1ZkRZOsZ4ew929YqiKEL1sbr-OoEwr2Ah`
+
+### v30 — HEAD 6c0b3a2
+- `nyc-commute-value-atlas-v30.bundle`, Drive id `1merhB6aQfVcHtKxhvR9ox6DwGIiitGQO`
+
+### v29 — HEAD c1804e5
+- `nyc-commute-value-atlas-v29.bundle`, Drive id `1QPFb2ngFWEFznNLuIvgiEZELTrVI_YqV`
+
+Earlier versions (v26-v28) exist in Drive; ids in the audit trail. Restore is
+always: clone bundle, checkout branch, verify HEAD matches this manifest.
