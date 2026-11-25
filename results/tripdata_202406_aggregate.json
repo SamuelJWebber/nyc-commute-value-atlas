@@ -1,0 +1,232 @@
+{
+  "total_rides": 4781821,
+  "rows_skipped": 1755,
+  "duplicate_rides_skipped": 0,
+  "timestamp_basis": "started_at is published local New York time (naive)",
+  "by_rider_type": {
+    "member": 3666651,
+    "casual": 1115170
+  },
+  "by_bike_type": {
+    "electric_bike": 3104174,
+    "classic_bike": 1677647
+  },
+  "by_rider_and_bike": {
+    "member|electric_bike": 2323589,
+    "member|classic_bike": 1343062,
+    "casual|electric_bike": 780585,
+    "casual|classic_bike": 334585
+  },
+  "duration": {
+    "histogram_minutes": {
+      "member|electric_bike": {
+        "30-45": 102052,
+        "0-15": 1672495,
+        "15-30": 512114,
+        "45-60": 22584,
+        "60+": 14319
+      },
+      "member|classic_bike": {
+        "0-15": 1029244,
+        "15-30": 233630,
+        "30-45": 61183,
+        "45-60": 12410,
+        "60+": 6046
+      },
+      "casual|electric_bike": {
+        "0-15": 429515,
+        "15-30": 223895,
+        "60+": 36913,
+        "45-60": 24802,
+        "30-45": 65402
+      },
+      "casual|classic_bike": {
+        "15-30": 110371,
+        "30-45": 35474,
+        "60+": 14528,
+        "0-15": 161026,
+        "45-60": 12431
+      }
+    },
+    "rides_timed": {
+      "member|electric_bike": 2323564,
+      "member|classic_bike": 1342513,
+      "casual|electric_bike": 780527,
+      "casual|classic_bike": 333830
+    },
+    "total_minutes": {
+      "member|electric_bike": 29248379.3,
+      "member|classic_bike": 15636965.1,
+      "casual|electric_bike": 16809756.5,
+      "casual|classic_bike": 7660810.6
+    },
+    "mean_minutes": {
+      "member|electric_bike": 12.59,
+      "member|classic_bike": 11.65,
+      "casual|electric_bike": 21.54,
+      "casual|classic_bike": 22.95
+    },
+    "outlier_rides_excluded": 1387,
+    "outliers_by_group": {
+      "casual|classic_bike": 755,
+      "member|classic_bike": 549,
+      "casual|electric_bike": 58,
+      "member|electric_bike": 25
+    },
+    "note": "duration = ended_at - started_at, published NYC local time; >=24h or negative rides excluded as outliers; observed duration, not necessarily billed minutes"
+  },
+  "by_start_hour": {
+    "0": 77203,
+    "1": 46462,
+    "2": 30322,
+    "3": 19536,
+    "4": 16161,
+    "5": 31681,
+    "6": 86655,
+    "7": 168797,
+    "8": 261668,
+    "9": 230226,
+    "10": 209624,
+    "11": 232290,
+    "12": 257757,
+    "13": 270202,
+    "14": 290396,
+    "15": 310412,
+    "16": 338124,
+    "17": 428485,
+    "18": 412068,
+    "19": 334567,
+    "20": 260025,
+    "21": 191163,
+    "22": 158447,
+    "23": 119550
+  },
+  "by_weekday": {
+    "Wednesday": 678318,
+    "Tuesday": 672921,
+    "Saturday": 812018,
+    "Thursday": 655882,
+    "Friday": 660281,
+    "Sunday": 692470,
+    "Monday": 609931
+  },
+  "file_parts": {
+    "202406-citibike-tripdata_5.csv": 783321,
+    "202406-citibike-tripdata_4.csv": 999693,
+    "202406-citibike-tripdata_1.csv": 999417,
+    "202406-citibike-tripdata_3.csv": 999588,
+    "202406-citibike-tripdata_2.csv": 999802
+  },
+  "neighborhood_rollup": {
+    "Astoria": {
+      "rides": 81475,
+      "member": 65434,
+      "casual": 16041
+    },
+    "Bay Ridge": {
+      "rides": 1343,
+      "casual": 500,
+      "member": 843
+    },
+    "Bushwick": {
+      "rides": 86913,
+      "member": 57886,
+      "casual": 29027
+    },
+    "Central Harlem": {
+      "rides": 80737,
+      "casual": 17289,
+      "member": 63448
+    },
+    "Chelsea": {
+      "rides": 308359,
+      "member": 244501,
+      "casual": 63858
+    },
+    "Concourse": {
+      "rides": 18203,
+      "member": 13590,
+      "casual": 4613
+    },
+    "Crown Heights": {
+      "rides": 73319,
+      "member": 55289,
+      "casual": 18030
+    },
+    "East Village": {
+      "rides": 222490,
+      "member": 180685,
+      "casual": 41805
+    },
+    "Fordham": {
+      "rides": 10214,
+      "casual": 3145,
+      "member": 7069
+    },
+    "Fort Greene": {
+      "rides": 70989,
+      "casual": 16146,
+      "member": 54843
+    },
+    "Jackson Heights": {
+      "rides": 23524,
+      "member": 17069,
+      "casual": 6455
+    },
+    "Long Island City": {
+      "rides": 49907,
+      "member": 39752,
+      "casual": 10155
+    },
+    "Mott Haven": {
+      "rides": 18928,
+      "casual": 4910,
+      "member": 14018
+    },
+    "Park Slope": {
+      "rides": 91300,
+      "member": 72695,
+      "casual": 18605
+    },
+    "Ridgewood": {
+      "rides": 28114,
+      "member": 19592,
+      "casual": 8522
+    },
+    "Sunnyside": {
+      "rides": 25570,
+      "member": 20109,
+      "casual": 5461
+    },
+    "Sunset Park": {
+      "rides": 28639,
+      "member": 21862,
+      "casual": 6777
+    },
+    "Upper East Side": {
+      "rides": 205502,
+      "member": 163456,
+      "casual": 42046
+    },
+    "Upper West Side": {
+      "rides": 246911,
+      "member": 194167,
+      "casual": 52744
+    },
+    "Washington Heights": {
+      "rides": 29396,
+      "casual": 7878,
+      "member": 21518
+    },
+    "Williamsburg": {
+      "rides": 188065,
+      "member": 137806,
+      "casual": 50259
+    },
+    "_unmatched_rides": 2891923
+  },
+  "catchment": "curated NTA-2020 polygons (geo.NEIGHBORHOOD_NTA_MAP), same as availability analysis",
+  "month": "2024-06",
+  "source_zip": "202406-citibike-tripdata.zip",
+  "schema_parts_ok": true
+}

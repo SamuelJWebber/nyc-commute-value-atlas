@@ -73,7 +73,7 @@ def test_yoy_pairs_consecutive_years_only():
 def test_build_panel_carries_interpretation_and_events():
     panel = build_panel([_agg("2026-01", 70, 30, 10, 5)])
     assert "Descriptive YoY event study" in panel["interpretation"]
-    assert panel["fractional_treatment_months"] == ["2026-01"]
+    assert panel["fractional_treatment_months"] == FRACTIONAL_TREATMENT_MONTHS
     assert any(e["effective"] == "2026-01-28" for e in panel["price_events"])
     assert "2026-01" in panel["months"]
 

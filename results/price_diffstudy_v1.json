@@ -1,12 +1,14 @@
 {
  "registry_ids": [
+  "A13",
+  "A14",
   "A15",
   "A16",
   "A17"
  ],
- "blocked_coverage": {
-  "A13": "pre window 2023-12..2024-02 not built (panels start 2024-09)",
-  "A14": "pre window 2024-05..2024-06 not built (panels start 2024-09)"
+ "coverage_notes": {
+  "A13": "single-month pre window (2023-12, holiday season); no YoY reference built (needs 2022-12, 2023-02..04 panels)",
+  "A14": "no YoY reference built (needs 2023-05..09 panels from the annual 2023 zip)"
  },
  "design": "docs/price-usage-design.md",
  "limits": [
@@ -17,6 +19,120 @@
   "A15 window overlaps the congestion-pricing launch week (E2) - entanglement noted in the registry."
  ],
  "events": [
+  {
+   "registry_id": "A13",
+   "effective": "2024-01-04",
+   "pre_months": [
+    "2023-12"
+   ],
+   "post_months": [
+    "2024-02",
+    "2024-03",
+    "2024-04"
+   ],
+   "fractional_month_excluded_in_sensitivity": "2024-01",
+   "missing_months": [],
+   "status": "EXECUTED-DESCRIPTIVE",
+   "contrasts": {
+    "member_ebike_share": {
+     "pre": 0.602085,
+     "post": 0.637163,
+     "raw_change": 0.035078
+    },
+    "casual_ebike_share": {
+     "pre": 0.710094,
+     "post": 0.716866,
+     "raw_change": 0.006772
+    },
+    "member_over15_ebike_minus_classic": {
+     "pre": 0.012184,
+     "post": -0.008612,
+     "raw_change": -0.020796
+    },
+    "member_classic_rides_per_day": {
+     "pre": 23985.225806,
+     "post": 27020.497911,
+     "raw_change": 3035.272105
+    },
+    "member_ebike_rides_per_day": {
+     "pre": 36292.032258,
+     "post": 47591.852836,
+     "raw_change": 11299.820578
+    }
+   },
+   "covariates": {
+    "weather_central_park": {},
+    "operating_report_supply": {}
+   }
+  },
+  {
+   "registry_id": "A14",
+   "effective": "2024-07-10",
+   "pre_months": [
+    "2024-05",
+    "2024-06"
+   ],
+   "post_months": [
+    "2024-08",
+    "2024-09"
+   ],
+   "fractional_month_excluded_in_sensitivity": "2024-07",
+   "missing_months": [],
+   "status": "EXECUTED-DESCRIPTIVE",
+   "contrasts": {
+    "member_ebike_share": {
+     "pre": 0.635872,
+     "post": 0.650699,
+     "raw_change": 0.014827
+    },
+    "casual_ebike_share": {
+     "pre": 0.699543,
+     "post": 0.713051,
+     "raw_change": 0.013508
+    },
+    "member_over15_ebike_minus_classic": {
+     "pre": 0.034327,
+     "post": 0.032367,
+     "raw_change": -0.00196
+    },
+    "member_classic_rides_per_day": {
+     "pre": 41511.915054,
+     "post": 42939.93871,
+     "raw_change": 1428.023656
+    },
+    "member_ebike_rides_per_day": {
+     "pre": 72442.547849,
+     "post": 79934.104301,
+     "raw_change": 7491.556452
+    }
+   },
+   "covariates": {
+    "weather_central_park": {
+     "2024-08": {
+      "maxt": "82.5",
+      "mint": "67.7",
+      "pcpn": "7.02",
+      "snow": "0.0"
+     },
+     "2024-09": {
+      "maxt": "75.7",
+      "mint": "61.9",
+      "pcpn": "1.58",
+      "snow": "0.0"
+     }
+    },
+    "operating_report_supply": {
+     "2024-09": {
+      "url": "https://mot-marketing-whitelabel-prod.s3.amazonaws.com/nyc/September-2024-Citi-Bike-Monthly-Report.pdf",
+      "rides_per_day_official": "166,049.0",
+      "annual_membership_total": "127,973",
+      "active_stations_end": "2,217",
+      "avg_fleet": "36,882",
+      "official_trips_total": "4,981,471"
+     }
+    }
+   }
+  },
   {
    "registry_id": "A15",
    "effective": "2025-01-06",

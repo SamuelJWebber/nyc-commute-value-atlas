@@ -28,9 +28,11 @@ PRICE_EVENTS = [
     {"effective": "2026-01-05", "kind": "per_minute", "member_ebike_nyc": 0.27},
     {"effective": "2026-01-28", "kind": "annual_fee", "annual_usd": 239.0},
 ]
-# January 2026 is fractional treatment: 4 days old rates, 23 days at the new
-# per-minute rates, full stack (incl. annual fee) only from Jan 28.
-FRACTIONAL_TREATMENT_MONTHS = ["2026-01"]
+# Event months are fractional treatment: 2024-01 (A13 effective Jan 4),
+# 2024-07 (A14 effective Jul 10), 2025-01 (A15 effective Jan 6), 2026-01
+# (A16 Jan 5, A17 Jan 28 - 4 days old rates, 23 days new per-minute rates,
+# full stack incl. annual fee only from Jan 28).
+FRACTIONAL_TREATMENT_MONTHS = ["2024-01", "2024-07", "2025-01", "2026-01"]
 
 
 def month_metrics(agg: dict[str, Any]) -> dict[str, Any]:
@@ -212,6 +214,9 @@ def load_panel(results_dir: Path, months: list[str]) -> dict[str, Any]:
 
 
 V1_MONTHS = [
+    "2023-12",
+    "2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06",
+    "2024-07", "2024-08",
     "2024-09", "2024-10", "2024-11", "2024-12",
     "2025-01", "2025-02", "2025-03", "2025-04",
     "2025-09", "2025-10", "2025-11", "2025-12",

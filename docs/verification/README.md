@@ -23,6 +23,7 @@ What "verified" means per study, exactly. Three levels, narrowest claims only:
 | 20 | A51 | results/fm_swap_2025_did.json | 2 - 53ST_UP pre mean re-derived from saved panels 2026-11-25 |
 | 21 | E2 | results/e2_congestion_2025_did.json | 2 - CBD group count + pct change re-derived 2026-11-25 |
 | 22 | E5 | results/e5_fare_2026_did.json | 2 - near-subway pct change re-derived 2026-11-25 |
+| 23 | A13, A14 | results/price_diffstudy_v1.json | 2 - pre/post window means re-derived from price_usage_v1.json 2026-11-25 |
 | 1-5, 7-18 | E1 pilot, A1-A9, A20-A41, A48, A50 | results/g_weekend_*.json, congestion_pause_2024_did.json, blizzard_2026_descriptive.json | 3 - traceable only; no separate re-derivation done |
 
 ## Input provenance for panels built 2026-11-25

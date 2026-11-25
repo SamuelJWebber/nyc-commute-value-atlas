@@ -15,10 +15,10 @@ Hard limits (from the design doc, restated in the output):
   sensitivity cut. Supply grew over the window; levels are reported
   beside shares. No causal claims.
 
-A13 (2024-01-04) and A14 (2024-07-10) are BLOCKED on panel coverage: the
-v1 panels start 2024-09; their pre windows (2023-12..2024-08) are not
-built. Zips verified to exist (HTTP HEAD, see design doc); extension
-queued. This module reports them as blocked, not analyzed.
+A13 pre window is a single month (2023-12; the 202311 panel is not built)
+and includes the holiday season - extra noise, flagged in the output. A13
+lands before the v1 panel span, so no YoY reference exists for it; A14's
+YoY reference (2023-05..09) is not built yet - both noted as limits.
 
 Run: python src/nyc_atlas/price_diffstudy.py
 """
@@ -33,6 +33,8 @@ DEST = ROOT / "results/price_diffstudy_v1.json"
 
 # (registry_id, event date, pre months, post months, fractional month, yoy pre, yoy post)
 EVENTS = [
+    ("A13", "2024-01-04", ["2023-12"], ["2024-02", "2024-03", "2024-04"], "2024-01", None, None),
+    ("A14", "2024-07-10", ["2024-05", "2024-06"], ["2024-08", "2024-09"], "2024-07", None, None),
     ("A15", "2025-01-06", ["2024-11", "2024-12"], ["2025-02", "2025-03", "2025-04"], "2025-01", None, None),
     ("A16", "2026-01-05", ["2025-11", "2025-12"], ["2026-02", "2026-03", "2026-04"], "2026-01", ["2024-11", "2024-12"], ["2025-02", "2025-03", "2025-04"]),
     ("A17", "2026-01-28", ["2025-11", "2025-12"], ["2026-02", "2026-03", "2026-04"], "2026-01", ["2024-11", "2024-12"], ["2025-02", "2025-03", "2025-04"]),
@@ -97,10 +99,10 @@ def main() -> None:
         out_events.append(ev)
 
     out = {
-        "registry_ids": ["A15", "A16", "A17"],
-        "blocked_coverage": {
-            "A13": "pre window 2023-12..2024-02 not built (panels start 2024-09)",
-            "A14": "pre window 2024-05..2024-06 not built (panels start 2024-09)",
+        "registry_ids": ["A13", "A14", "A15", "A16", "A17"],
+        "coverage_notes": {
+            "A13": "single-month pre window (2023-12, holiday season); no YoY reference built (needs 2022-12, 2023-02..04 panels)",
+            "A14": "no YoY reference built (needs 2023-05..09 panels from the annual 2023 zip)",
         },
         "design": "docs/price-usage-design.md",
         "limits": [

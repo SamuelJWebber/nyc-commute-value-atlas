@@ -213,9 +213,11 @@ in the count - a documented rejection is completed research, not a deletion):
   G-only-station exposure).
 - A18-A19 G-2026 partial stop-skip weekends: 2, CANDIDATE-PLANNED + BLOCKED
   on 202611 tripdata publication.
-- A13, A14 Citi Bike price dates: 2, QUEUED DATA-PREP (pre windows
-  2023-12..2024-08 not built; panels start 2024-09; zips verified to
-  exist - work to do, not an external block).
+- A13, A14 Citi Bike price dates: 2, EXECUTED-DESCRIPTIVE (run 23,
+  price_diffstudy.py v1 extension, results/price_diffstudy_v1.json).
+  A13 pre window is a single holiday-season month (2023-12) - noisy;
+  no YoY references built yet (2022-12/2023-02..04 and 2023-05..09
+  panels are the extension).
 - A15-A17 Citi Bike price dates: 3, EXECUTED-DESCRIPTIVE
   (price_diffstudy.py, results/price_diffstudy_v1.json).
 - E2 congestion pricing launch: 1, EXECUTED-DESCRIPTIVE (run 21,
@@ -305,10 +307,12 @@ Citi Bike price events (source: docs/price-usage-design.md; system-wide, so
 each is a differential-exposure design, not a clean event study):
 
 - A13 2024-01-04 price increase. Differentials: member vs casual, ebike vs
-  classic, NJ. BLOCKED-COVERAGE (pre window 2023-12..2024-02 not built).
+  classic, NJ. EXECUTED-DESCRIPTIVE (results/price_diffstudy_v1.json):
+  member e-bike share +3.5pp raw (pre = single month 2023-12, holiday
+  season - noisy, flagged).
 - A14 2024-07-10 price increase (lands INSIDE E1 Phase 2 window -
-  entanglement must be modeled, not ignored). BLOCKED-COVERAGE (pre window
-  2024-05..2024-06 not built).
+  entanglement must be modeled, not ignored). EXECUTED-DESCRIPTIVE
+  (results/price_diffstudy_v1.json): member e-bike share +1.5pp raw.
 - A15 2025-01-06 price increase (one day after congestion pricing E2 -
   entangled; flagged in the study output). EXECUTED-DESCRIPTIVE
   (results/price_diffstudy_v1.json).
@@ -510,7 +514,7 @@ E1 counted once, not as three phases; model runs counted separately)
 
 - TESTED-REJECTED - 1 entry: E1 (three dated phase windows under one
   candidate ID; comparison invalid on all three).
-- EXECUTED - 38 entries: A22+A23 (run 3, results/g_weekend_clintonhill_febmar2025_did.json);
+- EXECUTED - 40 entries: A22+A23 (run 3, results/g_weekend_clintonhill_febmar2025_did.json);
   A24 (run 7, results/g_weekend_north_jun2025_partial_did.json); A25-A28
   (run 1, results/g_weekend_north_julaug2025_did.json); A29 (run 2,
   results/g_weekend_north_oct2025_did.json); A30+A31 (run 4,
@@ -528,7 +532,9 @@ E1 counted once, not as three phases; model runs counted separately)
   descriptive, src/nyc_atlas/e2_congestion_study.py,
   results/e2_congestion_2025_did.json); E5 fare hike (run 22,
   descriptive, src/nyc_atlas/e5_fare_study.py,
-  results/e5_fare_2026_did.json).
+  results/e5_fare_2026_did.json); A13+A14 price differentials (run 23,
+  descriptive, price_diffstudy.py v1 extension after the 2023-12..
+  2024-08 panel build, results/price_diffstudy_v1.json).
 - RESEARCHED-REJECTED - 5 entries: A4, A8, A10, A11, A12 (official MTA
   ridership shows all G-only stations open at normal levels those weekends;
   rejection scoped to G-only-station exposure - southern F-shared-segment
@@ -538,17 +544,16 @@ E1 counted once, not as three phases; model runs counted separately)
   no alternative historical source - Kaggle GBFS archive ends 2026-09-27);
   E3 (per-station install dating unavailable; first_active is first
   observed ride, not install date).
-- QUEUED DATA-PREP - 2 entries: A13, A14 (price-event pre windows
-  2023-12..2024-08 not built; zips verified to exist - work to do).
-- All 50 unique candidate IDs adjudicated: 38 executed + 1
-  tested-rejected (39 explored), 5 researched-rejected, 3 externally
-  blocked, 2 queued data-prep, 1 prospective.
+- QUEUED DATA-PREP - 0 entries. All 50 unique candidate IDs adjudicated:
+  40 executed + 1 tested-rejected (41 explored), 5 researched-rejected,
+  3 externally blocked, 1 prospective. Extensions available: A13/A14 YoY
+  references (2022-12/2023-02..04, 2023-05..09 from the annual zips).
 - PROSPECTIVE - 1 entry: A52 (member e-bike fare cap announced 2026-11-23,
   effective 2027; blocked on post-effective tripdata - never report as a
   completed study).
-- Total: 1 + 38 + 5 + 3 + 2 + 1 = 50 unique candidate IDs. Explored =
-  TESTED-REJECTED + EXECUTED = 39. "50" means researched/adjudicated
-  candidates; remaining work is the A13/A14 data-prep extension.
+- Total: 1 + 40 + 5 + 3 + 0 + 1 = 50 unique candidate IDs. Explored =
+  TESTED-REJECTED + EXECUTED = 41. "50" means researched/adjudicated
+  candidates; all feasible executions are done, extensions optional.
 
 ### Remaining research queues (reference; 50/50 reached)
 
