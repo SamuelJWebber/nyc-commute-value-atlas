@@ -22,10 +22,11 @@ Design:
   citywide daily shocks (weather, weekdays, holidays), so no weather regressor
   is added - it would be perfectly collinear (verified numerically on the 2024
   spec, residual norm 5.5e-14).
-- PRE-DECLARED ESTIMAND: the closure increment relative to an ordinary weekend
-  at the same stations = b_closure - b_other_weekend, SE from the joint
-  covariance matrix. b_other_weekend is simultaneously the weekend placebo:
-  nonzero means treated stations differ on weekends generally.
+- CONTRAST (design-corrected, chosen after initial model review - NOT
+  pre-declared): closure increment relative to an ordinary weekend at the same
+  stations = b_closure - b_other_weekend, SE from the joint covariance matrix.
+  b_other_weekend is simultaneously the weekend placebo: nonzero means treated
+  stations differ on weekends generally.
 - SEs clustered by station throughout; 95% CI ranges reported (an interval
   covering zero is a precision statement, never proof of no effect).
 LABELS: proxy-treatment (ridership-detector weekends, not official pages),
@@ -190,7 +191,7 @@ def main():
         "other_weekend_se": round(float(se[1]), 4),
         "other_weekend_ci95": [round(float(beta[1] - 1.96 * se[1]), 4),
                                round(float(beta[1] + 1.96 * se[1]), 4)],
-        "predeclared_contrast_closure_vs_ordinary_weekend": round(contrast, 4),
+        "contrast_closure_vs_ordinary_weekend_design_corrected": round(contrast, 4),
         "contrast_se": round(contrast_se, 4),
         "contrast_ci95": [round(contrast - 1.96 * contrast_se, 4),
                           round(contrast + 1.96 * contrast_se, 4)],
