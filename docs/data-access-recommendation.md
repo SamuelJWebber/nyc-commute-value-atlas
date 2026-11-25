@@ -1,114 +1,113 @@
 # Non-public datasets for causal identification: recommendation and draft requests
 
 Prepared 2026-11-25 for Sam's review. Nothing here has been submitted or sent.
-Each dataset is marked CONFIRMED (existence verified from a primary source) or
-HYPOTHESIZED (strong reason to believe it exists, not verified).
+Labels: PUBLIC (verified live this session) / REQUESTABLE (records an agency
+is evidenced to hold; FOIL exemptions, redaction and retention not
+guaranteed) / HYPOTHESIZED (believed to exist, not verified).
 
-## First: check what is already public
+## Verified public sources (checked 2026-11-25)
 
-1. Station availability history (the pilot's biggest identified gap).
-   CLAIMED PUBLIC, files not yet independently verified: Kaggle dataset
-   "Citi Bike Stations" (Ethan Rosenthal) - 2-minute GBFS polls 2016-2026,
-   ~3.9B rows, yearly parquet with num_bikes_available, num_ebikes_available,
-   num_docks_available, is_renting, capacity. The uploader notes the dataset
-   description was partially AI-written; schema, file integrity, gaps and
-   license need verification before reliance. Download requires a Kaggle
-   account. The author's documented collection history (ethanrosenthal.com,
-   NYC Open Data 2022 talk) corroborates the collector, not the files.
-   Source: https://www.kaggle.com/datasets/rosenthal/citi-bike-stations
-2. MTA subway hourly ridership: PUBLIC and confirmed - station-hour
-   ridership 2020-2024 (data.ny.gov/wujg-7c2s) and beginning 2025
-   (catalog.data.gov "MTA Subway Hourly Ridership: Beginning 2025").
-   Directly measures the G closure's lost riders - a treatment-intensity
-   cross-check no Citi Bike data can provide.
-3. NYC Comptroller "Riding Forward" (2024): PUBLIC report built on
-   recorded GBFS feeds; their GitHub repo (NYCComptroller/citi-bike-gbfs)
-   documents the recording method and lets us record our own going forward.
-   CONFIRMED the Comptroller held recorded GBFS extracts for their 2024
-   analysis window; the underlying extracts are not published.
-4. Official Citi Bike system data: trip histories (already in use),
-   real-time GBFS, monthly operating reports. NYCBS Data Use Policy governs.
+1. Station availability archive - PUBLIC.
+   Kaggle "Citi Bike Stations" (Ethan Rosenthal), observed live on the
+   dataset page: license Attribution 4.0 International (CC BY 4.0,
+   creativecommons.org/licenses/by/4.0/), files citi_bike_stations_2016
+   through 2026 .parquet, ~50M-590M rows/year (~21 GB total), 2-minute GBFS
+   polls with bikes/ebikes/docks available and station status flags. The
+   uploader states the description text was partly AI-written, so schema and
+   file integrity still need verification after download; download requires
+   a Kaggle account (none in the vault - Sam's decision).
+   https://www.kaggle.com/datasets/rosenthal/citi-bike-stations
+2. MTA Subway Hourly Ridership 2020-2024 - PUBLIC.
+   https://data.ny.gov/Transportation/MTA-Subway-Hourly-Ridership-2020-2024/wujg-7c2s
+   Successor dataset beginning 2025:
+   https://catalog.data.gov/dataset/mta-subway-hourly-ridership-beginning-2025
+   Station-hour ridership: directly measures lost G riders in event windows.
+3. Citi Bike system data + Data Sharing Policy - PUBLIC.
+   https://citibikenyc.com/system-data and
+   https://citibikenyc.com/data-sharing-policy (broad license for analysis;
+   official data contact: bike-data@lyft.com per section 8).
+4. NYC Comptroller "Riding Forward" (GBFS-based analysis of June-July 2023) -
+   PUBLIC report; its methodology confirms the office collected 15-minute
+   GBFS samples for Jun-Jul 2023. Raw extracts: potential records held;
+   retention NOT established.
+   https://comptroller.nyc.gov/reports/riding-forward-overhauling-citi-bikes-contract-for-better-more-equitable-service/
+   Recording method repo: https://github.com/NYCComptroller/citi-bike-gbfs
+
+## Contract evidence for what DOT receives (REQUESTABLE basis)
+
+Amended and Restated Agreement for Bike Share Program (NYC DOT - NYC Bike
+Share LLC, 2014 + Amendment 1, 2016; copy hosted at
+checksandbalancesproject.org - third-party host, later amendments such as
+the 2026 9th Amendment may modify terms):
+- DOT receives real-time read-only access to any databases NYCBS uses to
+  manage and operate the Program (Section referenced near Appendix G
+  service levels). "Access" is not retention; FOIL reaches records DOT
+  actually holds.
+- Appendix G monthly reports to the City, due the 15th each month, include:
+  membership by type/jurisdiction with new signups BY DAY and
+  cancellations/expirations; ridership per station/member type/hour;
+  trip origin-destination distribution by station; rebalancing operations
+  including LIST OF FULL AND EMPTY STATION INSTANCES WITH STATION, START
+  TIME, END TIME AND DATE and percent of time stations are full/empty;
+  station malfunction lists. These monthly reports are records DOT holds.
+- Records retention clause: operational records kept not less than 6 years.
+
+FOIL route (verified page): NYC DOT recommends the NYC OpenRecords portal;
+mail fallback Records Access Officer, 55 Water St, 4th floor, NY NY 10041;
+appeals foilappeal@dot.nyc.gov. https://www.nyc.gov/html/dot/html/about/foil.shtml
+(the portal itself is interactive: https://a860-openrecords.nyc.gov/request/new
+did not respond to an automated fetch - file through a browser).
 
 ## Ranked missing datasets
 
-### A. Station availability archive 2024-2026 - VALUE: removes saturation censoring in E1/E6
-- Status: likely SOLVED PUBLICLY by the Kaggle archive pending verification;
-  Comptroller extracts cover part of 2024 (FOIL/direct ask as fallback).
-- Route: verify + download via Kaggle (Sam's account); no FOIL needed.
+A. Station full/empty history - HIGHEST VALUE (removes saturation censoring).
+   PUBLIC via the Kaggle archive pending file verification; REQUESTABLE via
+   FOIL for Appendix G monthly reports (full/empty instance lists).
+B. Membership churn by day/type/jurisdiction - REQUESTABLE via Appendix G
+   monthly reports (new members by day; cancellations/expirations).
+C. Rebalancing operations - Appendix G gives daily counts and full/empty
+   instance lists (records DOT holds). Per-move staff logs: HYPOTHESIZED at
+   Lyft only; public tripdata is already cleaned of staff trips.
+D. Rider-linked trips (persistent anonymized rider key) - CONFIRMED ABSENT
+   from public tripdata; Lyft-internal granularity HYPOTHESIZED. Privacy
+   risk is real; request privacy-preserving aggregates only, via voluntary
+   route. FOIL does not reach Lyft's internal systems.
+E. Internal analyses of G-closure impacts - HYPOTHESIZED at MTA/Lyft; low
+   priority since hourly ridership is public.
 
-### B. Rebalancing operations log - VALUE: separates supply moves from demand in every event window
-- HYPOTHESIZED as held by Lyft (dispatch/ops records certainly exist).
-  Trip histories are already cleaned of staff trips, so moves are invisible
-  in public data. NYC DOT may receive rebalancing metrics under the
-  operating agreement (CONFIRMED agreement requires performance reporting;
-  granularity of what DOT holds unverified).
-- Route: FOIL NYC DOT for submitted reports; voluntary Lyft ask for raw logs.
-
-### C. Rider-linked trips (anonymized persistent rider key) - VALUE: individual substitution, the only direct mode-shift evidence
-- HYPOTHESIZED granularity at Lyft; CONFIRMED not in public tripdata (no IDs).
-- Privacy: re-identification risk is real; expect refusal of row-level data.
-  A privacy-preserving aggregate (e.g., share of riders active in a closure
-  window who shifted stations/time-of-day) is a more viable ask.
-- Route: voluntary Lyft research request ONLY; FOIL does not reach private
-  Lyft systems and a city-held copy would raise the same privacy exemptions.
-
-### D. Membership cohort aggregates (signups/cancellations by month, plan type, home geography)
-- PARTIALLY PUBLIC: monthly operating reports carry membership totals.
-  Finer churn/geography HYPOTHESIZED at Lyft; DOT may receive some.
-- Route: FOIL DOT for submitted membership reporting; Lyft for finer cuts.
-
-### E. Internal analyses of G-closure impacts - VALUE: ready-made treatment measurements to validate against
-- HYPOTHESIZED at MTA/NYCT (planning analyses around closures) and at Lyft.
-- Route: optional MTA FOIL; low priority since ridership data is public.
-
-## FOIL vs voluntary (verified)
-
-- NYC DOT records: FOIL via OpenRecords portal (recommended by DOT) or mail
-  to Records Access Officer, 55 Water St, 4th floor, NY NY 10041; appeals to
-  foilappeal@dot.nyc.gov. FOIL reaches records the agency HOLDS, including
-  contractor submissions; it cannot compel Lyft's internal systems.
-- Lyft/Citi Bike: private company; voluntary research/data request only
-  (no compulsion). Contact via citibikenyc.com / Lyft research channels.
-- MTA/NYCT: FOIL-able, but hourly ridership is already public.
-- NYC Comptroller: FOIL-able for their recorded GBFS extracts; a direct
-  request may be faster given they published the method.
-
-## Draft requests (for Sam's review - NOT submitted)
+## Draft requests (for Sam's review - NOT submitted; event-scoped per review)
 
 ### Draft 1 - FOIL to NYC DOT (OpenRecords portal)
-Records request: "All records received by NYC DOT from Lyft, Inc. (or its
-subsidiary operating Citi Bike, including Motivate) pursuant to the Citi
-Bike operating/franchise agreement between January 1, 2024 and the present,
-specifically: (1) periodic operating or performance reports, including
-fleet, membership, ridership, rebalancing, and station availability metrics,
-excluding any records already published at citibikenyc.com/operating-reports;
-(2) any station-level availability data, GBFS archives, or extracts
-submitted to or maintained by DOT; (3) correspondence or analyses concerning
-the effect of G train service changes (summer 2024 and 2026 weekends) on
-Citi Bike operations or ridership. I request records in their native
-electronic format (CSV/parquet/database export where applicable)."
+"All monthly reports delivered to the City by NYC Bike Share, LLC / Lyft,
+Inc. pursuant to Appendix G (Reporting Requirements) of the Amended and
+Restated Agreement for Bike Share Program (PIN 84109MBAD390) for the
+reporting months May 2024 through October 2024 and April 2026 through the
+present, including membership, ridership, rebalancing operations (including
+lists of full and empty station instances), and station maintenance
+sections, in native electronic format (CSV/spreadsheet/database export
+where applicable). This request excludes any records identical to those
+already published at citibikenyc.com/system-data."
 
-### Draft 2 - Voluntary research data request to Lyft/Citi Bike
+### Draft 2 - Voluntary research request to Lyft (bike-data@lyft.com)
 "I am conducting an independent causal study of how subway service changes
-affect Citi Bike usage, using your published trip histories. Two
-privacy-preserving extracts would make the study substantially stronger:
-(1) an aggregate, non-row-level measure for defined event windows: the share
-of riders active near closed G stations who changed their departure station,
-arrival station, or time-of-day relative to their own prior baseline;
-(2) monthly membership sign-up and cancellation counts by plan type and, if
-possible, coarse geography (ZIP3). I am not requesting rider identities,
-demographics, or row-level trip linkages. Happy to follow any data-sharing
-agreement or IRB-style review you require." (Route: Citi Bike/Lyft contact,
-research inquiry framing.)
+affect Citi Bike usage, using your published trip histories under the Data
+Sharing Policy. Two privacy-preserving extracts would strengthen the study:
+(1) for defined G-train closure windows, an aggregate measure (no row-level
+data) of the share of riders active near closed stations who changed
+departure/arrival station or time-of-day relative to their own baseline;
+(2) monthly new-member and cancellation counts by plan type and coarse
+geography. I am not requesting rider identities, demographics, or
+trip-level linkage, and will follow any data-sharing terms you require."
 
-### Draft 3 - NYC Comptroller direct ask (fallback for A)
-"The 'Riding Forward' report was built on recorded Citi Bike GBFS feeds.
-Are the underlying station-status extracts (2024 recording window) available
-for research use, or should I replicate the recording with your published
-GitHub template?" (Direct contact first; FOIL to the Comptroller as backup.)
+### Draft 3 - NYC Comptroller (direct ask first, FOIL backup)
+"Your 'Riding Forward' report was built on recorded Citi Bike GBFS feeds
+(June-July 2023, 15-minute samples). Are the underlying station-status
+extracts available for research use? If not, I will replicate the recording
+with your published GitHub template."
 
 ## Recommended order
-1. Verify the Kaggle archive (license, schema, gaps) - if real, gap A closes
-   without any request. Integrate 2024/2026 availability into the pilot.
-2. Pull MTA hourly ridership for G stations (public) into the E1/E6 design.
-3. Sam reviews drafts 1-3; submit only after approval (nothing sent yet).
+1. Verify the Kaggle archive after download (Sam's Kaggle account needed) -
+   if sound, gap A closes without any request; integrate 2024+2026 into the
+   pilot.
+2. Pull public MTA hourly ridership for G stations into the E1/E6 design.
+3. Sam reviews drafts 1-3; submit only on approval.
