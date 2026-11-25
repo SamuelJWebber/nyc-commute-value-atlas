@@ -40,5 +40,26 @@
    "snow_days": 4,
    "partial_precip_days": 0
   }
+ },
+ {
+  "label": "2025 study cohort closure weekend days vs other Jun-Sep 2025 Sat/Sun (descriptive)",
+  "closure_days": {
+   "n_days": 8,
+   "rain_day_share_ge1mm": 0.125,
+   "precip_median_mm": 0.0,
+   "precip_max_mm": 16.77,
+   "temp_mean_c_avg": 24.5,
+   "snow_days": 0,
+   "partial_precip_days": 0
+  },
+  "other_days": {
+   "n_days": 27,
+   "rain_day_share_ge1mm": 0.259,
+   "precip_median_mm": 0.0,
+   "precip_max_mm": 24.64,
+   "temp_mean_c_avg": 22.0,
+   "snow_days": 0,
+   "partial_precip_days": 0
+  }
  }
 ]

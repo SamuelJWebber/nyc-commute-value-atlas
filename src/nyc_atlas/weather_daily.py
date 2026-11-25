@@ -186,7 +186,7 @@ def closure_weekends_2026():
 
 
 def main():
-    for year in (2024, 2026):
+    for year in (2024, 2025, 2026):
         table = daily_table(year)
         dest = os.path.join(ROOT, "results", "weather_knyc_daily_%d.json" % year)
         json.dump({"rules": __doc__.split("Outputs")[0], "days": table},
@@ -203,6 +203,15 @@ def main():
     checks.append(balance(2026, t26, closure_weekends_2026(),
                           "detected 2026 closure weekend days vs other 2026 Sat/Sun (day-type matched)",
                           other_filter=weekend))
+    # 2025 study cohort: the 4 Jul-Aug closure weekend days vs other Jun-Sep 2025 Sat/Sun
+    t25 = json.load(open(os.path.join(ROOT, "results", "weather_knyc_daily_2025.json")))["days"]
+    cohort = []
+    for sat in (date(2025, 7, 26), date(2025, 8, 2), date(2025, 8, 9), date(2025, 8, 16)):
+        cohort += [sat.isoformat(), (sat + timedelta(days=1)).isoformat()]
+    summer25 = lambda d: date(2025, 6, 1) <= d <= date(2025, 9, 30) and d.weekday() in (5, 6)
+    checks.append(balance(2025, t25, cohort,
+                          "2025 study cohort closure weekend days vs other Jun-Sep 2025 Sat/Sun (descriptive)",
+                          other_filter=summer25))
     dest = os.path.join(ROOT, "results", "weather_closure_balance.json")
     json.dump(checks, open(dest, "w"), indent=1)
     print(dest)

@@ -147,6 +147,9 @@ def audit(records, year, closure_windows):
     if year == 2024:
         first = datetime(2024, 1, 1, tzinfo=timezone.utc)
         n_expected = 8784  # leap year
+    elif year == 2025:
+        first = datetime(2025, 1, 1, tzinfo=timezone.utc)
+        n_expected = 8760
     else:
         first = datetime(2026, 1, 1, tzinfo=timezone.utc)
         n_expected = int((datetime(2026, 11, 26, tzinfo=timezone.utc) - first).total_seconds() // 3600)
@@ -199,7 +202,7 @@ def closure_windows():
     try:
         d = json.load(open(os.path.join(ROOT, "results", "g_closure_detection.json")))
         for w in d["weekends"]:
-            if not w["weekend_start"].startswith("2026"):
+            if not (w["weekend_start"].startswith("2026") or w["weekend_start"].startswith("2025")):
                 continue
             lo = datetime.strptime(w["weekend_start"], "%Y-%m-%d").replace(tzinfo=timezone.utc)
             hi = lo + timedelta(days=2)
@@ -214,18 +217,18 @@ def main():
     if len(sys.argv) > 1 and sys.argv[1] == "isd":
         out = []
         n_skip = parse_isd(sys.argv[2], out)
-        year = 2024
+        year = int(sys.argv[3]) if len(sys.argv) > 3 else 2024
     else:
+        year = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[1] == "iem" else 2026
         url = ("https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?"
                "station=NYC&data=tmpf&data=sknt&data=p01i&data=wxcodes&"
-               "year1=2026&month1=1&day1=1&year2=2026&month2=12&day2=31&"
-               "tz=Etc%2FUTC&format=onlycomma&latlon=no&elev=no&"
-               "missing=empty&trace=0.0001&direct=no&report_type=3")
+               "year1=%d&month1=1&day1=1&year2=%d&month2=12&day2=31&"
+               "tz=Etc%%2FUTC&format=onlycomma&latlon=no&elev=no&"
+               "missing=empty&trace=0.0001&direct=no&report_type=3") % (year, year)
         with urllib.request.urlopen(url, timeout=120) as r:
             text = r.read().decode()
         out = []
         parse_iem(text, out)
-        year = 2026
         n_skip = {}
     out.sort(key=lambda r: r["ts_utc"])
     dest = os.path.join(ROOT, "results", "weather_knyc_reports_%d.json" % year)
