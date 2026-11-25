@@ -67,24 +67,24 @@
  "n_stations": 1876,
  "n_treated": 9,
  "n_controls": 1867,
- "n_rows": 103180,
+ "n_rows": 105056,
  "closure_vs_weekday_coef": 0.3454,
  "closure_vs_weekday_se": 0.0946,
  "closure_vs_weekday_ci95": [
   0.1599,
   0.5309
  ],
- "other_weekend_vs_weekday_coef_placebo": -0.1328,
- "other_weekend_se": 0.0737,
+ "other_weekend_vs_weekday_coef_placebo": -0.1353,
+ "other_weekend_se": 0.0649,
  "other_weekend_ci95": [
-  -0.2773,
-  0.0117
+  -0.2625,
+  -0.0081
  ],
- "contrast_closure_vs_ordinary_weekend_design_corrected": 0.4783,
- "contrast_se": 0.0987,
+ "contrast_closure_vs_ordinary_weekend_design_corrected": 0.4807,
+ "contrast_se": 0.1044,
  "contrast_ci95": [
-  0.2849,
-  0.6716
+  0.2762,
+  0.6852
  ],
- "contrast_approx_pct": 61.3
+ "contrast_approx_pct": 61.7
 }

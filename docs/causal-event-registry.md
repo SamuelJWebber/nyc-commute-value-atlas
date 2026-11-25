@@ -361,10 +361,13 @@ Runs 8-18 (2026-11-25, queue execution batch; all proxy-treatment,
 exploratory, contrasts design-corrected; stop sets and dates ONLY from
 results/g_closure_detection.json - planned full closures A1/A3/A9 read as
 north-segment in ridership, so detector lists are the treatment source of
-truth; windows exclude every other detected closure weekend; snow Sat 2026-02-07 dropped from
-south_jan2026 and north_febmar2026 placebo pools (grounded: IEM SN-flag
-day, systemwide ratio 0.246 in the A50 descriptive; the earlier
-2026-02-21 drop was a no-op outside the window and is removed);
+truth; windows exclude every other detected closure weekend; all cohorts PRIMARY = full sample, no dropped
+days; weather variants are SENSITIVITIES chosen after review, dropping
+every IEM SN-presence-flag day in the window (weather_knyc_daily_2026
+.json) - a symmetric source-code criterion, never an outcome threshold,
+and no SN-flag day is asserted to suppress riding beyond the A50
+descriptive evidence; the snsens variant of south_jan2026 drops A34's
+closure weekend (Jan 17/18 both SN-flagged), so it covers A32+A33 only;
 north_mayjun2024 uses the full April 2024 pre-period (202404 panel
 built 2026-11-25; May-start truncation recorded as sensitivity only).
 MULTIPLICITY: 18 runs x 2+ radii/spec variants across the project are
@@ -372,8 +375,8 @@ many exploratory comparisons over few treated clusters with proxy
 exposures; CIs are unadjusted and positive results need joint pretrend
 tests before any causal reading - none claimed here):
 - run 8 north_mayjun2024 (A20+A21): contrast +0.060 (SE 0.180), CI95 [-0.293, +0.413]; weekend placebo +0.120 [-0.009, +0.249] borderline. Sensitivity: May-start window (before 202404 panel was built) gave +0.029 [-0.327, +0.385], placebo +0.150 [+0.011, +0.289] - same imprecise near-zero read. results/g_weekend_north_mayjun2024_did.json
-- run 9 south_jan2026 (A32-A34): contrast +0.478 (SE 0.099), CI95 [+0.285, +0.672]; placebo -0.133 [-0.277, +0.012]. Placebo pool: snow Sat 2026-02-07 (systemwide ratio 0.246, A50 file) dropped; 2026-02-15 (Sun, 0.798) retained - sensitivity not yet run. results/g_weekend_south_jan2026_did.json
-- run 10 north_febmar2026 (A35-A39): contrast +0.218 (SE 0.103), CI95 [+0.017, +0.420]; placebo +0.025 [-0.147, +0.197]. Snow Sat 2026-02-07 dropped from placebo pool (A50 file). results/g_weekend_north_febmar2026_did.json
+- run 9 south_jan2026 (A32-A34): PRIMARY full sample, no dropped days: contrast +0.481 (SE 0.104), CI95 [+0.276, +0.685]; placebo -0.135 [-0.263, -0.008]. SN-flag sensitivity (south_jan2026_snsens): +0.486 [+0.280, +0.692], placebo -0.089 [-0.204, +0.025] - robust. results/g_weekend_south_jan2026_did.json
+- run 10 north_febmar2026 (A35-A39): PRIMARY full sample, no dropped days: contrast +0.235 (SE 0.096), CI95 [+0.048, +0.423]; placebo +0.008 [-0.159, +0.176]. SN-flag sensitivity (north_febmar2026_snsens): +0.211 [-0.025, +0.447], placebo +0.012 [-0.192, +0.216] - point estimate stable, interval widens. results/g_weekend_north_febmar2026_did.json
 - run 11 north_apr2026 (A1): contrast +0.182 (SE 0.104), CI95 [-0.022, +0.386]; placebo +0.087 [-0.047, +0.220]. results/g_weekend_north_apr2026_did.json
 - run 12 south_may2026 (A2): contrast -0.534 (SE 0.369), CI95 [-1.257, +0.189], very imprecise; placebo +0.162 [+0.072, +0.252] nonzero. results/g_weekend_south_may2026_did.json
 - run 13 north_jun6_2026 (A3): contrast +0.077 (SE 0.152), CI95 [-0.222, +0.375]; placebo +0.038 [-0.104, +0.179]. results/g_weekend_north_jun6_2026_did.json

@@ -1,0 +1,90 @@
+{
+ "cohort": "south_jan2026_snsens",
+ "design": "Weekend-closure DiD: 2025 north-segment G closures (proxy-treatment, exploratory).\n\nCohort: Jul 26, Aug 2, Aug 9, Aug 16 2025 weekends - the 4 detected weekends in\nJun-Sep 2025 closing the same 6 G-only stops on the Court Sq-Bedford-Nostrand\nsegment: 21 St, Greenpoint Av, Nassau Av, Broadway, Flushing Av,\nMyrtle-Willoughby Avs (per results/g_closure_detection.json; coordinates in\ndata/g_stops.json verify these are exactly the stops between Court Sq and\nBedford-Nostrand Avs; Metropolitan Av is excluded BY DESIGN because it is\nL-shared and the G-only ridership detector cannot see its closure).\nTreatment timing comes ONLY from subway-side data (MTA ridership detector\noutput); Citi Bike outcomes never define treatment (endogeneity guard).\n\nDesign:\n- Window: 2025-06-01..2025-09-30 (122 days), station-day panel.\n- Treated: bike stations within 250m of any of the 6 closed subway complexes.\n- Controls: bike stations >1000m from EVERY G stop (spillover buffer 250-1000m\n  excluded). Station classification rebuilt from 2025 panels (coords = modal\n  observed); stations first active after window start dropped.\n- Spec: log1p(rides) ~ treated x closure_day + treated x other_weekend_day\n  + station FE + date FE. The two dummies are mutually exclusive, so each\n  coefficient's baseline is treated-station WEEKDAYS. Date FE absorb ALL\n  citywide daily shocks (weather, weekdays, holidays), so no weather regressor\n  is added - it would be perfectly collinear (verified numerically on the 2024\n  spec, residual norm 5.5e-14).\n- CONTRAST (design-corrected, chosen after initial model review - NOT\n  pre-declared): closure increment relative to an ordinary weekend at the same\n  stations = b_closure - b_other_weekend, SE from the joint covariance matrix.\n  b_other_weekend is simultaneously the weekend placebo: nonzero means treated\n  stations differ on weekends generally.\n- SEs clustered by station throughout; 95% CI ranges reported (an interval\n  covering zero is a precision statement, never proof of no effect).\n",
+ "labels": [
+  "proxy-treatment",
+  "exploratory"
+ ],
+ "treated_stations": [
+  {
+   "station": "Lafayette Ave & Ft Greene Pl",
+   "nearest_g": "Fulton St",
+   "dist_m": 108.3
+  },
+  {
+   "station": "Lafayette Ave & St James Pl",
+   "nearest_g": "Clinton-Washington Avs",
+   "dist_m": 181.7
+  },
+  {
+   "station": "Washington Ave & Greene Ave",
+   "nearest_g": "Clinton-Washington Avs",
+   "dist_m": 204.0
+  },
+  {
+   "station": "S Portland Ave & Hanson Pl",
+   "nearest_g": "Fulton St",
+   "dist_m": 211.2
+  },
+  {
+   "station": "DeKalb Ave & Vanderbilt Ave",
+   "nearest_g": "Clinton-Washington Avs",
+   "dist_m": 224.3
+  },
+  {
+   "station": "Cumberland St & Lafayette Ave",
+   "nearest_g": "Fulton St",
+   "dist_m": 234.3
+  },
+  {
+   "station": "Lafayette Ave & Franklin Ave",
+   "nearest_g": "Classon Av",
+   "dist_m": 236.0
+  },
+  {
+   "station": "Lexington Ave & Classon Ave",
+   "nearest_g": "Classon Av",
+   "dist_m": 243.1
+  },
+  {
+   "station": "Clermont Ave & Lafayette Ave",
+   "nearest_g": "Clinton-Washington Avs",
+   "dist_m": 245.5
+  }
+ ],
+ "window": [
+  "2025-12-27",
+  "2026-02-20"
+ ],
+ "closure_days": [
+  "2026-01-03",
+  "2026-01-04",
+  "2026-01-10",
+  "2026-01-11",
+  "2026-01-17",
+  "2026-01-18"
+ ],
+ "n_stations": 1876,
+ "n_treated": 9,
+ "n_controls": 1867,
+ "n_rows": 86296,
+ "closure_vs_weekday_coef": 0.3965,
+ "closure_vs_weekday_se": 0.0928,
+ "closure_vs_weekday_ci95": [
+  0.2145,
+  0.5784
+ ],
+ "other_weekend_vs_weekday_coef_placebo": -0.0894,
+ "other_weekend_se": 0.0586,
+ "other_weekend_ci95": [
+  -0.2043,
+  0.0254
+ ],
+ "contrast_closure_vs_ordinary_weekend_design_corrected": 0.4859,
+ "contrast_se": 0.105,
+ "contrast_ci95": [
+  0.2801,
+  0.6918
+ ],
+ "contrast_approx_pct": 62.6
+}

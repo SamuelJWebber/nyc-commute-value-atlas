@@ -83,21 +83,36 @@ COHORTS = {
         months=["202404", "202405", "202406"],
         window=(date(2024, 4, 1), date(2024, 6, 27)),
         sats=[date(2024, 5, 4), date(2024, 6, 8)], stops=N6),
-    "south_jan2026": dict(  # A32, A33, A34; snow Sat 2026-02-07 dropped
-        # (IEM SN-flag day, systemwide ratio 0.246 vs Saturday baseline in
-        # results/blizzard_2026_descriptive.json). Window ends 2026-02-20,
-        # before the official storm window Feb 22-23; 2026-02-15 (Sun,
-        # ratio 0.798) retained and noted.
+    "south_jan2026": dict(  # A32, A33, A34 - PRIMARY: full sample, no drops
         months=["202512", "202601", "202602"],
         window=(date(2025, 12, 27), date(2026, 2, 20)),
         sats=[date(2026, 1, 3), date(2026, 1, 10), date(2026, 1, 17)],
-        stops=S3, drop_days={date(2026, 2, 7)}),
-    "north_febmar2026": dict(  # A35-A39 (window starts after blizzard)
+        stops=S3),
+    "south_jan2026_snsens": dict(  # SENSITIVITY (chosen after review): drop
+        # all IEM SN-presence-flag days in window (weather_knyc_daily_2026
+        # .json, symmetric criterion, NOT an outcome threshold). Drops A34's
+        # closure weekend (Jan 17/18 both SN) - sensitivity covers A32+A33.
+        months=["202512", "202601", "202602"],
+        window=(date(2025, 12, 27), date(2026, 2, 20)),
+        sats=[date(2026, 1, 3), date(2026, 1, 10), date(2026, 1, 17)],
+        stops=S3,
+        drop_days={date(2026, 1, 1), date(2026, 1, 2), date(2026, 1, 17),
+                   date(2026, 1, 18), date(2026, 1, 25), date(2026, 1, 26),
+                   date(2026, 2, 6), date(2026, 2, 7), date(2026, 2, 15),
+                   date(2026, 2, 16)}),
+    "north_febmar2026": dict(  # A35-A39 - PRIMARY: full sample, no drops
+        months=["202602", "202603", "202604"],
+        window=(date(2026, 2, 2), date(2026, 4, 12)),
+        sats=[date(2026, 2, 28), date(2026, 3, 7), date(2026, 3, 14),
+              date(2026, 3, 21), date(2026, 3, 28)], stops=N6),
+    "north_febmar2026_snsens": dict(  # SENSITIVITY: SN-flag days dropped
         months=["202602", "202603", "202604"],
         window=(date(2026, 2, 2), date(2026, 4, 12)),
         sats=[date(2026, 2, 28), date(2026, 3, 7), date(2026, 3, 14),
               date(2026, 3, 21), date(2026, 3, 28)], stops=N6,
-        drop_days={date(2026, 2, 7)}),  # snow Sat, ratio 0.246 (A50 file)
+        drop_days={date(2026, 2, 6), date(2026, 2, 7), date(2026, 2, 15),
+                   date(2026, 2, 16), date(2026, 2, 22), date(2026, 2, 23),
+                   date(2026, 2, 25), date(2026, 3, 1), date(2026, 3, 12)}),
     "north_apr2026": dict(  # A1
         months=["202603", "202604", "202605"],
         window=(date(2026, 3, 29), date(2026, 5, 24)),
