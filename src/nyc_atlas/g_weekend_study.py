@@ -37,14 +37,27 @@ from pathlib import Path
 from datetime import date, timedelta
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-MONTHS = ["202506", "202507", "202508", "202509"]
-W0, W1 = date(2025, 6, 1), date(2025, 9, 30)
-CLOSURE_SATS = [date(2025, 7, 26), date(2025, 8, 2), date(2025, 8, 9), date(2025, 8, 16)]
-# Exact closed set for all 4 weekends, from results/g_closure_detection.json
-# (21 St, Broadway, Flushing Av, Greenpoint Av, Myrtle-Willoughby Avs, Nassau Av),
-# in data/g_stops.json naming (no " (G)" suffix).
-CLOSED_STOPS = ["21 St", "Greenpoint Av", "Broadway",
-                "Flushing Av", "Nassau Av", "Myrtle-Willoughby Avs"]
+COHORTS = {
+    "north_julaug2025": dict(
+        months=["202506", "202507", "202508", "202509"],
+        window=(date(2025, 6, 1), date(2025, 9, 30)),
+        sats=[date(2025, 7, 26), date(2025, 8, 2), date(2025, 8, 9), date(2025, 8, 16)],
+        stops=["21 St", "Greenpoint Av", "Broadway", "Flushing Av", "Nassau Av",
+               "Myrtle-Willoughby Avs"]),
+    "north_oct2025": dict(
+        months=["202509", "202510", "202511"],
+        window=(date(2025, 9, 1), date(2025, 11, 30)),
+        sats=[date(2025, 10, 11)],
+        stops=["21 St", "Greenpoint Av", "Broadway", "Flushing Av", "Nassau Av",
+               "Myrtle-Willoughby Avs"]),
+    "clintonhill_febmar2025": dict(
+        months=["202501", "202502", "202503", "202504"],
+        window=(date(2025, 1, 1), date(2025, 4, 30)),
+        sats=[date(2025, 2, 15), date(2025, 3, 29)],
+        stops=["Classon Av", "Clinton-Washington Avs", "Fulton St"]),
+}
+# Closed sets per cohort verified against results/g_closure_detection.json
+# (g_stops.json naming, no " (G)" suffix).
 RADIUS = 250
 BUFFER = 1000
 
@@ -64,7 +77,7 @@ def daterange(a, b):
         d += timedelta(days=1)
 
 
-def load_universe():
+def load_universe(MONTHS):
     uni = {}
     panels = {}
     for m in MONTHS:
@@ -77,7 +90,7 @@ def load_universe():
     return uni, panels
 
 
-def classify(uni):
+def classify(uni, CLOSED_STOPS):
     g = json.load(open(ROOT / "data/g_stops.json"))["stops"]
     out = {}
     for name, u in uni.items():
@@ -97,8 +110,14 @@ def classify(uni):
 
 
 def main():
-    uni, panels = load_universe()
-    cls = classify(uni)
+    name = sys.argv[1] if len(sys.argv) > 1 else "north_julaug2025"
+    cfg = COHORTS[name]
+    MONTHS = cfg["months"]
+    W0, W1 = cfg["window"]
+    CLOSURE_SATS = cfg["sats"]
+    CLOSED_STOPS = cfg["stops"]
+    uni, panels = load_universe(MONTHS)
+    cls = classify(uni, CLOSED_STOPS)
     closure_days = set()
     for sat in CLOSURE_SATS:
         closure_days.add(sat)
@@ -154,6 +173,7 @@ def main():
          for n in treated),
         key=lambda t: t["dist_m"])
     out = {
+        "cohort": name,
         "design": __doc__.split("LABELS:")[0],
         "labels": ["proxy-treatment", "exploratory"],
         "treated_stations": treated_list,
@@ -176,7 +196,7 @@ def main():
                           round(contrast + 1.96 * contrast_se, 4)],
         "contrast_approx_pct": round((math.exp(contrast) - 1) * 100, 1),
     }
-    dest = ROOT / "results/g_weekend_2025_north_did.json"
+    dest = ROOT / f"results/g_weekend_{name}_did.json"
     json.dump(out, open(dest, "w"), indent=1)
     print(json.dumps(out, indent=1))
 
