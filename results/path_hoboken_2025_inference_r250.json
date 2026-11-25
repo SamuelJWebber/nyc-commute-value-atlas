@@ -1,0 +1,111 @@
+{
+ "registry_id": "A49",
+ "radius_m": 250,
+ "actual_closure_coef": -0.9846,
+ "randomization": {
+  "n_null": 400,
+  "seed": 20251125,
+  "null_mean": 0.0343,
+  "null_sd": 0.1072,
+  "null_min": -0.3346,
+  "null_max": 0.3497,
+  "two_sided_share_abs_ge_actual": 0.0
+ },
+ "weekly_gap_path": [
+  {
+   "iso_week": "2025-W01",
+   "gap": 1.3887,
+   "n_days": 5
+  },
+  {
+   "iso_week": "2025-W02",
+   "gap": 1.5221,
+   "n_days": 7
+  },
+  {
+   "iso_week": "2025-W03",
+   "gap": 1.3991,
+   "n_days": 7
+  },
+  {
+   "iso_week": "2025-W04",
+   "gap": 1.593,
+   "n_days": 7
+  },
+  {
+   "iso_week": "2025-W05",
+   "gap": 0.9874,
+   "n_days": 7
+  },
+  {
+   "iso_week": "2025-W06",
+   "gap": 0.4631,
+   "n_days": 7
+  },
+  {
+   "iso_week": "2025-W07",
+   "gap": 0.3809,
+   "n_days": 7
+  },
+  {
+   "iso_week": "2025-W08",
+   "gap": 0.5113,
+   "n_days": 7
+  },
+  {
+   "iso_week": "2025-W09",
+   "gap": 1.0073,
+   "n_days": 6
+  },
+  {
+   "iso_week": "2025-W10",
+   "gap": 1.4789,
+   "n_days": 7
+  },
+  {
+   "iso_week": "2025-W11",
+   "gap": 1.464,
+   "n_days": 7
+  },
+  {
+   "iso_week": "2025-W12",
+   "gap": 1.3845,
+   "n_days": 7
+  },
+  {
+   "iso_week": "2025-W13",
+   "gap": 1.4314,
+   "n_days": 7
+  },
+  {
+   "iso_week": "2025-W14",
+   "gap": 1.5181,
+   "n_days": 1
+  }
+ ],
+ "joint_pretrend": {
+  "weeks": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "coefs": [
+   -0.0956,
+   0.0378,
+   -0.0851,
+   0.1088,
+   0.0341
+  ],
+  "wald_chi2": 93.411,
+  "df": 5,
+  "note": "no p-value transform shipped; chi2/df reported for review"
+ },
+ "dock_availability_caveat": "is NOT verifiable from held sources:\nthe Kaggle GBFS archive includes Hoboken (region 311, both terminal stations\npresent) but covers 2024 and 2026-01-01..09-27 only, not Jan-Feb 2025.",
+ "labels": [
+  "exploratory",
+  "few-treated-cluster inference",
+  "2 treated stations"
+ ]
+}
