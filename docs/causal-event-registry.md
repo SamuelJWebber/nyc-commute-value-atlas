@@ -189,7 +189,7 @@ Status taxonomy (kept separate, never merged into one number):
 - BLOCKED: real event, execution blocked on a named gap.
 - UNRESEARCHED: queue slot, no verified date yet.
 
-DEDUP LEDGER (current unique count: 47/50; rejected candidates retained
+DEDUP LEDGER (current unique count: 50/50 as of 2026-11-25 17:05; rejected candidates retained
 in the count - a documented rejection is completed research, not a deletion):
 - E1 phases P1/P2/P3 (2024-06-28, 07-05, 08-12): 3, TESTED-REJECTED.
 - A1 G-2026 Apr 17-20: 1, CANDIDATE-OFFICIAL (MTA Weekender content
@@ -317,14 +317,14 @@ exist, compute only).
 - A21 2024-06-08 weekend (Court Sq to Bedford-Nostrand, 6 stations).
 
 2025 (10 weekends):
-- A22 2025-02-15 (Bedford-Nostrand to Hoyt-Schermerhorn, 3 south).
-- A23 2025-03-29 (south, 3).
+- A22 2025-02-15 (Bedford-Nostrand to Hoyt-Schermerhorn, 3 south). EXECUTED (run 3: clintonhill_febmar2025, results/g_weekend_clintonhill_febmar2025_did.json).
+- A23 2025-03-29 (south, 3). EXECUTED (run 3, same file; pooled with A22).
 - A24 2025-06-14 (partial north, 2).
-- A25 2025-07-26 (north, 6).
-- A26 2025-08-02 (north, 6).
-- A27 2025-08-09 (north, 6).
-- A28 2025-08-16 (north, 6).
-- A29 2025-10-11 (north, 6).
+- A25 2025-07-26 (north, 6). EXECUTED (run 1: north_julaug2025, results/g_weekend_north_julaug2025_did.json; 4 weekends pooled).
+- A26 2025-08-02 (north, 6). EXECUTED (run 1: north_julaug2025, results/g_weekend_north_julaug2025_did.json; 4 weekends pooled).
+- A27 2025-08-09 (north, 6). EXECUTED (run 1: north_julaug2025, results/g_weekend_north_julaug2025_did.json; 4 weekends pooled).
+- A28 2025-08-16 (north, 6). EXECUTED (run 1: north_julaug2025, results/g_weekend_north_julaug2025_did.json; 4 weekends pooled).
+- A29 2025-10-11 (north, 6). EXECUTED (run 2: north_oct2025, results/g_weekend_north_oct2025_did.json).
 - A30 2025-12-13 (north, 6).
 - A31 2025-12-20 (north, 6).
 
@@ -347,7 +347,37 @@ Concentration note: north-segment closures are the Greenpoint-relevant
 exposures; south-segment closures (Classon/Clinton-Washington/Fulton) are
 a different treated geography. Choose per design, do not pool blindly.
 
-### Remaining research queues to reach 50 (3 slots)
+### Model-run accounting (2026-11-25)
+
+3 weekend-DiD model runs cover 7 registry entries: run 1 north_julaug2025
+(A25-A28 pooled), run 2 north_oct2025 (A29), run 3 clintonhill_febmar2025
+(A22+A23 pooled). A24, A30, A31 remain unexecuted (A30/A31 need 2026-01..03
+panels for post-windows). All runs: proxy-treatment, exploratory; contrasts
+are design-corrected after initial model review, not pre-declared.
+
+### Slots 48-50 (added 2026-11-25 17:05, grounding verified)
+
+- A48 (Q-POLICY) Congestion-pricing PAUSE announced 2024-06-05 -
+  CANDIDATE-CORROBORATED (governor.ny.gov transcript dated June 5, 2024).
+  Distinct from E2 (program start 2025-01-05): opposite-signed expectation,
+  inside our 2024 panel window (May-Oct). Cross-referenced as E2's
+  anticipation confound; separate event, separate slot.
+- A49 (Q-TRANSIT) PATH Hoboken Terminal full closure 2025-01-30 23:59 to
+  2025-02-25 05:00 - CANDIDATE-CORROBORATED (panynj.gov press release +
+  hobokennj.gov advisory). Executable with 2025 panels; treated = Citi Bike
+  stations near Hoboken Terminal (NJ coverage to verify at execution).
+- A50 (Q-WEATHER) Feb 2026 blizzard (multi-day snow, IEM SN codes observed
+  in-house Feb 15/16, 22/23, 25) - CANDIDATE, execution BLOCKED-ON-COMPUTE
+  (202601-202603 station-day panels not yet built; zips verified present).
+  Official storm dating source still open (corroboration checkbox); no
+  accumulation inferred from wx codes (presence proxy only).
+
+NOT added after review: cancelled-Dec-2026 closure (already adjudicated
+non-counted: placebo, not a treatment; also future-window time-blocked);
+station-opening cohort (would double-count E3's blocked install dating;
+first_active is first observed ride, not a verified install date).
+
+### Remaining research queues (reference; 50/50 reached)
 
 - Q-TRANSIT (from E10, target 8-12): other MTA line segment closures
   2024-2026 (L, F, J/M, A/C, 7, N/R) + PATH Hoboken closure Jan-Feb 2025.
