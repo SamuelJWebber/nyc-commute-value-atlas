@@ -1,0 +1,18 @@
+{
+  "source": "MTA official service change article, mta.info/article/service-changes-g-line-summer-2024 (fetched 2026-11)",
+  "timezone": "America/New_York",
+  "phases": [
+    {"phase": 1, "start": "2024-06-28T21:45:00", "end": "2024-07-05T21:45:00",
+     "closed_segment": "Court Sq to Nassau Av",
+     "closed_stops": ["Court Sq", "21 St", "Greenpoint Av", "Nassau Av"]},
+    {"phase": 2, "start": "2024-07-05T21:45:00", "end": "2024-08-11T20:30:00",
+     "closed_segment": "Court Sq to Bedford-Nostrand Avs",
+     "closed_stops": ["Court Sq", "21 St", "Greenpoint Av", "Nassau Av", "Metropolitan Av", "Broadway", "Flushing Av", "Myrtle-Willoughby Avs", "Bedford-Nostrand Avs"]},
+    {"phase": 3, "start": "2024-08-12T04:00:00", "end": "2024-09-03T05:00:00",
+     "closed_segment": "Bedford-Nostrand Avs to Church Av",
+     "closed_stops": ["Bedford-Nostrand Avs", "Classon Av", "Clinton-Washington Avs", "Fulton St", "Hoyt-Schermerhorn Sts", "Bergen St", "Carroll St", "Smith-9 Sts", "4 Av-9 St", "7 Av", "15 St-Prospect Park", "Fort Hamilton Pkwy", "Church Av"]}
+  ],
+  "full_line_gap": {"start": "2024-08-11T20:30:00", "end": "2024-08-12T04:00:00",
+    "note": "entire G line suspended overnight between phases 2 and 3"},
+  "assumption": "A stop is treated as lacking G service for the whole local calendar day when the closure covers any of 05:00-24:00 that day; boundary days flagged separately."
+}
