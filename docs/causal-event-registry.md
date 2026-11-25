@@ -407,12 +407,15 @@ change.
 
 ### Slots 48-50 (A48-A50 added 2026-11-25 17:05; A51-A52 added 18:10, grounding verified)
 
-- A51 (Q-TRANSIT) F/M route swap effective 2025-12-08 - CANDIDATE-CORROBORATED
-  (mta.info/article/f-m-swap + MTA press releases; permanent routing change
-  between Manhattan and Queens, not a closure). Design: stations near the
-  affected Queens Blvd stops whose one-seat Manhattan service changed vs
-  stations with unchanged service; treatment windows from MTA service info
-  only. Panels available (station_day_202511/202512). QUEUED (design + run).
+- A51 (Q-TRANSIT) F/M route swap effective 2025-12-08 - EXECUTED-DESCRIPTIVE
+  (run 20, src/nyc_atlas/fm_swap_study.py, results/fm_swap_2025_did.json).
+  Eight affected stops grounded from mta.info/article/f-m-swap + MTA press
+  release; stop coordinates from data.ny.gov MTA Subway Stations (GTFS
+  values). Weekday-only design (swap applies ~6a-9:30p weekdays), 250m
+  mapping, 100-station control box, holiday sensitivity cut, weekly
+  pretrend table, independent recomputation check passed. Headline: no
+  material differential at 53 St-line stations (DiD +0.07 rides/day/
+  station); small positive at 63 St-line stations (+4.1).
 - A52 (Q-POLICY) Member e-bike fare cap announced 2026-11-23 - CANDIDATE-
   CORROBORATED, PROSPECTIVE (nyc.gov press release + transcript: member e-bike
   per-minute fares capped at $3.65, prices frozen through 2029, cap effective
@@ -497,7 +500,7 @@ E1 counted once, not as three phases; model runs counted separately)
 
 - TESTED-REJECTED - 1 entry: E1 (three dated phase windows under one
   candidate ID; comparison invalid on all three).
-- EXECUTED - 35 entries: A22+A23 (run 3, results/g_weekend_clintonhill_febmar2025_did.json);
+- EXECUTED - 36 entries: A22+A23 (run 3, results/g_weekend_clintonhill_febmar2025_did.json);
   A24 (run 7, results/g_weekend_north_jun2025_partial_did.json); A25-A28
   (run 1, results/g_weekend_north_julaug2025_did.json); A29 (run 2,
   results/g_weekend_north_oct2025_did.json); A30+A31 (run 4,
@@ -509,7 +512,9 @@ E1 counted once, not as three phases; model runs counted separately)
   A32-A41, A1, A2, A3, A5, A6, A7, A9 (19 entries, see Model-run
   accounting). 18 model runs + 1 descriptive + the E1 pilot runs +
   A15-A17 price differentials (run 19, descriptive,
-  src/nyc_atlas/price_diffstudy.py, results/price_diffstudy_v1.json).
+  src/nyc_atlas/price_diffstudy.py, results/price_diffstudy_v1.json); A51
+  F/M swap (run 20, descriptive, src/nyc_atlas/fm_swap_study.py,
+  results/fm_swap_2025_did.json).
 - RESEARCHED-REJECTED - 5 entries: A4, A8, A10, A11, A12 (official MTA
   ridership shows all G-only stations open at normal levels those weekends;
   rejection scoped to G-only-station exposure - southern F-shared-segment
@@ -520,15 +525,15 @@ E1 counted once, not as three phases; model runs counted separately)
   E3 (per-station install dating unavailable; first_active is first
   observed ride, not install date); A13, A14 (price-event pre windows
   2023-12..2024-08 not built; panels start 2024-09 - extension queued).
-- QUEUED, FEASIBLE, UNEXECUTED - 3 entries: A51 (F/M swap 2025-12-08);
-  E2 (congestion pricing launch); E5 (subway fare hike, weak standalone).
+- QUEUED, FEASIBLE, UNEXECUTED - 2 entries: E2 (congestion pricing launch);
+  E5 (subway fare hike, weak standalone).
 - PROSPECTIVE - 1 entry: A52 (member e-bike fare cap announced 2026-11-23,
   effective 2027; blocked on post-effective tripdata - never report as a
   completed study).
-- Total: 1 + 35 + 5 + 5 + 3 + 1 = 50 unique candidate IDs. Explored =
-  TESTED-REJECTED + EXECUTED = 36. "50" means researched/adjudicated
-  candidates, NOT executed; 3 feasible executions remain (A51 needs its
-  routing design; E2/E5 citywide events need design choices).
+- Total: 1 + 36 + 5 + 5 + 2 + 1 = 50 unique candidate IDs. Explored =
+  TESTED-REJECTED + EXECUTED = 37. "50" means researched/adjudicated
+  candidates, NOT executed; 2 feasible executions remain (E2/E5 citywide
+  events need design choices).
 
 ### Remaining research queues (reference; 50/50 reached)
 
