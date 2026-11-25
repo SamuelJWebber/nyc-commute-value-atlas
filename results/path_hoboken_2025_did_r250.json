@@ -1,0 +1,34 @@
+{
+ "registry_id": "A49",
+ "radius_m": 250,
+ "design": "PATH Hoboken Terminal closure (2025-01-30 23:59 -> 2025-02-25 05:00) - registry A49.\n\nCorroborated window: panynj.gov press release + hobokennj.gov advisory.\nFull closure days used for estimation: 2025-01-31..2025-02-24.\nPartial days EXCLUDED: 2025-01-30 (closed 23:59, one minute - kept as normal),\n2025-02-25 (service restored 05:00 - excluded as partial).\nReopen window: 2025-02-26..2025-03-31 (return-to-baseline check).\nPretrend placebo: fake 25-day closure 2025-01-03..2025-01-27 on pre-period rows.\n\n",
+ "n_stations": 69,
+ "n_treated": 2,
+ "treated_stations": [
+  "Hoboken Terminal - Hudson St & Hudson Pl",
+  "Hoboken Terminal - River St & Hudson Pl"
+ ],
+ "closure_days": [
+  "2025-01-31",
+  "2025-02-24"
+ ],
+ "closure_coef": -1.0292,
+ "closure_se": 0.0296,
+ "closure_ci95": [
+  -1.0873,
+  -0.9711
+ ],
+ "reopen_coef": -0.0935,
+ "reopen_se": 0.0532,
+ "pretrend_fake_closure_coef": 0.0129,
+ "pretrend_se": 0.0699,
+ "pretrend_ci95": [
+  -0.124,
+  0.1499
+ ],
+ "labels": [
+  "exploratory",
+  "official-window corroborated",
+  "tiny treated cohort"
+ ]
+}

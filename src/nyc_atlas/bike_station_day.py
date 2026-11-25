@@ -41,7 +41,7 @@ def aggregate_station_days(zip_path: Path) -> dict[str, Any]:
     total = skipped = duplicates = 0
     with zipfile.ZipFile(zip_path) as zf:
         for name in zf.namelist():
-            if not name.endswith(".csv"):
+            if not name.endswith(".csv") or name.startswith("__MACOSX"):
                 continue
             with zf.open(name) as fh:
                 for row in csv.DictReader(io.TextIOWrapper(fh, encoding="utf-8", errors="replace")):

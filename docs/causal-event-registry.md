@@ -349,14 +349,18 @@ a different treated geography. Choose per design, do not pool blindly.
 
 ### Model-run accounting (2026-11-25)
 
-5 model runs cover 9 registry entries: run 1 north_julaug2025 (A25-A28
+6 model runs + 1 descriptive execution cover 11 registry entries: run 1 north_julaug2025 (A25-A28
 pooled), run 2 north_oct2025 (A29), run 3 clintonhill_febmar2025 (A22+A23
 pooled), run 4 north_dec2025 (A30+A31 pooled; contrast -0.095, SE 0.298,
 CI95 [-0.679, +0.490], very imprecise), run 5 congestion_pause_2024 (A48;
-pretrend diagnostic FAILED). A49 RESEARCHED-BLOCKED (no NJ treated units).
-A24 unexecuted. A50 compute-unblocked (2026-01..03 panels built 2026-11-25),
-execution queued. All weekend runs: proxy-treatment, exploratory; contrasts
-design-corrected after initial model review, not pre-declared.
+pretrend diagnostic FAILED - keep any no-effect claim out), run 6
+path_hoboken_2025 (A49; large terminal-station drop, clean pretrends, tiny
+cohort). A50 executed-descriptive. A24 unexecuted. All weekend runs:
+proxy-treatment, exploratory; contrasts design-corrected after initial model
+review, not pre-declared. first_active audit 2026-11-25: min-across-months
+verified in classification and weekend-study loaders; only the new pause
+script had the overwrite bug, fixed before results - no earlier outputs
+change.
 
 ### Slots 48-50 (added 2026-11-25 17:05, grounding verified)
 
@@ -372,17 +376,33 @@ design-corrected after initial model review, not pre-declared.
   not a validated causal read. Reported as executed-with-failed-diagnostic.
 - A49 (Q-TRANSIT) PATH Hoboken Terminal full closure 2025-01-30 23:59 to
   2025-02-25 05:00 - CANDIDATE-CORROBORATED (panynj.gov press release +
-  hobokennj.gov advisory), RESEARCHED-BLOCKED 2026-11-25: no treated units
-  exist - tripdata contains ZERO New Jersey stations (verified
-  station_day_202502: nearest station to Hoboken Terminal is 1,639m away on
-  the Manhattan side; only 2 stations west of -74.03, both "LA Metro Demo"
-  test rows). A Manhattan-waterfront spillover design would be a different,
-  weaker candidate. Stays in the count as researched with blocker documented.
-- A50 (Q-WEATHER) Feb 2026 blizzard (multi-day snow, IEM SN codes observed
-  in-house Feb 15/16, 22/23, 25) - CANDIDATE, execution BLOCKED-ON-COMPUTE
-  (202601-202603 station-day panels not yet built; zips verified present).
-  Official storm dating source still open (corroboration checkbox); no
-  accumulation inferred from wx codes (presence proxy only).
+  hobokennj.gov advisory). EXECUTED 2026-11-25 (run 6,
+  results/path_hoboken_2025_did_r250.json + _r500.json). Earlier "blocked -
+  no NJ stations" claim was WRONG: NYC monthly files lack NJ, but separate
+  JC-YYYYMM-citibike-tripdata files exist in the same bucket (found via S3
+  XML listing after the .zip-only probe 404'd; JC files use .csv.zip suffix).
+  JC panels built (station_day_jc202501..03, 83-85 stations).
+  r250 (2 terminal stations): closure -1.029 (SE 0.030), CI95
+  [-1.087, -0.971], approx -64% departures at the two Hoboken Terminal
+  stations during closure; reopen -0.094 (SE 0.053), CI95 [-0.198, +0.011];
+  pretrend fake-closure +0.013 (SE 0.070), CI95 [-0.124, +0.150] - clean.
+  r500 (5 stations): closure -0.534 (SE 0.191), CI95 [-0.908, -0.161];
+  pretrend -0.033 (SE 0.066) - clean. Direction: demand loss at terminal
+  stations without PATH arrivals, consistent with fewer inbound commuters;
+  the bike stations themselves stayed open. Labels: exploratory, tiny treated
+  cohort (2-5 stations), official-window corroborated.
+- A50 (Q-WEATHER) Feb 2026 blizzard - EXECUTED-DESCRIPTIVE 2026-11-25
+  (results/blizzard_2026_descriptive.json). Official dating corroborated
+  BEFORE execution: nyc.gov state-of-emergency release dated 2026-02-22
+  (non-essential vehicles off streets 9pm Feb 22 - noon Feb 23); NBC storm
+  totals published 2026-02-24. Systemwide rides on IEM SN-flag days vs
+  weekday-matched non-snow days Feb 1 - Mar 15 2026: storm-window days
+  Feb 22 ratio 0.356, Feb 23 ZERO rides. DATA ANOMALY: zero stations carry
+  any 2026-02-23 record - consistent with a full system shutdown during the
+  emergency but NOT independently verified; not reported as a behavioral
+  100% drop. Non-storm SN days range 0.246-1.121 - presence-proxy wx codes
+  include non-disruptive snow (Mar 1/12 ratios >= 1). Descriptive, citywide,
+  no untreated group, no causal claim.
 
 NOT added after review: cancelled-Dec-2026 closure (already adjudicated
 non-counted: placebo, not a treatment; also future-window time-blocked);

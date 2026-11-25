@@ -1,0 +1,82 @@
+{
+ "registry_id": "A50",
+ "design": "Descriptive: systemwide daily rides on IEM SN-flag days vs weekday-matched non-snow days, Feb 1 - Mar 15 2026. Citywide exposure, no untreated group; NOT a causal estimate. Storm dating corroborated: nyc.gov state-of-emergency release 2026-02-22 (travel ban 9pm Feb 22 - noon Feb 23); NBC storm-total coverage published 2026-02-24. wx codes are presence proxy only.",
+ "window": [
+  "2026-02-01",
+  "2026-03-15"
+ ],
+ "snow_days": [
+  {
+   "date": "2026-02-06",
+   "weekday": "Fri",
+   "rides": 45024,
+   "weekday_baseline_mean": 67457,
+   "ratio": 0.667,
+   "official_storm_window": false
+  },
+  {
+   "date": "2026-02-07",
+   "weekday": "Sat",
+   "rides": 18717,
+   "weekday_baseline_mean": 76159,
+   "ratio": 0.246,
+   "official_storm_window": false
+  },
+  {
+   "date": "2026-02-15",
+   "weekday": "Sun",
+   "rides": 42692,
+   "weekday_baseline_mean": 53468,
+   "ratio": 0.798,
+   "official_storm_window": false
+  },
+  {
+   "date": "2026-02-16",
+   "weekday": "Mon",
+   "rides": 44177,
+   "weekday_baseline_mean": 65364,
+   "ratio": 0.676,
+   "official_storm_window": false
+  },
+  {
+   "date": "2026-02-22",
+   "weekday": "Sun",
+   "rides": 19029,
+   "weekday_baseline_mean": 53468,
+   "ratio": 0.356,
+   "official_storm_window": true
+  },
+  {
+   "date": "2026-02-23",
+   "weekday": "Mon",
+   "rides": 0,
+   "weekday_baseline_mean": 65364,
+   "ratio": 0.0,
+   "official_storm_window": true
+  },
+  {
+   "date": "2026-02-25",
+   "weekday": "Wed",
+   "rides": 28468,
+   "weekday_baseline_mean": 75221,
+   "ratio": 0.378,
+   "official_storm_window": false
+  },
+  {
+   "date": "2026-03-01",
+   "weekday": "Sun",
+   "rides": 54966,
+   "weekday_baseline_mean": 53468,
+   "ratio": 1.028,
+   "official_storm_window": false
+  },
+  {
+   "date": "2026-03-12",
+   "weekday": "Thu",
+   "rides": 60051,
+   "weekday_baseline_mean": 53554,
+   "ratio": 1.121,
+   "official_storm_window": false
+  }
+ ]
+}
