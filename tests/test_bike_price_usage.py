@@ -76,3 +76,32 @@ def test_build_panel_carries_interpretation_and_events():
     assert panel["fractional_treatment_months"] == ["2026-01"]
     assert any(e["effective"] == "2026-01-28" for e in panel["price_events"])
     assert "2026-01" in panel["months"]
+
+
+def test_headline_windows_exclude_transition_jan():
+    from nyc_atlas.bike_price_usage import headline_summary
+    yoy = [
+        {"month": "2025-09", "member_ebike_share_delta_pp": 0.04, "rides_per_day_pct_change": 0.05},
+        {"month": "2025-10", "member_ebike_share_delta_pp": 0.04, "rides_per_day_pct_change": -0.08},
+        {"month": "2025-11", "member_ebike_share_delta_pp": 0.04, "rides_per_day_pct_change": -0.08},
+        {"month": "2025-12", "member_ebike_share_delta_pp": 0.03, "rides_per_day_pct_change": -0.10},
+        {"month": "2026-01", "member_ebike_share_delta_pp": 0.02, "rides_per_day_pct_change": -0.15},
+        {"month": "2026-02", "member_ebike_share_delta_pp": 0.03, "rides_per_day_pct_change": -0.40},
+        {"month": "2026-03", "member_ebike_share_delta_pp": 0.02, "rides_per_day_pct_change": -0.07},
+        {"month": "2026-04", "member_ebike_share_delta_pp": 0.03, "rides_per_day_pct_change": 0.04},
+    ]
+    h = headline_summary(yoy)
+    assert h["pre_event_baseline_sep_dec"]["months"] == ["2025-09", "2025-10", "2025-11", "2025-12"]
+    assert h["pre_event_baseline_sep_dec"]["member_ebike_share_delta_pp_avg"] == 0.0375
+    assert h["post_event_headline_feb_apr"]["months"] == ["2026-02", "2026-03", "2026-04"]
+    assert "2026-01" not in h["post_event_headline_feb_apr"]["months"]
+    assert h["transition_month_jan_2026"]["member_ebike_share_delta_pp"] == 0.02
+
+
+def test_completeness_flags_group_sum_mismatch():
+    bad = _agg("2026-01", 70, 30, 10, 5)
+    bad["total_rides_unused"] = 0
+    panel = build_panel([bad])
+    c = panel["completeness"]["2026-01"]
+    assert c["group_sum_equals_total"] is True
+    assert c["rows_skipped_pct_of_rows"] == 0.0

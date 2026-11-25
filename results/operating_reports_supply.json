@@ -1,0 +1,122 @@
+{
+ "source_page": "https://citibikenyc.com/system-data/operating-reports",
+ "pulled": "2026-11-25 ~14:27 EST",
+ "reports": {
+  "2024-09": {
+   "url": "https://mot-marketing-whitelabel-prod.s3.amazonaws.com/nyc/September-2024-Citi-Bike-Monthly-Report.pdf",
+   "rides_per_day_official": "166,049.0",
+   "annual_membership_total": "127,973",
+   "active_stations_end": "2,217",
+   "avg_fleet": "36,882",
+   "official_trips_total": "4,981,471"
+  },
+  "2024-10": {
+   "url": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/October-2024-Citi-Bike-Monthly-Report.pdf",
+   "rides_per_day_official": "165,610.0",
+   "annual_membership_total": "128,722",
+   "active_stations_end": "2,216",
+   "avg_fleet": "36,641",
+   "official_trips_total": "5,133,908"
+  },
+  "2024-11": {
+   "url": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/November-2024-Citi-Bike-Monthly-Report.pdf",
+   "rides_per_day_official": "123,237.0",
+   "annual_membership_total": "128,781",
+   "active_stations_end": "2,216",
+   "avg_fleet": "36,328",
+   "official_trips_total": "3,697,104"
+  },
+  "2024-12": {
+   "url": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/December-2024-Citi-Bike-Monthly-Report.pdf",
+   "rides_per_day_official": "74,329.0",
+   "annual_membership_total": "128,217",
+   "active_stations_end": "2,217",
+   "avg_fleet": "37,057",
+   "official_trips_total": "2,304,199"
+  },
+  "2025-01": {
+   "url": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/JAN-2025-Citi-Bike-Monthly-Report.pdf",
+   "rides_per_day_official": null,
+   "annual_membership_total": "127,979",
+   "active_stations_end": "2,693",
+   "avg_fleet": "35,781"
+  },
+  "2025-02": {
+   "url": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/February-2025-Citi-Bike-Monthly-Report.pdf",
+   "rides_per_day_official": null,
+   "annual_membership_total": "128,009",
+   "active_stations_end": "2,230",
+   "avg_fleet": "34,920"
+  },
+  "2025-03": {
+   "url": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/March-2025-Citi-Bike-Monthly-Report.pdf",
+   "rides_per_day_official": "104,557",
+   "annual_membership_total": "129,010",
+   "active_stations_end": "2,231",
+   "avg_fleet": "35,513"
+  },
+  "2025-04": {
+   "url": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/April-2025-Citi-Bike-Monthly-Report.pdf",
+   "rides_per_day_official": "126,886",
+   "annual_membership_total": "130,362",
+   "active_stations_end": "2,232",
+   "avg_fleet": "36,644"
+  },
+  "2025-09": {
+   "url": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/September-2025-Citi-Bike-Monthly-Report.pdf",
+   "rides_per_day_official": "180,108",
+   "annual_membership_total": "135,114",
+   "active_stations_end": "2,263",
+   "avg_fleet": "35,199"
+  },
+  "2025-10": {
+   "url": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/October-2025-Citi-Bike-Monthly-Report.pdf",
+   "rides_per_day_official": "156,018",
+   "annual_membership_total": "135,233",
+   "active_stations_end": "2,287",
+   "avg_fleet": "34,390"
+  },
+  "2025-11": {
+   "url": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/November-2025-Citi-Bike-Monthly-Report.pdf",
+   "rides_per_day_official": "116,427",
+   "annual_membership_total": "135,163",
+   "active_stations_end": "2,316",
+   "avg_fleet": "33,602"
+  },
+  "2025-12": {
+   "url": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/December-2025-Citi-Bike-Monthly-Report.pdf",
+   "rides_per_day_official": "69,040",
+   "annual_membership_total": "134,579",
+   "active_stations_end": "2,328",
+   "avg_fleet": "32,000"
+  },
+  "2026-01": {
+   "url": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/January-2026-Citi-Bike-Monthly-Report.pdf",
+   "rides_per_day_official": "59,882",
+   "annual_membership_total": "134,259",
+   "active_stations_end": "2,329",
+   "avg_fleet": "31,918"
+  },
+  "2026-02": {
+   "url": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/February-2026-Citi-Bike-Monthly-Report.pdf",
+   "rides_per_day_official": "46,130",
+   "annual_membership_total": "133,641",
+   "active_stations_end": "2,347",
+   "avg_fleet": "26,922"
+  },
+  "2026-03": {
+   "url": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/March-2026-Citi-Bike-Monthly-Report.pdf",
+   "rides_per_day_official": "97,040",
+   "annual_membership_total": "134,022",
+   "active_stations_end": "2,348",
+   "avg_fleet": "30,835"
+  },
+  "2026-04": {
+   "url": "https://mot-marketing-whitelabel-prod.s3.us-east-1.amazonaws.com/nyc/April-2026-Citi-Bike-Monthly-Report.pdf",
+   "rides_per_day_official": "131,421",
+   "annual_membership_total": "135,386",
+   "active_stations_end": "2,352",
+   "avg_fleet": "34,787"
+  }
+ }
+}

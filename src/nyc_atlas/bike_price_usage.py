@@ -112,8 +112,68 @@ def yoy_deltas(monthly: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     return out
 
 
-def build_panel(aggregates: list[dict[str, Any]]) -> dict[str, Any]:
+def _avg(values: list[float]) -> float | None:
+    vals = [v for v in values if v is not None]
+    return round(sum(vals) / len(vals), 6) if vals else None
+
+
+# Headline windows per design review: pre-event YoY baseline is Sep-Dec
+# (2024 -> 2025), post-event headline is Feb-Apr (2025 -> 2026). January
+# 2026 is a fractional-treatment transition month (per-min rates Jan 5,
+# annual fee Jan 28) and is EXCLUDED from both averages, reported alone.
+PRE_EVENT_YOY = ["2025-09", "2025-10", "2025-11", "2025-12"]
+POST_EVENT_YOY_HEADLINE = ["2026-02", "2026-03", "2026-04"]
+TRANSITION_MONTHS = ["2026-01"]
+
+
+def headline_summary(yoy: list[dict[str, Any]]) -> dict[str, Any]:
+    by_month = {d["month"]: d for d in yoy}
+
+    def window(months: list[str]) -> dict[str, Any]:
+        rows = [by_month[m] for m in months if m in by_month]
+        return {
+            "months": [r["month"] for r in rows],
+            "member_ebike_share_delta_pp_avg": _avg(
+                [r["member_ebike_share_delta_pp"] for r in rows]),
+            "rides_per_day_pct_change_avg": _avg(
+                [r["rides_per_day_pct_change"] for r in rows]),
+        }
+
+    transition = by_month.get("2026-01")
+    return {
+        "pre_event_baseline_sep_dec": window(PRE_EVENT_YOY),
+        "post_event_headline_feb_apr": window(POST_EVENT_YOY_HEADLINE),
+        "transition_month_jan_2026": {
+            "note": (
+                "Fractional treatment: new per-minute rates from Jan 5, "
+                "annual fee from Jan 28; excluded from headline averages."
+            ),
+            "member_ebike_share_delta_pp": (
+                transition["member_ebike_share_delta_pp"] if transition else None),
+            "rides_per_day_pct_change": (
+                transition["rides_per_day_pct_change"] if transition else None),
+        },
+    }
+
+
+def build_panel(
+    aggregates: list[dict[str, Any]],
+    weather: dict[str, Any] | None = None,
+    supply: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     monthly = {a["month"]: month_metrics(a) for a in aggregates}
+    yoy = yoy_deltas(monthly)
+    completeness = {
+        m["month"]: {
+            "group_sum_equals_total": (
+                sum(m["rides_by_group"].values()) == m["total_rides"]),
+            "rows_skipped_pct_of_rows": (
+                round(100 * (m["data_quality"]["rows_skipped"] or 0)
+                      / (m["total_rides"] + (m["data_quality"]["rows_skipped"] or 0)), 4)),
+            "schema_parts_ok": m["data_quality"]["schema_parts_ok"],
+        }
+        for m in monthly.values()
+    }
     return {
         "design": "docs/price-usage-design.md",
         "interpretation": (
@@ -121,14 +181,18 @@ def build_panel(aggregates: list[dict[str, Any]]) -> dict[str, Any]:
             "price events (treated baselines, not untreated controls); prices "
             "apply system-wide; ebike share shifts can reflect fleet mix and "
             "rider-base growth, not individual switching; member_casual is "
-            "ride-time status, not plan identity. Weather and supply "
-            "denominators are required before interpreting usage-level "
-            "changes (see design doc)."
+            "ride-time status, not plan identity. Weather (NOAA Central Park) "
+            "and supply (monthly operating reports) covariates are attached "
+            "per month and must be read alongside every usage-level change."
         ),
         "price_events": PRICE_EVENTS,
         "fractional_treatment_months": FRACTIONAL_TREATMENT_MONTHS,
         "months": monthly,
-        "yoy": yoy_deltas(monthly),
+        "yoy": yoy,
+        "headline": headline_summary(yoy),
+        "completeness": completeness,
+        "weather_central_park": weather,
+        "operating_report_supply": supply,
     }
 
 
@@ -137,7 +201,14 @@ def load_panel(results_dir: Path, months: list[str]) -> dict[str, Any]:
     for month in months:
         path = results_dir / f"tripdata_{month.replace('-', '')}_aggregate.json"
         aggregates.append(json.load(open(path)))
-    return build_panel(aggregates)
+    weather = supply = None
+    wpath = results_dir / "weather_central_park_monthly.json"
+    spath = results_dir / "operating_reports_supply.json"
+    if wpath.exists():
+        weather = json.load(open(wpath))
+    if spath.exists():
+        supply = json.load(open(spath))
+    return build_panel(aggregates, weather=weather, supply=supply)
 
 
 V1_MONTHS = [
