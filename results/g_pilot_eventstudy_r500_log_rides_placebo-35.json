@@ -1,0 +1,1212 @@
+{
+ "design": "per-cohort event-study DiD; controls=external+not-yet-treated; already-treated excluded; station+date FE; station-clustered SE (date-clustered sensitivity)",
+ "results": [
+  {
+   "cohort": 1,
+   "radius_m": 500,
+   "outcome": "log_rides",
+   "n_stations": 2070,
+   "n_treated": 34,
+   "n_obs": 371332,
+   "control_composition": {
+    "external": 1913,
+    "not_yet_treated": 123,
+    "already_treated_excluded": true,
+    "multi_phase_exposed_excluded": 5
+   },
+   "partial_exposure_days_excluded": [
+    "2024-05-24",
+    "2024-05-31"
+   ],
+   "trend_adjusted": false,
+   "placebo_shift_days": -35,
+   "closed_days": 6,
+   "coefficients": [
+    {
+     "term": "pre_-28",
+     "beta": -0.0,
+     "se_station_cluster": 0.0,
+     "se_date_cluster": 0.0
+    },
+    {
+     "term": "pre_-27",
+     "beta": 0.0,
+     "se_station_cluster": 0.0,
+     "se_date_cluster": 0.0
+    },
+    {
+     "term": "pre_-26",
+     "beta": 0.0,
+     "se_station_cluster": 0.0,
+     "se_date_cluster": 0.0
+    },
+    {
+     "term": "pre_-25",
+     "beta": 0.0,
+     "se_station_cluster": 0.0,
+     "se_date_cluster": 0.0
+    },
+    {
+     "term": "pre_-24",
+     "beta": 0.00591,
+     "se_station_cluster": 0.04243,
+     "se_date_cluster": 0.00071
+    },
+    {
+     "term": "pre_-23",
+     "beta": 0.01571,
+     "se_station_cluster": 0.04132,
+     "se_date_cluster": 0.00073
+    },
+    {
+     "term": "pre_-22",
+     "beta": -0.05252,
+     "se_station_cluster": 0.05321,
+     "se_date_cluster": 0.00074
+    },
+    {
+     "term": "pre_-21",
+     "beta": 0.11733,
+     "se_station_cluster": 0.14616,
+     "se_date_cluster": 0.00074
+    },
+    {
+     "term": "pre_-20",
+     "beta": 0.09829,
+     "se_station_cluster": 0.13925,
+     "se_date_cluster": 0.00074
+    },
+    {
+     "term": "pre_-19",
+     "beta": 0.01814,
+     "se_station_cluster": 0.0399,
+     "se_date_cluster": 0.00075
+    },
+    {
+     "term": "pre_-18",
+     "beta": -0.02294,
+     "se_station_cluster": 0.03988,
+     "se_date_cluster": 0.00075
+    },
+    {
+     "term": "pre_-17",
+     "beta": -0.08347,
+     "se_station_cluster": 0.04157,
+     "se_date_cluster": 0.00023
+    },
+    {
+     "term": "pre_-16",
+     "beta": -0.03314,
+     "se_station_cluster": 0.03182,
+     "se_date_cluster": 0.00022
+    },
+    {
+     "term": "pre_-15",
+     "beta": -0.00618,
+     "se_station_cluster": 0.03451,
+     "se_date_cluster": 0.00022
+    },
+    {
+     "term": "pre_-14",
+     "beta": 0.06311,
+     "se_station_cluster": 0.0586,
+     "se_date_cluster": 0.00022
+    },
+    {
+     "term": "pre_-13",
+     "beta": 0.00382,
+     "se_station_cluster": 0.05553,
+     "se_date_cluster": 0.00022
+    },
+    {
+     "term": "pre_-12",
+     "beta": -0.12146,
+     "se_station_cluster": 0.07835,
+     "se_date_cluster": 0.00022
+    },
+    {
+     "term": "pre_-11",
+     "beta": -0.10767,
+     "se_station_cluster": 0.04025,
+     "se_date_cluster": 0.00021
+    },
+    {
+     "term": "pre_-10",
+     "beta": -0.12955,
+     "se_station_cluster": 0.05148,
+     "se_date_cluster": 0.00021
+    },
+    {
+     "term": "pre_-9",
+     "beta": -0.04459,
+     "se_station_cluster": 0.04066,
+     "se_date_cluster": 0.00021
+    },
+    {
+     "term": "pre_-8",
+     "beta": -0.05135,
+     "se_station_cluster": 0.03576,
+     "se_date_cluster": 0.00021
+    },
+    {
+     "term": "pre_-7",
+     "beta": 0.04783,
+     "se_station_cluster": 0.05151,
+     "se_date_cluster": 0.00021
+    },
+    {
+     "term": "pre_-6",
+     "beta": 0.03198,
+     "se_station_cluster": 0.07062,
+     "se_date_cluster": 0.00021
+    },
+    {
+     "term": "pre_-5",
+     "beta": -0.09867,
+     "se_station_cluster": 0.03317,
+     "se_date_cluster": 0.00021
+    },
+    {
+     "term": "pre_-4",
+     "beta": -0.04891,
+     "se_station_cluster": 0.04327,
+     "se_date_cluster": 0.00024
+    },
+    {
+     "term": "pre_-3",
+     "beta": -0.15752,
+     "se_station_cluster": 0.10903,
+     "se_date_cluster": 0.00024
+    },
+    {
+     "term": "pre_-2",
+     "beta": -0.04735,
+     "se_station_cluster": 0.02793,
+     "se_date_cluster": 0.00024
+    },
+    {
+     "term": "closed_0",
+     "beta": -0.02263,
+     "se_station_cluster": 0.07356,
+     "se_date_cluster": 0.00025
+    },
+    {
+     "term": "closed_1",
+     "beta": -0.1067,
+     "se_station_cluster": 0.06444,
+     "se_date_cluster": 0.00025
+    },
+    {
+     "term": "closed_2",
+     "beta": -0.15017,
+     "se_station_cluster": 0.05927,
+     "se_date_cluster": 0.00025
+    },
+    {
+     "term": "closed_3",
+     "beta": -0.01327,
+     "se_station_cluster": 0.03211,
+     "se_date_cluster": 0.00025
+    },
+    {
+     "term": "closed_4",
+     "beta": -0.0389,
+     "se_station_cluster": 0.036,
+     "se_date_cluster": 0.00025
+    },
+    {
+     "term": "closed_5",
+     "beta": 0.03237,
+     "se_station_cluster": 0.03504,
+     "se_date_cluster": 0.00025
+    },
+    {
+     "term": "reopen_0",
+     "beta": 0.16088,
+     "se_station_cluster": 0.05953,
+     "se_date_cluster": 0.00025
+    },
+    {
+     "term": "reopen_1",
+     "beta": 0.15202,
+     "se_station_cluster": 0.05392,
+     "se_date_cluster": 0.00025
+    },
+    {
+     "term": "reopen_2",
+     "beta": -0.00169,
+     "se_station_cluster": 0.03891,
+     "se_date_cluster": 0.00025
+    },
+    {
+     "term": "reopen_3",
+     "beta": -0.02452,
+     "se_station_cluster": 0.0361,
+     "se_date_cluster": 0.00027
+    },
+    {
+     "term": "reopen_4",
+     "beta": -0.00286,
+     "se_station_cluster": 0.03331,
+     "se_date_cluster": 0.00027
+    },
+    {
+     "term": "reopen_5",
+     "beta": 0.00752,
+     "se_station_cluster": 0.03802,
+     "se_date_cluster": 0.00031
+    },
+    {
+     "term": "reopen_6",
+     "beta": 0.03457,
+     "se_station_cluster": 0.02429,
+     "se_date_cluster": 0.00035
+    },
+    {
+     "term": "reopen_7",
+     "beta": 0.2303,
+     "se_station_cluster": 0.04223,
+     "se_date_cluster": 0.0004
+    },
+    {
+     "term": "reopen_8",
+     "beta": 0.1666,
+     "se_station_cluster": 0.0588,
+     "se_date_cluster": 0.0004
+    },
+    {
+     "term": "reopen_9",
+     "beta": -0.02595,
+     "se_station_cluster": 0.02666,
+     "se_date_cluster": 0.00041
+    },
+    {
+     "term": "reopen_10",
+     "beta": 0.03296,
+     "se_station_cluster": 0.03194,
+     "se_date_cluster": 0.00043
+    },
+    {
+     "term": "reopen_11",
+     "beta": 0.02505,
+     "se_station_cluster": 0.03267,
+     "se_date_cluster": 0.00043
+    },
+    {
+     "term": "reopen_12",
+     "beta": 0.07032,
+     "se_station_cluster": 0.02978,
+     "se_date_cluster": 0.00044
+    },
+    {
+     "term": "reopen_13",
+     "beta": 0.00136,
+     "se_station_cluster": 0.02555,
+     "se_date_cluster": 0.00044
+    },
+    {
+     "term": "reopen_14+",
+     "beta": 0.07595,
+     "se_station_cluster": 0.05543,
+     "se_date_cluster": 0.01298
+    }
+   ],
+   "pretrend_max_abs_t_last10": 2.974
+  },
+  {
+   "cohort": 2,
+   "radius_m": 500,
+   "outcome": "log_rides",
+   "n_stations": 2036,
+   "n_treated": 32,
+   "n_obs": 363088,
+   "control_composition": {
+    "external": 1913,
+    "not_yet_treated": 91,
+    "already_treated_excluded": true,
+    "multi_phase_exposed_excluded": 5
+   },
+   "partial_exposure_days_excluded": [
+    "2024-05-31",
+    "2024-07-07",
+    "2024-07-08"
+   ],
+   "trend_adjusted": false,
+   "placebo_shift_days": -35,
+   "closed_days": 36,
+   "coefficients": [
+    {
+     "term": "pre_-28",
+     "beta": 0.36841,
+     "se_station_cluster": 0.04154,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-27",
+     "beta": 0.3084,
+     "se_station_cluster": 0.04459,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-26",
+     "beta": -0.05087,
+     "se_station_cluster": 0.03912,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-25",
+     "beta": -0.03626,
+     "se_station_cluster": 0.04461,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-24",
+     "beta": 0.01154,
+     "se_station_cluster": 0.03365,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-23",
+     "beta": 0.0091,
+     "se_station_cluster": 0.04965,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-22",
+     "beta": 0.05269,
+     "se_station_cluster": 0.04007,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-21",
+     "beta": 0.16499,
+     "se_station_cluster": 0.05305,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-20",
+     "beta": 0.11598,
+     "se_station_cluster": 0.05227,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-19",
+     "beta": -0.15428,
+     "se_station_cluster": 0.06938,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-18",
+     "beta": -0.15723,
+     "se_station_cluster": 0.05894,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-17",
+     "beta": -0.12404,
+     "se_station_cluster": 0.06823,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-16",
+     "beta": -0.0199,
+     "se_station_cluster": 0.05802,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-15",
+     "beta": 0.00912,
+     "se_station_cluster": 0.04669,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-14",
+     "beta": 0.10487,
+     "se_station_cluster": 0.06069,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-13",
+     "beta": 0.24882,
+     "se_station_cluster": 0.055,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-12",
+     "beta": -0.12507,
+     "se_station_cluster": 0.04312,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-11",
+     "beta": -0.00693,
+     "se_station_cluster": 0.04014,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-10",
+     "beta": 0.00519,
+     "se_station_cluster": 0.05208,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-9",
+     "beta": -0.00773,
+     "se_station_cluster": 0.0529,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-8",
+     "beta": 0.04525,
+     "se_station_cluster": 0.05167,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-7",
+     "beta": 0.02461,
+     "se_station_cluster": 0.09953,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-6",
+     "beta": 0.14949,
+     "se_station_cluster": 0.05481,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-5",
+     "beta": 0.09306,
+     "se_station_cluster": 0.05667,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-4",
+     "beta": -0.06065,
+     "se_station_cluster": 0.05978,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-3",
+     "beta": -0.04903,
+     "se_station_cluster": 0.04494,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "pre_-2",
+     "beta": 0.041,
+     "se_station_cluster": 0.04522,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "closed_0",
+     "beta": 0.35638,
+     "se_station_cluster": 0.07276,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "closed_1",
+     "beta": 0.33946,
+     "se_station_cluster": 0.07641,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "closed_2",
+     "beta": -0.05718,
+     "se_station_cluster": 0.05199,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "closed_3",
+     "beta": -0.14115,
+     "se_station_cluster": 0.13812,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "closed_4",
+     "beta": -0.01128,
+     "se_station_cluster": 0.04821,
+     "se_date_cluster": 0.01232
+    },
+    {
+     "term": "closed_5",
+     "beta": -0.06,
+     "se_station_cluster": 0.13096,
+     "se_date_cluster": 0.01233
+    },
+    {
+     "term": "closed_6",
+     "beta": -0.05377,
+     "se_station_cluster": 0.14066,
+     "se_date_cluster": 0.01233
+    },
+    {
+     "term": "closed_7",
+     "beta": 0.27169,
+     "se_station_cluster": 0.07971,
+     "se_date_cluster": 0.01233
+    },
+    {
+     "term": "closed_8",
+     "beta": 0.34252,
+     "se_station_cluster": 0.0539,
+     "se_date_cluster": 0.01233
+    },
+    {
+     "term": "closed_9",
+     "beta": 0.01349,
+     "se_station_cluster": 0.05664,
+     "se_date_cluster": 0.01233
+    },
+    {
+     "term": "closed_10",
+     "beta": -0.00392,
+     "se_station_cluster": 0.05869,
+     "se_date_cluster": 0.01233
+    },
+    {
+     "term": "closed_11",
+     "beta": -0.03905,
+     "se_station_cluster": 0.05592,
+     "se_date_cluster": 0.01235
+    },
+    {
+     "term": "closed_12",
+     "beta": -0.0841,
+     "se_station_cluster": 0.04806,
+     "se_date_cluster": 0.01235
+    },
+    {
+     "term": "closed_13",
+     "beta": 0.03391,
+     "se_station_cluster": 0.04713,
+     "se_date_cluster": 0.01235
+    },
+    {
+     "term": "closed_14",
+     "beta": 0.2294,
+     "se_station_cluster": 0.08003,
+     "se_date_cluster": 0.01235
+    },
+    {
+     "term": "closed_15",
+     "beta": 0.26474,
+     "se_station_cluster": 0.05365,
+     "se_date_cluster": 0.01235
+    },
+    {
+     "term": "closed_16",
+     "beta": -0.02209,
+     "se_station_cluster": 0.05624,
+     "se_date_cluster": 0.01235
+    },
+    {
+     "term": "closed_17",
+     "beta": -0.08367,
+     "se_station_cluster": 0.03703,
+     "se_date_cluster": 0.01235
+    },
+    {
+     "term": "closed_18",
+     "beta": 0.03863,
+     "se_station_cluster": 0.07963,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "closed_19",
+     "beta": -0.08017,
+     "se_station_cluster": 0.06685,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "closed_20",
+     "beta": -0.04592,
+     "se_station_cluster": 0.04915,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "closed_21",
+     "beta": 0.0803,
+     "se_station_cluster": 0.09386,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "closed_22",
+     "beta": 0.13857,
+     "se_station_cluster": 0.06286,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "closed_23",
+     "beta": -0.15651,
+     "se_station_cluster": 0.07666,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "closed_24",
+     "beta": -0.15348,
+     "se_station_cluster": 0.12526,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "closed_25",
+     "beta": -0.20611,
+     "se_station_cluster": 0.1266,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "closed_26",
+     "beta": -0.20815,
+     "se_station_cluster": 0.14183,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "closed_27",
+     "beta": -0.20593,
+     "se_station_cluster": 0.20088,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "closed_28",
+     "beta": -0.06171,
+     "se_station_cluster": 0.20515,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "closed_29",
+     "beta": -0.29663,
+     "se_station_cluster": 0.29209,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "closed_30",
+     "beta": -0.29938,
+     "se_station_cluster": 0.19148,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "closed_31",
+     "beta": -0.2596,
+     "se_station_cluster": 0.19494,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "closed_32",
+     "beta": -0.27124,
+     "se_station_cluster": 0.19777,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "closed_33",
+     "beta": -0.14902,
+     "se_station_cluster": 0.19275,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "closed_34",
+     "beta": -0.32642,
+     "se_station_cluster": 0.18508,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "closed_35",
+     "beta": -0.11688,
+     "se_station_cluster": 0.19355,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "reopen_0",
+     "beta": -0.16644,
+     "se_station_cluster": 0.1957,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "reopen_1",
+     "beta": -0.14152,
+     "se_station_cluster": 0.20109,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "reopen_2",
+     "beta": -0.14978,
+     "se_station_cluster": 0.20218,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "reopen_3",
+     "beta": -0.17475,
+     "se_station_cluster": 0.24835,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "reopen_4",
+     "beta": -0.10291,
+     "se_station_cluster": 0.25544,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "reopen_5",
+     "beta": -0.18432,
+     "se_station_cluster": 0.2764,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "reopen_6",
+     "beta": -0.34562,
+     "se_station_cluster": 0.24068,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "reopen_7",
+     "beta": -0.32053,
+     "se_station_cluster": 0.24638,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "reopen_8",
+     "beta": -0.23655,
+     "se_station_cluster": 0.24378,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "reopen_9",
+     "beta": -0.3387,
+     "se_station_cluster": 0.24605,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "reopen_10",
+     "beta": -0.24948,
+     "se_station_cluster": 0.25213,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "reopen_11",
+     "beta": -0.19001,
+     "se_station_cluster": 0.25394,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "reopen_12",
+     "beta": -0.21466,
+     "se_station_cluster": 0.24606,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "reopen_13",
+     "beta": -0.33152,
+     "se_station_cluster": 0.23753,
+     "se_date_cluster": 0.01246
+    },
+    {
+     "term": "reopen_14+",
+     "beta": -0.03623,
+     "se_station_cluster": 0.08634,
+     "se_date_cluster": 0.02393
+    }
+   ],
+   "pretrend_max_abs_t_last10": 2.727
+  },
+  {
+   "cohort": 3,
+   "radius_m": 500,
+   "outcome": "log_rides",
+   "n_stations": 2004,
+   "n_treated": 91,
+   "n_obs": 359304,
+   "control_composition": {
+    "external": 1913,
+    "not_yet_treated": 0,
+    "already_treated_excluded": true,
+    "multi_phase_exposed_excluded": 5
+   },
+   "partial_exposure_days_excluded": [
+    "2024-07-08",
+    "2024-07-30"
+   ],
+   "trend_adjusted": false,
+   "placebo_shift_days": -35,
+   "closed_days": 21,
+   "coefficients": [
+    {
+     "term": "pre_-28",
+     "beta": -0.03532,
+     "se_station_cluster": 0.06309,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-27",
+     "beta": -0.02273,
+     "se_station_cluster": 0.06265,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-26",
+     "beta": -0.06566,
+     "se_station_cluster": 0.06217,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-25",
+     "beta": -0.04,
+     "se_station_cluster": 0.06306,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-24",
+     "beta": 0.00679,
+     "se_station_cluster": 0.06463,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-23",
+     "beta": -0.03087,
+     "se_station_cluster": 0.06365,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-22",
+     "beta": -0.06598,
+     "se_station_cluster": 0.06018,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-21",
+     "beta": 0.01562,
+     "se_station_cluster": 0.05791,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-20",
+     "beta": 0.12906,
+     "se_station_cluster": 0.0641,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-19",
+     "beta": 0.02815,
+     "se_station_cluster": 0.06247,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-18",
+     "beta": 0.03738,
+     "se_station_cluster": 0.06667,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-17",
+     "beta": 0.09593,
+     "se_station_cluster": 0.06529,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-16",
+     "beta": 0.07694,
+     "se_station_cluster": 0.06438,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-15",
+     "beta": -0.00041,
+     "se_station_cluster": 0.06158,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-14",
+     "beta": 0.00843,
+     "se_station_cluster": 0.06556,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-13",
+     "beta": 0.03123,
+     "se_station_cluster": 0.06382,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-12",
+     "beta": -0.00026,
+     "se_station_cluster": 0.06188,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-11",
+     "beta": 0.01263,
+     "se_station_cluster": 0.06431,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-10",
+     "beta": 0.09631,
+     "se_station_cluster": 0.06798,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-9",
+     "beta": 0.11617,
+     "se_station_cluster": 0.14727,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-8",
+     "beta": -0.03668,
+     "se_station_cluster": 0.06366,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-7",
+     "beta": -0.02386,
+     "se_station_cluster": 0.06409,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-6",
+     "beta": -0.09334,
+     "se_station_cluster": 0.06656,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-5",
+     "beta": -0.11595,
+     "se_station_cluster": 0.06548,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-4",
+     "beta": -0.17524,
+     "se_station_cluster": 0.06224,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-3",
+     "beta": -0.06251,
+     "se_station_cluster": 0.06514,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "pre_-2",
+     "beta": 0.00198,
+     "se_station_cluster": 0.06259,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_0",
+     "beta": -0.03818,
+     "se_station_cluster": 0.06362,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_1",
+     "beta": -0.0249,
+     "se_station_cluster": 0.06484,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_2",
+     "beta": -0.0163,
+     "se_station_cluster": 0.06368,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_3",
+     "beta": 0.02251,
+     "se_station_cluster": 0.06412,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_4",
+     "beta": 0.08044,
+     "se_station_cluster": 0.06458,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_5",
+     "beta": 0.06999,
+     "se_station_cluster": 0.06777,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_6",
+     "beta": -0.03891,
+     "se_station_cluster": 0.06402,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_7",
+     "beta": -0.003,
+     "se_station_cluster": 0.06572,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_8",
+     "beta": 0.01464,
+     "se_station_cluster": 0.06349,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_9",
+     "beta": -0.0129,
+     "se_station_cluster": 0.06451,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_10",
+     "beta": 0.0009,
+     "se_station_cluster": 0.06644,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_11",
+     "beta": 0.01876,
+     "se_station_cluster": 0.06632,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_12",
+     "beta": 0.02625,
+     "se_station_cluster": 0.06847,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_13",
+     "beta": -0.05746,
+     "se_station_cluster": 0.06271,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_14",
+     "beta": -0.03249,
+     "se_station_cluster": 0.06459,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_15",
+     "beta": -0.02912,
+     "se_station_cluster": 0.06643,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_16",
+     "beta": -0.01873,
+     "se_station_cluster": 0.06672,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_17",
+     "beta": 0.00557,
+     "se_station_cluster": 0.06618,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_18",
+     "beta": 0.02009,
+     "se_station_cluster": 0.06907,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_19",
+     "beta": 0.04202,
+     "se_station_cluster": 0.06663,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "closed_20",
+     "beta": -0.03384,
+     "se_station_cluster": 0.0636,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "reopen_0",
+     "beta": -0.472,
+     "se_station_cluster": 0.20048,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "reopen_1",
+     "beta": -0.04282,
+     "se_station_cluster": 0.06736,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "reopen_2",
+     "beta": -0.05666,
+     "se_station_cluster": 0.0665,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "reopen_3",
+     "beta": -0.04177,
+     "se_station_cluster": 0.07003,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "reopen_4",
+     "beta": 0.00618,
+     "se_station_cluster": 0.06472,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "reopen_5",
+     "beta": -0.07928,
+     "se_station_cluster": 0.06267,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "reopen_6",
+     "beta": -0.10526,
+     "se_station_cluster": 0.0596,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "reopen_7",
+     "beta": 0.00708,
+     "se_station_cluster": 0.06377,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "reopen_8",
+     "beta": -0.02649,
+     "se_station_cluster": 0.06035,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "reopen_9",
+     "beta": 0.01424,
+     "se_station_cluster": 0.06402,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "reopen_10",
+     "beta": 0.07379,
+     "se_station_cluster": 0.06966,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "reopen_11",
+     "beta": 0.07133,
+     "se_station_cluster": 0.06781,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "reopen_12",
+     "beta": 0.03608,
+     "se_station_cluster": 0.06509,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "reopen_13",
+     "beta": 0.01194,
+     "se_station_cluster": 0.0653,
+     "se_date_cluster": 0.01118
+    },
+    {
+     "term": "reopen_14+",
+     "beta": 0.02548,
+     "se_station_cluster": 0.06677,
+     "se_date_cluster": 0.01475
+    }
+   ],
+   "pretrend_max_abs_t_last10": 2.816
+  }
+ ]
+}
