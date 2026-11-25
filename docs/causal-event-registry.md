@@ -390,15 +390,21 @@ change.
   r500 (5 stations): closure -0.534 (SE 0.191), CI95 [-0.908, -0.161];
   pretrend -0.033 (SE 0.066) - clean. Direction: demand loss at terminal
   stations without PATH arrivals, consistent with fewer inbound commuters.
-  DOCK/BIKE SUPPLY DURING CLOSURE VERIFIED 2026-11-25 from the Kaggle
-  citi_bike_stations_2025.parquet GBFS archive (downloaded same route as
-  2024/2026; 593.5M rows, full 2025): both terminal stations polled
-  continuously all 25 closure days (18,150 polls each, zero gaps >10min),
-  is_installed=1.0 throughout; Hudson St is_renting 100% of polls, avg 10.4
-  bikes available (0.7% of polls empty), avg 12.1 docks free; River St
-  is_renting 96.3% of polls, avg 12.1 bikes (7.3% of polls empty), avg 22.7
-  docks free. Stations stayed open and stocked; the ridership drop is not a
-  station-offline or station-empty artifact. FEW-TREATED INFERENCE
+  DOCK/BIKE SUPPLY DURING CLOSURE - GENERALLY AVAILABLE, NOT PROVEN
+  UNCONSTRAINED (results/hoboken_terminal_supply_windows.json, from Kaggle
+  citi_bike_stations_2025.parquet, 593.5M rows, Jan 1 - Dec 31 2025 span):
+  both terminal stations polled continuously all 25 closure days (18,150
+  polls each, zero closure-window gaps >10min; full-2025 QC: Hudson 20
+  gaps >10min max 3h, River none). Hudson: installed/renting/returning
+  1.0 in all windows; avg bikes 13.2 pre / 10.4 closure / 10.6 post;
+  empty-poll share 8.9% / 0.7% / 24.3%; dock-full share 16.4% / 3.3% /
+  13.4%. River: renting 100% / 96.3% / 99.9%; avg bikes 14.9 / 12.1 /
+  13.2; empty share 19.5% / 7.3% / 24.7% (closure worst hour 19:00 at
+  17.7%); dock-full 27.2% / 27.6% / 28.9%. Bikes and docks were if
+  anything MORE available during closure than pre/post (lower demand),
+  but River St shows short not-renting periods and evening empty spikes,
+  so supply constraint is not fully excluded and the confound is NOT
+  claimed removed. FEW-TREATED INFERENCE
   (results/path_hoboken_2025_inference_r250.json): 400 empirical placebo
   reassignments of treated status to random eligible JC station pairs;
   none reached the actual -1.029 (null mean +0.034, sd 0.107, range
@@ -411,8 +417,9 @@ change.
   not hold exactly at this precision (the closure drop to 0.38-0.51 is
   ~5-10x the wobble); the Wald test itself is fragile with 2 treated
   clusters. Labels: exploratory, tiny treated cohort (2-5 stations),
-  official-window corroborated, supply-side confound checked, promising
-  association with strong localization evidence - NOT a causal finding.
+  official-window corroborated, supply checked (generally available, not
+  proven unconstrained), promising association with strong localization
+  evidence - NOT a causal finding.
 - A50 (Q-WEATHER) Feb 2026 blizzard - EXECUTED-DESCRIPTIVE 2026-11-25
   (results/blizzard_2026_descriptive.json). Official dating corroborated
   BEFORE execution: nyc.gov state-of-emergency release dated 2026-02-22
@@ -430,6 +437,38 @@ NOT added after review: cancelled-Dec-2026 closure (already adjudicated
 non-counted: placebo, not a treatment; also future-window time-blocked);
 station-opening cohort (would double-count E3's blocked install dating;
 first_active is first observed ride, not a verified install date).
+
+### Ledger status matrix (2026-11-25 17:20; counts are REGISTRY ENTRIES, model runs counted separately)
+
+- EXECUTED - 16 entries: E1 phases P1/P2/P3 (3, TESTED-REJECTED,
+  comparison invalid); A22+A23 (run 3, results/g_weekend_clintonhill_febmar2025_did.json);
+  A24 (run 7, results/g_weekend_north_jun2025_partial_did.json); A25-A28
+  (run 1, results/g_weekend_north_julaug2025_did.json); A29 (run 2,
+  results/g_weekend_north_oct2025_did.json); A30+A31 (run 4,
+  results/g_weekend_north_dec2025_did.json); A48 (run 5,
+  results/congestion_pause_2024_did.json, pretrend diagnostic FAILED);
+  A49 (run 6, results/path_hoboken_2025_did_r250.json + _r500.json +
+  path_hoboken_2025_inference_r250.json); A50 (descriptive,
+  results/blizzard_2026_descriptive.json). 7 model runs + 1 descriptive +
+  the E1 pilot runs.
+- RESEARCHED-REJECTED - 5 entries: A4, A8, A10, A11, A12 (official MTA
+  ridership shows all G-only stations open at normal levels those weekends;
+  rejection scoped to G-only-station exposure - southern F-shared-segment
+  exposure is invisible to this method). Proof: detector output
+  results/g_closure_detection.json + ridership audit notes in Batch 1.
+- BLOCKED - 3 entries: A18, A19 (202611 tripdata not published, NoSuchKey;
+  no alternative historical source - Kaggle GBFS archive ends 2026-09-27);
+  E3 (per-station install dating unavailable; first_active is first
+  observed ride, not install date).
+- QUEUED, FEASIBLE, UNEXECUTED - 26 entries: A1 (2026-04-17 weekend,
+  CANDIDATE-OFFICIAL); A2, A3, A5, A6, A7, A9 (2026 weekends,
+  CANDIDATE-PROXY, tripdata months held); A20, A21 (2024 weekends),
+  A32-A34 (2026-01 south), A35-A39 (2026-02/03 north), A40, A41 (2026-08
+  north) - all CANDIDATE-PROXY with tripdata held; A13-A17 (5 Citi Bike
+  price dates, differential-exposure designs only); E2 (congestion pricing
+  launch); E5 (subway fare hike, weak standalone).
+- Total: 16 + 5 + 3 + 26 = 50. "50/50" means researched/adjudicated, NOT
+  executed; 26 feasible executions remain and are the active queue.
 
 ### Remaining research queues (reference; 50/50 reached)
 

@@ -1,0 +1,325 @@
+{
+ "stations": {
+  "Hudson St": {
+   "pre": {
+    "polls": 21601,
+    "installed": 1.0,
+    "renting": 1.0,
+    "accepting_returns": 1.0,
+    "bikes_avg": 13.2,
+    "empty_share": 0.0893,
+    "docks_avg": 8.84,
+    "full_share": 0.1644
+   },
+   "closure": {
+    "polls": 18150,
+    "installed": 1.0,
+    "renting": 1.0,
+    "accepting_returns": 1.0,
+    "bikes_avg": 10.37,
+    "empty_share": 0.0068,
+    "docks_avg": 12.12,
+    "full_share": 0.0325
+   },
+   "post": {
+    "polls": 24990,
+    "installed": 1.0,
+    "renting": 1.0,
+    "accepting_returns": 1.0,
+    "bikes_avg": 10.56,
+    "empty_share": 0.2434,
+    "docks_avg": 11.62,
+    "full_share": 0.1339
+   }
+  },
+  "River St": {
+   "pre": {
+    "polls": 21601,
+    "installed": 1.0,
+    "renting": 1.0,
+    "accepting_returns": 1.0,
+    "bikes_avg": 14.94,
+    "empty_share": 0.195,
+    "docks_avg": 20.99,
+    "full_share": 0.2715
+   },
+   "closure": {
+    "polls": 18150,
+    "installed": 1.0,
+    "renting": 0.9634,
+    "accepting_returns": 0.9634,
+    "bikes_avg": 12.08,
+    "empty_share": 0.0733,
+    "docks_avg": 22.68,
+    "full_share": 0.276
+   },
+   "post": {
+    "polls": 24990,
+    "installed": 1.0,
+    "renting": 0.9993,
+    "accepting_returns": 0.9993,
+    "bikes_avg": 13.19,
+    "empty_share": 0.2471,
+    "docks_avg": 22.79,
+    "full_share": 0.2893
+   }
+  }
+ },
+ "hourly_empty": {
+  "Hudson St": [
+   {
+    "hour": 0,
+    "polls": 750,
+    "empty_share": 0.036
+   },
+   {
+    "hour": 1,
+    "polls": 750,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 2,
+    "polls": 750,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 3,
+    "polls": 750,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 4,
+    "polls": 750,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 5,
+    "polls": 780,
+    "empty_share": 0.0333
+   },
+   {
+    "hour": 6,
+    "polls": 780,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 7,
+    "polls": 780,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 8,
+    "polls": 780,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 9,
+    "polls": 780,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 10,
+    "polls": 750,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 11,
+    "polls": 750,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 12,
+    "polls": 750,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 13,
+    "polls": 750,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 14,
+    "polls": 750,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 15,
+    "polls": 750,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 16,
+    "polls": 750,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 17,
+    "polls": 750,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 18,
+    "polls": 750,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 19,
+    "polls": 750,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 20,
+    "polls": 750,
+    "empty_share": 0.0
+   },
+   {
+    "hour": 21,
+    "polls": 750,
+    "empty_share": 0.0133
+   },
+   {
+    "hour": 22,
+    "polls": 750,
+    "empty_share": 0.04
+   },
+   {
+    "hour": 23,
+    "polls": 750,
+    "empty_share": 0.04
+   }
+  ],
+  "River St": [
+   {
+    "hour": 0,
+    "polls": 750,
+    "empty_share": 0.08
+   },
+   {
+    "hour": 1,
+    "polls": 750,
+    "empty_share": 0.08
+   },
+   {
+    "hour": 2,
+    "polls": 750,
+    "empty_share": 0.08
+   },
+   {
+    "hour": 3,
+    "polls": 750,
+    "empty_share": 0.08
+   },
+   {
+    "hour": 4,
+    "polls": 750,
+    "empty_share": 0.08
+   },
+   {
+    "hour": 5,
+    "polls": 780,
+    "empty_share": 0.0667
+   },
+   {
+    "hour": 6,
+    "polls": 780,
+    "empty_share": 0.0385
+   },
+   {
+    "hour": 7,
+    "polls": 780,
+    "empty_share": 0.0385
+   },
+   {
+    "hour": 8,
+    "polls": 780,
+    "empty_share": 0.0385
+   },
+   {
+    "hour": 9,
+    "polls": 780,
+    "empty_share": 0.0385
+   },
+   {
+    "hour": 10,
+    "polls": 750,
+    "empty_share": 0.04
+   },
+   {
+    "hour": 11,
+    "polls": 750,
+    "empty_share": 0.04
+   },
+   {
+    "hour": 12,
+    "polls": 750,
+    "empty_share": 0.04
+   },
+   {
+    "hour": 13,
+    "polls": 750,
+    "empty_share": 0.0293
+   },
+   {
+    "hour": 14,
+    "polls": 750,
+    "empty_share": 0.04
+   },
+   {
+    "hour": 15,
+    "polls": 750,
+    "empty_share": 0.052
+   },
+   {
+    "hour": 16,
+    "polls": 750,
+    "empty_share": 0.0693
+   },
+   {
+    "hour": 17,
+    "polls": 750,
+    "empty_share": 0.072
+   },
+   {
+    "hour": 18,
+    "polls": 750,
+    "empty_share": 0.0933
+   },
+   {
+    "hour": 19,
+    "polls": 750,
+    "empty_share": 0.1773
+   },
+   {
+    "hour": 20,
+    "polls": 750,
+    "empty_share": 0.128
+   },
+   {
+    "hour": 21,
+    "polls": 750,
+    "empty_share": 0.1493
+   },
+   {
+    "hour": 22,
+    "polls": 750,
+    "empty_share": 0.1307
+   },
+   {
+    "hour": 23,
+    "polls": 750,
+    "empty_share": 0.084
+   }
+  ]
+ },
+ "gaps": {
+  "Hudson St": {
+   "gaps_over_10m_2025": 20,
+   "max_gap_h_2025": 3.0
+  },
+  "River St": {
+   "gaps_over_10m_2025": 0,
+   "max_gap_h_2025": null
+  }
+ },
+ "conclusion": "Terminal stations generally available during closure: installed and renting in nearly all polls, bikes and docks typically available. River St not renting in ~3.7% of closure polls and empty in ~7.3%; supply constraint not fully excluded - do not claim confound removed."
+}
