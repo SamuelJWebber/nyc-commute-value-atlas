@@ -46,6 +46,7 @@
       "total_minutes": 13148283.4,
       "member_cost_total": 189163.35,
       "casual_cost_total": 6218935.1,
+      "own_plan_le_subway": 1140346,
       "member_cost_buckets": {
         "0": 1132115,
         "0-2": 6267,
@@ -59,13 +60,15 @@
         "10+": 19313
       },
       "member_cost_mean": 0.1651,
-      "casual_cost_mean": 5.4266
+      "casual_cost_mean": 5.4266,
+      "own_plan_le_subway_share": 0.9951
     },
     "member|electric_bike": {
       "rides": 3034683,
       "total_minutes": 35215441.5,
       "member_cost_total": 9318537.54,
       "casual_cost_total": 30193896.34,
+      "own_plan_le_subway": 1844177,
       "member_cost_buckets": {
         "0-2": 1125955,
         "5-10": 482483,
@@ -77,13 +80,15 @@
         "10+": 1056655
       },
       "member_cost_mean": 3.0707,
-      "casual_cost_mean": 9.9496
+      "casual_cost_mean": 9.9496,
+      "own_plan_le_subway_share": 0.6077
     },
     "casual|electric_bike": {
       "rides": 707821,
       "total_minutes": 11974215.0,
       "member_cost_total": 3073911.39,
       "casual_cost_total": 8584429.73,
+      "own_plan_le_subway": 0,
       "member_cost_buckets": {
         "2-5": 329170,
         "10+": 39247,
@@ -95,13 +100,15 @@
         "5-10": 359255
       },
       "member_cost_mean": 4.3428,
-      "casual_cost_mean": 12.128
+      "casual_cost_mean": 12.128,
+      "own_plan_le_subway_share": 0.0
     },
     "casual|classic_bike": {
       "rides": 198933,
       "total_minutes": 4379789.0,
       "member_cost_total": 203669.64,
       "casual_cost_total": 1438404.3,
+      "own_plan_le_subway": 0,
       "member_cost_buckets": {
         "0": 185589,
         "10+": 3222,
@@ -115,7 +122,8 @@
         "5-10": 18721
       },
       "member_cost_mean": 1.0238,
-      "casual_cost_mean": 7.2306
+      "casual_cost_mean": 7.2306,
+      "own_plan_le_subway_share": 0.0
     }
   },
   "neighborhoods": {
@@ -126,11 +134,13 @@
       "casual_cost_total": 28082765.13,
       "ebike_rides": 2257595,
       "casual_rides": 568732,
+      "own_plan_le_subway": 1801798,
       "own_plan_fees_mean": 3.876,
       "member_cost_mean": 2.4952,
       "casual_cost_mean": 9.1142,
       "ebike_share": 0.7327,
-      "casual_share": 0.1846
+      "casual_share": 0.1846,
+      "own_plan_le_subway_share": 0.5848
     },
     "Chelsea": {
       "rides": 317098,
@@ -139,11 +149,13 @@
       "casual_cost_total": 2731716.3,
       "ebike_rides": 219260,
       "casual_rides": 50370,
+      "own_plan_le_subway": 200589,
       "own_plan_fees_mean": 3.329,
       "member_cost_mean": 2.1851,
       "casual_cost_mean": 8.6147,
       "ebike_share": 0.6915,
-      "casual_share": 0.1588
+      "casual_share": 0.1588,
+      "own_plan_le_subway_share": 0.6326
     },
     "East Village": {
       "rides": 248857,
@@ -152,11 +164,13 @@
       "casual_cost_total": 2049991.71,
       "ebike_rides": 165037,
       "casual_rides": 37831,
+      "own_plan_le_subway": 163569,
       "own_plan_fees_mean": 3.0361,
       "member_cost_mean": 1.9871,
       "casual_cost_mean": 8.2376,
       "ebike_share": 0.6632,
-      "casual_share": 0.152
+      "casual_share": 0.152,
+      "own_plan_le_subway_share": 0.6573
     },
     "Upper West Side": {
       "rides": 230655,
@@ -165,11 +179,13 @@
       "casual_cost_total": 2191755.5,
       "ebike_rides": 176355,
       "casual_rides": 35633,
+      "own_plan_le_subway": 130835,
       "own_plan_fees_mean": 3.8931,
       "member_cost_mean": 2.652,
       "casual_cost_mean": 9.5023,
       "ebike_share": 0.7646,
-      "casual_share": 0.1545
+      "casual_share": 0.1545,
+      "own_plan_le_subway_share": 0.5672
     },
     "Williamsburg": {
       "rides": 220525,
@@ -178,11 +194,13 @@
       "casual_cost_total": 2023758.2,
       "ebike_rides": 171231,
       "casual_rides": 40531,
+      "own_plan_le_subway": 119286,
       "own_plan_fees_mean": 3.9113,
       "member_cost_mean": 2.6119,
       "casual_cost_mean": 9.177,
       "ebike_share": 0.7765,
-      "casual_share": 0.1838
+      "casual_share": 0.1838,
+      "own_plan_le_subway_share": 0.5409
     },
     "Upper East Side": {
       "rides": 197466,
@@ -191,11 +209,13 @@
       "casual_cost_total": 1916776.53,
       "ebike_rides": 152962,
       "casual_rides": 31214,
+      "own_plan_le_subway": 105501,
       "own_plan_fees_mean": 4.0397,
       "member_cost_mean": 2.7793,
       "casual_cost_mean": 9.7069,
       "ebike_share": 0.7746,
-      "casual_share": 0.1581
+      "casual_share": 0.1581,
+      "own_plan_le_subway_share": 0.5343
     },
     "Bushwick": {
       "rides": 94050,
@@ -204,11 +224,13 @@
       "casual_cost_total": 884000.72,
       "ebike_rides": 71774,
       "casual_rides": 21730,
+      "own_plan_le_subway": 48170,
       "own_plan_fees_mean": 4.3139,
       "member_cost_mean": 2.7282,
       "casual_cost_mean": 9.3993,
       "ebike_share": 0.7631,
-      "casual_share": 0.231
+      "casual_share": 0.231,
+      "own_plan_le_subway_share": 0.5122
     },
     "Park Slope": {
       "rides": 90588,
@@ -217,11 +239,13 @@
       "casual_cost_total": 803758.77,
       "ebike_rides": 68361,
       "casual_rides": 13682,
+      "own_plan_le_subway": 56612,
       "own_plan_fees_mean": 3.4789,
       "member_cost_mean": 2.4324,
       "casual_cost_mean": 8.8727,
       "ebike_share": 0.7546,
-      "casual_share": 0.151
+      "casual_share": 0.151,
+      "own_plan_le_subway_share": 0.6249
     },
     "Crown Heights": {
       "rides": 86259,
@@ -230,11 +254,13 @@
       "casual_cost_total": 780080.41,
       "ebike_rides": 65714,
       "casual_rides": 14445,
+      "own_plan_le_subway": 50064,
       "own_plan_fees_mean": 3.708,
       "member_cost_mean": 2.5634,
       "casual_cost_mean": 9.0435,
       "ebike_share": 0.7618,
-      "casual_share": 0.1675
+      "casual_share": 0.1675,
+      "own_plan_le_subway_share": 0.5804
     },
     "Fort Greene": {
       "rides": 82788,
@@ -243,11 +269,13 @@
       "casual_cost_total": 741730.81,
       "ebike_rides": 61901,
       "casual_rides": 14050,
+      "own_plan_le_subway": 48049,
       "own_plan_fees_mean": 3.681,
       "member_cost_mean": 2.5052,
       "casual_cost_mean": 8.9594,
       "ebike_share": 0.7477,
-      "casual_share": 0.1697
+      "casual_share": 0.1697,
+      "own_plan_le_subway_share": 0.5804
     },
     "Astoria": {
       "rides": 82110,
@@ -256,11 +284,13 @@
       "casual_cost_total": 689768.33,
       "ebike_rides": 56515,
       "casual_rides": 11852,
+      "own_plan_le_subway": 55067,
       "own_plan_fees_mean": 3.0354,
       "member_cost_mean": 2.081,
       "casual_cost_mean": 8.4005,
       "ebike_share": 0.6883,
-      "casual_share": 0.1443
+      "casual_share": 0.1443,
+      "own_plan_le_subway_share": 0.6706
     },
     "Central Harlem": {
       "rides": 74558,
@@ -269,11 +299,13 @@
       "casual_cost_total": 655122.36,
       "ebike_rides": 52752,
       "casual_rides": 12687,
+      "own_plan_le_subway": 47128,
       "own_plan_fees_mean": 3.5006,
       "member_cost_mean": 2.2361,
       "casual_cost_mean": 8.7867,
       "ebike_share": 0.7075,
-      "casual_share": 0.1702
+      "casual_share": 0.1702,
+      "own_plan_le_subway_share": 0.6321
     },
     "Long Island City": {
       "rides": 54764,
@@ -282,11 +314,13 @@
       "casual_cost_total": 460167.58,
       "ebike_rides": 37636,
       "casual_rides": 7790,
+      "own_plan_le_subway": 35747,
       "own_plan_fees_mean": 3.091,
       "member_cost_mean": 2.1271,
       "casual_cost_mean": 8.4027,
       "ebike_share": 0.6872,
-      "casual_share": 0.1422
+      "casual_share": 0.1422,
+      "own_plan_le_subway_share": 0.6527
     },
     "Ridgewood": {
       "rides": 32024,
@@ -295,11 +329,13 @@
       "casual_cost_total": 305204.62,
       "ebike_rides": 25951,
       "casual_rides": 6922,
+      "own_plan_le_subway": 17001,
       "own_plan_fees_mean": 4.2974,
       "member_cost_mean": 2.8217,
       "casual_cost_mean": 9.5305,
       "ebike_share": 0.8104,
-      "casual_share": 0.2162
+      "casual_share": 0.2162,
+      "own_plan_le_subway_share": 0.5309
     },
     "Sunset Park": {
       "rides": 28360,
@@ -308,11 +344,13 @@
       "casual_cost_total": 264308.94,
       "ebike_rides": 21619,
       "casual_rides": 5282,
+      "own_plan_le_subway": 16185,
       "own_plan_fees_mean": 4.0451,
       "member_cost_mean": 2.7307,
       "casual_cost_mean": 9.3198,
       "ebike_share": 0.7623,
-      "casual_share": 0.1862
+      "casual_share": 0.1862,
+      "own_plan_le_subway_share": 0.5707
     },
     "Sunnyside": {
       "rides": 27852,
@@ -321,11 +359,13 @@
       "casual_cost_total": 253486.69,
       "ebike_rides": 20694,
       "casual_rides": 4327,
+      "own_plan_le_subway": 15933,
       "own_plan_fees_mean": 3.5815,
       "member_cost_mean": 2.5171,
       "casual_cost_mean": 9.1012,
       "ebike_share": 0.743,
-      "casual_share": 0.1554
+      "casual_share": 0.1554,
+      "own_plan_le_subway_share": 0.5721
     },
     "Jackson Heights": {
       "rides": 25585,
@@ -334,11 +374,13 @@
       "casual_cost_total": 215458.76,
       "ebike_rides": 18280,
       "casual_rides": 4964,
+      "own_plan_le_subway": 16387,
       "own_plan_fees_mean": 3.3919,
       "member_cost_mean": 2.1289,
       "casual_cost_mean": 8.4213,
       "ebike_share": 0.7145,
-      "casual_share": 0.194
+      "casual_share": 0.194,
+      "own_plan_le_subway_share": 0.6405
     },
     "Washington Heights": {
       "rides": 25389,
@@ -347,11 +389,13 @@
       "casual_cost_total": 264670.46,
       "ebike_rides": 22151,
       "casual_rides": 4794,
+      "own_plan_le_subway": 13007,
       "own_plan_fees_mean": 4.6299,
       "member_cost_mean": 3.1221,
       "casual_cost_mean": 10.4246,
       "ebike_share": 0.8725,
-      "casual_share": 0.1888
+      "casual_share": 0.1888,
+      "own_plan_le_subway_share": 0.5123
     },
     "Concourse": {
       "rides": 19123,
@@ -360,11 +404,13 @@
       "casual_cost_total": 185428.61,
       "ebike_rides": 17594,
       "casual_rides": 3406,
+      "own_plan_le_subway": 10876,
       "own_plan_fees_mean": 4.2795,
       "member_cost_mean": 2.9831,
       "casual_cost_mean": 9.6966,
       "ebike_share": 0.92,
-      "casual_share": 0.1781
+      "casual_share": 0.1781,
+      "own_plan_le_subway_share": 0.5687
     },
     "Mott Haven": {
       "rides": 18935,
@@ -373,11 +419,13 @@
       "casual_cost_total": 181687.73,
       "ebike_rides": 16600,
       "casual_rides": 3495,
+      "own_plan_le_subway": 10432,
       "own_plan_fees_mean": 4.1891,
       "member_cost_mean": 2.8512,
       "casual_cost_mean": 9.5953,
       "ebike_share": 0.8767,
-      "casual_share": 0.1846
+      "casual_share": 0.1846,
+      "own_plan_le_subway_share": 0.5509
     },
     "UNKNOWN": {
       "rides": 15883,
@@ -386,11 +434,13 @@
       "casual_cost_total": 441632.62,
       "ebike_rides": 15799,
       "casual_rides": 5077,
+      "own_plan_le_subway": 3014,
       "own_plan_fees_mean": 20.5808,
       "member_cost_mean": 15.0088,
       "casual_cost_mean": 27.8054,
       "ebike_share": 0.9947,
-      "casual_share": 0.3196
+      "casual_share": 0.3196,
+      "own_plan_le_subway_share": 0.1898
     },
     "Fordham": {
       "rides": 10665,
@@ -399,11 +449,13 @@
       "casual_cost_total": 100814.02,
       "ebike_rides": 10276,
       "casual_rides": 2011,
+      "own_plan_le_subway": 6142,
       "own_plan_fees_mean": 4.1794,
       "member_cost_mean": 2.8755,
       "casual_cost_mean": 9.4528,
       "ebike_share": 0.9635,
-      "casual_share": 0.1886
+      "casual_share": 0.1886,
+      "own_plan_le_subway_share": 0.5759
     },
     "Bay Ridge": {
       "rides": 10309,
@@ -412,11 +464,13 @@
       "casual_cost_total": 96152.82,
       "ebike_rides": 6986,
       "casual_rides": 2834,
+      "own_plan_le_subway": 5951,
       "own_plan_fees_mean": 4.7154,
       "member_cost_mean": 2.7123,
       "casual_cost_mean": 9.3271,
       "ebike_share": 0.6777,
-      "casual_share": 0.2749
+      "casual_share": 0.2749,
+      "own_plan_le_subway_share": 0.5773
     },
     "Forest Hills": {
       "rides": 9540,
@@ -425,11 +479,13 @@
       "casual_cost_total": 86143.78,
       "ebike_rides": 6726,
       "casual_rides": 2369,
+      "own_plan_le_subway": 5723,
       "own_plan_fees_mean": 4.2888,
       "member_cost_mean": 2.5344,
       "casual_cost_mean": 9.0297,
       "ebike_share": 0.705,
-      "casual_share": 0.2483
+      "casual_share": 0.2483,
+      "own_plan_le_subway_share": 0.5999
     },
     "Riverdale": {
       "rides": 2844,
@@ -438,12 +494,20 @@
       "casual_cost_total": 29284.07,
       "ebike_rides": 2735,
       "casual_rides": 726,
+      "own_plan_le_subway": 1457,
       "own_plan_fees_mean": 5.243,
       "member_cost_mean": 3.3809,
       "casual_cost_mean": 10.2968,
       "ebike_share": 0.9617,
-      "casual_share": 0.2553
+      "casual_share": 0.2553,
+      "own_plan_le_subway_share": 0.5123
     }
+  },
+  "subway_comparison": {
+    "base_fare_usd": 3.0,
+    "source": "https://www.mta.info/fares-tolls/subway-bus",
+    "verified": "2026-11-25",
+    "note": "own_plan_le_subway_share = share of rides whose marginal own-plan fee is <= one subway base fare; marginal fees only, ignores transfers, trip length and the OMNY weekly cap"
   },
   "neighborhood_basis": "start-station coordinate assigned to the curated atlas NTA-2020 subset (36 NTAs); rides outside those polygons under OUTSIDE_ATLAS_NEIGHBORHOODS"
 }

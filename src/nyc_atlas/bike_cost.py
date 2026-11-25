@@ -53,6 +53,15 @@ CASUAL_EBIKE = FARES["single_ride"]["ebike_per_min"]                      # 0.41
 
 COST_BUCKETS = ("0", "0-2", "2-5", "5-10", "10+")
 
+# Subway alternative for the value comparison: MTA base fare verified
+# 2026-11-25 against https://www.mta.info/fares-tolls/subway-bus ("The fare
+# is $3 for most riders on subways and local ... buses"; OMNY weekly cap
+# $35). Comparison is MARGINAL per-ride fee vs one subway fare - it ignores
+# transfers, trip length, and the subway weekly cap.
+SUBWAY_BASE_FARE_USD = 3.00
+SUBWAY_FARE_SOURCE = "https://www.mta.info/fares-tolls/subway-bus"
+SUBWAY_FARE_VERIFIED = "2026-11-25"
+
 
 def ceil_minutes(minutes: float) -> int:
     """Billable minutes: Citi Bike rounds per-minute prices UP to whole minutes."""
@@ -162,6 +171,7 @@ def cost_trip_rows(rows: Iterable[Mapping[str, str]],
         g = groups.setdefault(f"{rt}|{bt}", {
             "rides": 0, "total_minutes": 0.0,
             "member_cost_total": 0.0, "casual_cost_total": 0.0,
+            "own_plan_le_subway": 0,
             "member_cost_buckets": Counter(), "casual_cost_buckets": Counter()})
         g["rides"] += 1
         g["total_minutes"] += minutes
@@ -169,18 +179,20 @@ def cost_trip_rows(rows: Iterable[Mapping[str, str]],
         g["casual_cost_total"] += ccost
         g["member_cost_buckets"][_bucket(mcost)] += 1
         g["casual_cost_buckets"][_bucket(ccost)] += 1
+        g["own_plan_le_subway"] += (mcost if is_member else ccost) <= SUBWAY_BASE_FARE_USD
         if neighborhood_of is not None:
             hname = neighborhood_of(s_lng, s_lat)
             h = hoods.setdefault(hname, {
                 "rides": 0, "own_plan_fees_total": 0.0,
                 "member_cost_total": 0.0, "casual_cost_total": 0.0,
-                "ebike_rides": 0, "casual_rides": 0})
+                "ebike_rides": 0, "casual_rides": 0, "own_plan_le_subway": 0})
             h["rides"] += 1
             h["own_plan_fees_total"] += mcost if is_member else ccost
             h["member_cost_total"] += mcost
             h["casual_cost_total"] += ccost
             h["ebike_rides"] += bt == "electric_bike"
             h["casual_rides"] += not is_member
+            h["own_plan_le_subway"] += (mcost if is_member else ccost) <= SUBWAY_BASE_FARE_USD
     for h in hoods.values():
         if h["rides"]:
             h["own_plan_fees_mean"] = round(h["own_plan_fees_total"] / h["rides"], 4)
@@ -188,6 +200,7 @@ def cost_trip_rows(rows: Iterable[Mapping[str, str]],
             h["casual_cost_mean"] = round(h["casual_cost_total"] / h["rides"], 4)
             h["ebike_share"] = round(h["ebike_rides"] / h["rides"], 4)
             h["casual_share"] = round(h["casual_rides"] / h["rides"], 4)
+            h["own_plan_le_subway_share"] = round(h["own_plan_le_subway"] / h["rides"], 4)
         h["own_plan_fees_total"] = round(h["own_plan_fees_total"], 2)
         h["member_cost_total"] = round(h["member_cost_total"], 2)
         h["casual_cost_total"] = round(h["casual_cost_total"], 2)
@@ -195,6 +208,7 @@ def cost_trip_rows(rows: Iterable[Mapping[str, str]],
         if g["rides"]:
             g["member_cost_mean"] = round(g["member_cost_total"] / g["rides"], 4)
             g["casual_cost_mean"] = round(g["casual_cost_total"] / g["rides"], 4)
+            g["own_plan_le_subway_share"] = round(g["own_plan_le_subway"] / g["rides"], 4)
         g["total_minutes"] = round(g["total_minutes"], 1)
         g["member_cost_total"] = round(g["member_cost_total"], 2)
         g["casual_cost_total"] = round(g["casual_cost_total"], 2)
@@ -266,18 +280,20 @@ def run_month_cost(zip_path: Path, output_dir: Path | str = Path("results")
                 m = merged.setdefault(gname, {
                     "rides": 0, "total_minutes": 0.0,
                     "member_cost_total": 0.0, "casual_cost_total": 0.0,
+                    "own_plan_le_subway": 0,
                     "member_cost_buckets": Counter(), "casual_cost_buckets": Counter()})
                 m["rides"] += g["rides"]
                 m["total_minutes"] += g["total_minutes"]
                 m["member_cost_total"] += g["member_cost_total"]
                 m["casual_cost_total"] += g["casual_cost_total"]
+                m["own_plan_le_subway"] += g["own_plan_le_subway"]
                 m["member_cost_buckets"].update(g["member_cost_buckets"])
                 m["casual_cost_buckets"].update(g["casual_cost_buckets"])
             for hname, h in part.get("neighborhoods", {}).items():
                 mh = merged_hoods.setdefault(hname, {
                     "rides": 0, "own_plan_fees_total": 0.0,
                     "member_cost_total": 0.0, "casual_cost_total": 0.0,
-                    "ebike_rides": 0, "casual_rides": 0})
+                    "ebike_rides": 0, "casual_rides": 0, "own_plan_le_subway": 0})
                 for k in mh:
                     mh[k] += h[k]
     for h in merged_hoods.values():
@@ -287,6 +303,7 @@ def run_month_cost(zip_path: Path, output_dir: Path | str = Path("results")
             h["casual_cost_mean"] = round(h["casual_cost_total"] / h["rides"], 4)
             h["ebike_share"] = round(h["ebike_rides"] / h["rides"], 4)
             h["casual_share"] = round(h["casual_rides"] / h["rides"], 4)
+            h["own_plan_le_subway_share"] = round(h["own_plan_le_subway"] / h["rides"], 4)
         h["own_plan_fees_total"] = round(h["own_plan_fees_total"], 2)
         h["member_cost_total"] = round(h["member_cost_total"], 2)
         h["casual_cost_total"] = round(h["casual_cost_total"], 2)
@@ -294,6 +311,7 @@ def run_month_cost(zip_path: Path, output_dir: Path | str = Path("results")
         if g["rides"]:
             g["member_cost_mean"] = round(g["member_cost_total"] / g["rides"], 4)
             g["casual_cost_mean"] = round(g["casual_cost_total"] / g["rides"], 4)
+            g["own_plan_le_subway_share"] = round(g["own_plan_le_subway"] / g["rides"], 4)
         g["total_minutes"] = round(g["total_minutes"], 1)
         g["member_cost_total"] = round(g["member_cost_total"], 2)
         g["casual_cost_total"] = round(g["casual_cost_total"], 2)
@@ -318,6 +336,13 @@ def run_month_cost(zip_path: Path, output_dir: Path | str = Path("results")
         "groups": merged,
         "neighborhoods": dict(sorted(merged_hoods.items(),
                                      key=lambda kv: -kv[1]["rides"])),
+        "subway_comparison": {"base_fare_usd": SUBWAY_BASE_FARE_USD,
+                              "source": SUBWAY_FARE_SOURCE,
+                              "verified": SUBWAY_FARE_VERIFIED,
+                              "note": "own_plan_le_subway_share = share of rides whose "
+                                      "marginal own-plan fee is <= one subway base fare; "
+                                      "marginal fees only, ignores transfers, trip "
+                                      "length and the OMNY weekly cap"},
         "neighborhood_basis": "start-station coordinate assigned to the curated "
                               "atlas NTA-2020 subset (36 NTAs); rides outside "
                               "those polygons under OUTSIDE_ATLAS_NEIGHBORHOODS",

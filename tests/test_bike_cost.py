@@ -136,3 +136,20 @@ class TestNeighborhoodRollup:
                  "start_lng": "-73.9855", "start_lat": "40.7580",
                  "end_lng": "-73.9900", "end_lat": "40.7500"}]
         assert "neighborhoods" not in cost_trip_rows(rows, lambda lng, lat: None)
+
+
+class TestSubwayComparison:
+    def test_own_plan_le_subway_share(self):
+        rows = [
+            # member classic 10 min -> $0 <= $3
+            {"started_at": "2026-10-01 08:00:00", "ended_at": "2026-10-01 08:10:00",
+             "member_casual": "member", "rideable_type": "classic_bike",
+             "start_lng": "", "start_lat": "", "end_lng": "", "end_lat": ""},
+            # casual ebike 10 min -> 4.99 + 4.10 = $9.09 > $3
+            {"started_at": "2026-10-01 09:00:00", "ended_at": "2026-10-01 09:10:00",
+             "member_casual": "casual", "rideable_type": "electric_bike",
+             "start_lng": "", "start_lat": "", "end_lng": "", "end_lat": ""},
+        ]
+        result = cost_trip_rows(rows, lambda lng, lat: None)
+        assert result["groups"]["member|classic_bike"]["own_plan_le_subway_share"] == 1.0
+        assert result["groups"]["casual|electric_bike"]["own_plan_le_subway_share"] == 0.0
