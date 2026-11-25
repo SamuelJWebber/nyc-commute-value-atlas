@@ -209,8 +209,11 @@ in the count - a documented rejection is completed research, not a deletion):
   G-only-station exposure).
 - A18-A19 G-2026 partial stop-skip weekends: 2, CANDIDATE-PLANNED + BLOCKED
   on 202611 tripdata publication.
-- A13-A17 Citi Bike price dates: 5, CANDIDATE-CORROBORATED (officially
-  dated; system-wide; differential-exposure designs only).
+- A13, A14 Citi Bike price dates: 2, BLOCKED-COVERAGE (pre windows
+  2023-12..2024-08 not built; panels start 2024-09; zips verified to
+  exist - extension queued).
+- A15-A17 Citi Bike price dates: 3, EXECUTED-DESCRIPTIVE
+  (price_diffstudy.py, results/price_diffstudy_v1.json).
 - E2 congestion pricing launch: 1, CANDIDATE-CORROBORATED.
 - E5 subway fare hike: 1, CANDIDATE-CORROBORATED (weak standalone).
 - E3 service-area expansion: 1, BLOCKED on per-station install dating.
@@ -292,13 +295,19 @@ Citi Bike price events (source: docs/price-usage-design.md; system-wide, so
 each is a differential-exposure design, not a clean event study):
 
 - A13 2024-01-04 price increase. Differentials: member vs casual, ebike vs
-  classic, NJ.
+  classic, NJ. BLOCKED-COVERAGE (pre window 2023-12..2024-02 not built).
 - A14 2024-07-10 price increase (lands INSIDE E1 Phase 2 window -
-  entanglement must be modeled, not ignored).
+  entanglement must be modeled, not ignored). BLOCKED-COVERAGE (pre window
+  2024-05..2024-06 not built).
 - A15 2025-01-06 price increase (one day after congestion pricing E2 -
-  entangled).
+  entangled; flagged in the study output). EXECUTED-DESCRIPTIVE
+  (results/price_diffstudy_v1.json).
 - A16 2026-01-05 price increase (same month as subway fare E5).
-- A17 2026-01-28 annual membership fee increase.
+  EXECUTED-DESCRIPTIVE (results/price_diffstudy_v1.json).
+- A17 2026-01-28 annual membership fee increase. EXECUTED-DESCRIPTIVE,
+  combined Jan-2026 window only - member_casual is ride-time status, not
+  plan identity, so the annual-fee margin is not separately identifiable
+  from the 2026-01-05 rate change.
 
 ### Batch 2 (GROUNDED 2026-11-25, closures detected in official MTA ridership - proxy grade): 22 additional G closure weekends 2024-2026
 
@@ -488,7 +497,7 @@ E1 counted once, not as three phases; model runs counted separately)
 
 - TESTED-REJECTED - 1 entry: E1 (three dated phase windows under one
   candidate ID; comparison invalid on all three).
-- EXECUTED - 32 entries: A22+A23 (run 3, results/g_weekend_clintonhill_febmar2025_did.json);
+- EXECUTED - 35 entries: A22+A23 (run 3, results/g_weekend_clintonhill_febmar2025_did.json);
   A24 (run 7, results/g_weekend_north_jun2025_partial_did.json); A25-A28
   (run 1, results/g_weekend_north_julaug2025_did.json); A29 (run 2,
   results/g_weekend_north_oct2025_did.json); A30+A31 (run 4,
@@ -498,27 +507,28 @@ E1 counted once, not as three phases; model runs counted separately)
   path_hoboken_2025_inference_r250.json); A50 (descriptive,
   results/blizzard_2026_descriptive.json); runs 8-18 cover A20, A21,
   A32-A41, A1, A2, A3, A5, A6, A7, A9 (19 entries, see Model-run
-  accounting). 18 model runs + 1 descriptive + the E1 pilot runs.
+  accounting). 18 model runs + 1 descriptive + the E1 pilot runs +
+  A15-A17 price differentials (run 19, descriptive,
+  src/nyc_atlas/price_diffstudy.py, results/price_diffstudy_v1.json).
 - RESEARCHED-REJECTED - 5 entries: A4, A8, A10, A11, A12 (official MTA
   ridership shows all G-only stations open at normal levels those weekends;
   rejection scoped to G-only-station exposure - southern F-shared-segment
   exposure is invisible to this method). Proof: detector output
   results/g_closure_detection.json + ridership audit notes in Batch 1.
-- BLOCKED - 3 entries: A18, A19 (202611 tripdata not published, NoSuchKey;
+- BLOCKED - 5 entries: A18, A19 (202611 tripdata not published, NoSuchKey;
   no alternative historical source - Kaggle GBFS archive ends 2026-09-27);
   E3 (per-station install dating unavailable; first_active is first
-  observed ride, not install date).
-- QUEUED, FEASIBLE, UNEXECUTED - 8 entries: A13-A17 (Citi Bike price
-  dates, differential-exposure designs only); A51 (F/M swap 2025-12-08);
+  observed ride, not install date); A13, A14 (price-event pre windows
+  2023-12..2024-08 not built; panels start 2024-09 - extension queued).
+- QUEUED, FEASIBLE, UNEXECUTED - 3 entries: A51 (F/M swap 2025-12-08);
   E2 (congestion pricing launch); E5 (subway fare hike, weak standalone).
 - PROSPECTIVE - 1 entry: A52 (member e-bike fare cap announced 2026-11-23,
   effective 2027; blocked on post-effective tripdata - never report as a
   completed study).
-- Total: 1 + 32 + 5 + 3 + 8 + 1 = 50 unique candidate IDs. Explored =
-  TESTED-REJECTED + EXECUTED = 33. "50" means researched/adjudicated
-  candidates, NOT executed; 8 feasible executions remain (price dates
-  A13-A17 need differential-exposure designs; A51 needs its routing
-  design; E2/E5 citywide events need design choices).
+- Total: 1 + 35 + 5 + 5 + 3 + 1 = 50 unique candidate IDs. Explored =
+  TESTED-REJECTED + EXECUTED = 36. "50" means researched/adjudicated
+  candidates, NOT executed; 3 feasible executions remain (A51 needs its
+  routing design; E2/E5 citywide events need design choices).
 
 ### Remaining research queues (reference; 50/50 reached)
 
