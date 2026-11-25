@@ -16,6 +16,16 @@ plus a sha256 sidecar.
 
 ## Versions
 
+### v35 - HEAD 8d05024 (2026-11-25) - corrected weekend DiD estimands + 2025 weather
+- sha256 (assembled bundle): 653d46b59ff79863017ea3aef391d9abd8854913c955074f62ddc3d524003024
+- part-aa: `nyc-commute-value-atlas-v35.bundle.part-aa`, 16,000,000 bytes,
+  Drive id `1C-YrWVUVQOlbNAaEw_WOTm_j8zNj9ymz`
+- part-ab: `nyc-commute-value-atlas-v35.bundle.part-ab`, 15,942,898 bytes,
+  Drive id `103A9fLpYN1-7yrVQIlVeyrBKlWStLQP1`
+- sidecar: `nyc-commute-value-atlas-v35.sha256.txt`, Drive id `1zDaWvAXDPLr-Zj1LHbzQk0_T0CzvNegV`
+- Transport validation 2026-11-25: parts re-downloaded from Drive, concatenation
+  hash matched, fresh clone from re-downloaded bytes showed HEAD 8d05024.
+
 ### v34 — HEAD 10921bc (2026-11-25) — first weekend-closure DiD + manifest
 - sha256 (assembled bundle): fec7ac6458d06ff23e45633f029a8132ba74874a96142dc3143182ce9a7a125f
 - part-aa: `nyc-commute-value-atlas-v34.bundle.part-aa`, 16,000,000 bytes,
