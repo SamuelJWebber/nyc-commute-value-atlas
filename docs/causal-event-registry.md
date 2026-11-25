@@ -122,15 +122,21 @@ status line records what happened when it was tested.
 - What: 16 closure weekends in 2026 (9 on the Bedford-Nostrand-Court Sq
   segment) for continued signal work; documented Citi Bike surge and
   dock-full saturation in Greenpoint during closures.
-- Dates: NOT yet enumerated - MTA's 2026 G page carries only the current
-  month; needs Wayback snapshots of
-  https://www.mta.info/article/service-changes-g-line-2026 or per-weekend
-  press releases.
+- Dates: ENUMERATED (data/g_2026_weekends.json) from Wayback snapshots of
+  https://www.mta.info/article/service-changes-g-line-2026 - 12 full-closure
+  weekends Apr-Oct 2026 plus Nov partial-stop weekends and the Nov 27-30
+  future weekend; December weekends planned then cancelled. ALL dates are
+  PLANNED exposure until corroborated by positive actual evidence;
+  absence of a cancellation notice is not corroboration. Coverage gap:
+  no archived snapshot 2026-07-17 to 2026-08-31. Typical window
+  9:30-9:45pm Fri to 5am Mon.
 - Confounds: saturation CAPS observed ridership in treated areas during
   treatment (biases effects toward zero - must be stated, not projected
-  from 2026 onto other years); shuttle buses.
+  from 2026 onto other years); shuttle buses; November windows are
+  partial stop-skips, not full suspensions (different exposure).
 - Source: https://nyc.streetsblog.org/2026/08/20/citi-bike-is-stranding-cyclists-in-greenpoint-during-g-train-shutdowns
-- Status: counts verified; date enumeration pending.
+- Status: dates enumerated (planned labels); corroboration of realized
+  closures and 2026 station-day panels pending.
 
 ### E7 - Gasoline prices - NO DISCRETE EVENT VERIFIED YET (category preserved)
 - The continuous retail price path is not itself a discrete shock and is
