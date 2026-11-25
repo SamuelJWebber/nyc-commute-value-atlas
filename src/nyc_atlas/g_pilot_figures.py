@@ -153,15 +153,22 @@ def fig_matching_validation():
         ses.append(s["closed_window_did_sd"] / (s["n_treated"] ** 0.5))
         colors.append("#1a1a1a")
     xs = range(len(labels))
-    ax.bar(xs, vals, yerr=[1.96 * v for v in ses], color=colors, alpha=0.8,
+    # t critical for 95% with 11 df (n=12 treated stations), not the 1.96
+    # normal value: the sample is small.
+    tcrit_11 = 2.201
+    ax.bar(xs, vals, yerr=[tcrit_11 * v for v in ses], color=colors, alpha=0.8,
            capsize=3, error_kw=dict(lw=1))
     ax.axhline(0, color="grey", lw=0.8)
     ax.set_xticks(list(xs))
     ax.set_xticklabels(labels, fontsize=8)
     ax.set_ylabel("diff-in-diff of log daily rides (treated minus matched)")
     ax.set_title("Matched-control design failed validation - red bars are pretreatment gaps\n"
-                 "(+0.11 to +0.13 log points, t=3.2-3.5 on 12 stations; 95% CI of the mean shown)\n"
-                 "and should be zero; event-window bars inherit that bias (not effects)")
+                 "(+0.11 to +0.13 log points, one-sample t=3.2-3.5 on 12 stations)\n"
+                 "and should be zero; event-window bars face the same comparison problem (not effects)")
+    ax.text(0.01, 0.97,
+            "Intervals: 95% t CI of the mean, 11 df. Stations treated as independent;\n"
+            "spatial correlation between nearby stations would widen them.",
+            transform=ax.transAxes, fontsize=7.5, color="#555555", va="top")
     fig.tight_layout()
     out = os.path.join(FIGDIR, "g_pilot_matching_validation.png")
     fig.savefig(out, dpi=140)
