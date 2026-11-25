@@ -24,12 +24,15 @@ D0, D1 = date(2024,5,1), date(2024,10,31)
 
 # Treatment calendars (local dates). First/last FULL closed days; partial boundary days listed.
 COHORTS = {
- 1: dict(closed_start=date(2024,6,29), closed_end=date(2024,7,5), reopened=date(2024,7,6),
-         boundary={date(2024,6,29): "first full day; closure began Jun 28 21:45"}),
- 2: dict(closed_start=date(2024,7,6),  closed_end=date(2024,8,11), reopened=date(2024,8,12),
-         boundary={date(2024,8,12): "restored 04:00; full-line gap 20:30-04:00"}),
- 3: dict(closed_start=date(2024,8,12), closed_end=date(2024,9,3), reopened=date(2024,9,4),
-         boundary={date(2024,8,12): "closure began 04:00", date(2024,9,3): "restored 05:00"}),
+ # closed_start/closed_end are FULL closed days only. Partial-exposure days per the
+ # official phase times are always excluded from estimation (neither clean pre nor closed).
+ 1: dict(closed_start=date(2024,6,29), closed_end=date(2024,7,4), reopened=date(2024,7,6),
+         partial={date(2024,6,28): "closure began 21:45", date(2024,7,5): "restored 21:45"}),
+ 2: dict(closed_start=date(2024,7,6),  closed_end=date(2024,8,10), reopened=date(2024,8,13),
+         partial={date(2024,7,5): "closure began 21:45", date(2024,8,11): "restored 20:30",
+                  date(2024,8,12): "full-line gap; this segment restored 04:00"}),
+ 3: dict(closed_start=date(2024,8,13), closed_end=date(2024,9,2), reopened=date(2024,9,4),
+         partial={date(2024,8,12): "closure began 04:00", date(2024,9,3): "restored 05:00"}),
 }
 
 def daterange(a, b):
@@ -80,16 +83,18 @@ def ols_cluster(Yr, Xr, cl_idx, n_cl):
 def run_cohort(c, radius, outcome, exclude_boundary=False, trend=False, placebo_shift_days=0):
     days, clsst, panels = build_panel()
     day_index = {d.isoformat(): i for i, d in enumerate(days)}
-    info = {k:(v if k!='boundary' else v) for k,v in COHORTS[c].items()}
+    info = dict(COHORTS[c])
     if placebo_shift_days:
         sh = timedelta(days=placebo_shift_days)
         for k in ('closed_start','closed_end','reopened'):
             info[k] = info[k] + sh
-        info['boundary'] = {d+sh: t for d,t in COHORTS[c]['boundary'].items()}
+        info['partial'] = {d+sh: t for d,t in COHORTS[c]['partial'].items()}
     roles = {n: r["roles"][str(radius)] for n, r in clsst.items()}
     treated = [n for n, r in roles.items() if r == f"g_proximate_phase{c}"]
     later = [n for n, r in roles.items() if r in (f"g_proximate_phase{p}" for p in COHORTS if p > c)]
     controls = [n for n, r in roles.items() if r == "external_control"]
+    # stations exposed to closures in MULTIPLE phases are excluded from estimation and reported
+    multi = [n for n, r in roles.items() if r.startswith("g_proximate_multi_")]
     used = treated + later + controls
     names = [n for n in used if n in panels]
     st_id = {n:i for i,n in enumerate(names)}
@@ -105,10 +110,7 @@ def run_cohort(c, radius, outcome, exclude_boundary=False, trend=False, placebo_
     cidx = {c_: j for j, c_ in enumerate(cols)}
     rows_y, rows_x, rows_st, rows_dt = [], [], [], []
     tre_set = set(treated)
-    boundary = set()
-    if exclude_boundary:
-        boundary |= set(info["boundary"].keys())
-        boundary.add(info["closed_start"]); boundary.add(info["closed_end"]); boundary.add(info["reopened"])
+    boundary = set(info.get("partial", {}).keys())  # official partial-exposure days always excluded
     for n in names:
         for d in days:
             ds = d.isoformat()
@@ -151,7 +153,9 @@ def run_cohort(c, radius, outcome, exclude_boundary=False, trend=False, placebo_
       "cohort": c, "radius_m": radius, "outcome": outcome,
       "n_stations": n_st, "n_treated": len(treated), "n_obs": len(Y),
       "control_composition": {"external": len(controls), "not_yet_treated": len(later),
-                              "already_treated_excluded": True},
+                              "already_treated_excluded": True,
+                              "multi_phase_exposed_excluded": len(multi)},
+      "partial_exposure_days_excluded": sorted(str(x) for x in boundary),
       "trend_adjusted": trend, "placebo_shift_days": placebo_shift_days,
       "closed_days": n_closed,
       "coefficients": [{"term": f"{t[0]}_{t[1]}", "beta": round(float(beta[j]),5),

@@ -19,11 +19,12 @@
    "g_proximate_phase2": 11
   },
   "500": {
-   "g_proximate_phase3": 94,
+   "g_proximate_phase3": 91,
    "external_control": 1913,
    "spillover_buffer": 158,
    "g_proximate_phase1": 34,
-   "g_proximate_phase2": 34
+   "g_proximate_phase2": 32,
+   "g_proximate_multi_23": 5
   }
  },
  "stations": {
@@ -37,6 +38,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "Melrose Ave & E 150 St": {
@@ -109,6 +118,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "31 St & Broadway": {
@@ -193,6 +210,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "E 58 St & 1 Ave (NW Corner)": {
@@ -373,6 +395,14 @@
    "roles": {
     "250": "g_proximate_phase1",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "250": [
+     1
+    ],
+    "500": [
+     1
+    ]
    }
   },
   "Myrtle Ave & 65 St": {
@@ -397,6 +427,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "41 Ave & 77 St": {
@@ -433,6 +468,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "Newton Rd & 44 St": {
@@ -601,6 +644,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "President St & 4 Ave": {
@@ -637,6 +685,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "2 Ave & E 72 St": {
@@ -1105,6 +1161,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "S 3 St & Bedford Ave": {
@@ -1597,6 +1661,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Grand Concourse & E 161 St": {
@@ -1777,6 +1846,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "E 149 St & Jackson Ave": {
@@ -1801,6 +1875,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "Bank St & Hudson St": {
@@ -1825,6 +1904,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "3 St & Hoyt St": {
@@ -1837,6 +1921,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "E 181 St & Bathgate Ave": {
@@ -1957,6 +2046,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "Riverside Dr & W 104 St": {
@@ -2101,6 +2198,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "Front St & Gold St": {
@@ -2173,6 +2278,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "Columbus Ave & W 95 St": {
@@ -2245,6 +2358,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "E 77 St & 1 Ave": {
@@ -2425,6 +2543,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "26 Ave & 2 St": {
@@ -2449,6 +2572,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "E 3 St & 1 Ave": {
@@ -2521,6 +2649,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Evergreen Ave & Noll St": {
@@ -2641,6 +2774,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "1 Ave & E 18 St": {
@@ -2665,6 +2806,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "E 84 St & Park Ave": {
@@ -2797,6 +2943,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Broadway & W 58 St": {
@@ -2941,6 +3092,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "W 64 St & Thelonious Monk Circle": {
@@ -3037,6 +3196,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "Lafayette St & Jersey St": {
@@ -3061,6 +3228,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "W 45 St & 8 Ave": {
@@ -3193,6 +3368,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "E 55 St & 2 Ave": {
@@ -3685,6 +3865,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Amsterdam Ave & W 162 St": {
@@ -3793,6 +3978,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Division St & Bowery": {
@@ -3841,6 +4031,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "Cleveland Pl & Spring St": {
@@ -3901,6 +4096,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Watts St & Greenwich St": {
@@ -4177,6 +4377,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "Atlantic Ave & Furman St": {
@@ -4393,6 +4598,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Gansevoort St & Hudson St": {
@@ -4693,6 +4903,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "Amsterdam Ave & W 175 St": {
@@ -5221,6 +5436,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "W 22 St & 8 Ave": {
@@ -5425,6 +5645,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "82 St & 30 Ave": {
@@ -5785,6 +6010,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "5 Ave & E 63 St": {
@@ -5941,6 +6171,14 @@
    "roles": {
     "250": "g_proximate_phase1",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "250": [
+     1
+    ],
+    "500": [
+     1
+    ]
    }
   },
   "W 78 St & Broadway": {
@@ -5977,6 +6215,14 @@
    "roles": {
     "250": "g_proximate_phase2",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "250": [
+     2
+    ],
+    "500": [
+     2
+    ]
    }
   },
   "3 Ave & E Tremont Ave": {
@@ -6157,6 +6403,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "Sharon St & Olive St": {
@@ -6217,6 +6468,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Fulton St & Broadway": {
@@ -6325,6 +6581,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "E 160 St & Tinton Ave": {
@@ -6493,6 +6754,14 @@
    "roles": {
     "250": "g_proximate_phase1",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "250": [
+     1
+    ],
+    "500": [
+     1
+    ]
    }
   },
   "19 St & 24 Ave": {
@@ -6589,6 +6858,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "E 182 St & Morris Ave": {
@@ -6745,6 +7019,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "Broadway & W 41 St": {
@@ -6817,6 +7099,14 @@
    "roles": {
     "250": "g_proximate_phase1",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "250": [
+     1
+    ],
+    "500": [
+     1
+    ]
    }
   },
   "St James Pl & Oliver St": {
@@ -7153,6 +7443,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "36 St & Ditmars Blvd": {
@@ -7357,6 +7652,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "E 191 St & Bathgate Ave": {
@@ -7573,6 +7873,14 @@
    "roles": {
     "250": "g_proximate_phase2",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "250": [
+     2
+    ],
+    "500": [
+     2
+    ]
    }
   },
   "Bergen St & Vanderbilt Ave": {
@@ -7633,6 +7941,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "W 17 St & 8 Ave": {
@@ -7705,6 +8021,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Nostrand Ave & Flushing Ave": {
@@ -7717,6 +8038,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "Henry St & Middagh St": {
@@ -7825,6 +8151,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "Degraw St & Smith St": {
@@ -7837,6 +8168,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "W 82 St & Central Park West": {
@@ -7861,6 +8197,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Thompson St & Bleecker St": {
@@ -8185,6 +8526,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "Flatbush Ave & Lincoln Rd": {
@@ -8257,6 +8606,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Brooklyn Ave & Prospect Pl": {
@@ -8533,6 +8887,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Morningside Ave & W 123 St": {
@@ -8797,6 +9156,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "Broadway & W 51 St": {
@@ -8821,6 +9185,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "72 St & 41 Ave": {
@@ -8893,6 +9262,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "Coffey St & Ferris St": {
@@ -9013,6 +9387,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "Knickerbocker Ave & Moffat St": {
@@ -9217,6 +9599,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "20 Ave & 38 St": {
@@ -9361,6 +9748,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "E 7 St & Ave B": {
@@ -9421,6 +9816,14 @@
    "roles": {
     "250": "g_proximate_phase2",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "250": [
+     2
+    ],
+    "500": [
+     2
+    ]
    }
   },
   "Broadway & W 53 St": {
@@ -9541,6 +9944,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "White St & Moore St": {
@@ -9589,6 +9997,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "21 St & Queens Plaza North": {
@@ -9625,6 +10038,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "E 182 St & Belmont Ave": {
@@ -9709,6 +10127,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Prospect Ave & Vanderbilt St": {
@@ -9721,6 +10144,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Broadway & W 185 St": {
@@ -9925,6 +10353,14 @@
    "roles": {
     "250": "g_proximate_phase2",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "250": [
+     2
+    ],
+    "500": [
+     2
+    ]
    }
   },
   "W 104 St & Amsterdam Ave": {
@@ -10069,6 +10505,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Carroll St & Franklin Ave": {
@@ -10369,6 +10810,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Henry St & Atlantic Ave": {
@@ -10393,6 +10839,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "E Houston St & Columbia St": {
@@ -10513,6 +10964,14 @@
    "roles": {
     "250": "g_proximate_phase2",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "250": [
+     2
+    ],
+    "500": [
+     2
+    ]
    }
   },
   "Henry St & Grand St": {
@@ -10681,6 +11140,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "Broadway & Berry St": {
@@ -10729,6 +11196,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "India St Pier": {
@@ -10777,6 +11249,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Sherman Ave & E 166 St": {
@@ -10825,6 +11302,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "1 Ave & E 94 St": {
@@ -11077,6 +11562,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "Adam Clayton Powell Blvd & W 130 St": {
@@ -11413,6 +11906,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "Clinton St & Cherry St": {
@@ -11449,6 +11950,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Suydam St & Knickerbocker Ave": {
@@ -11509,6 +12015,14 @@
    "roles": {
     "250": "g_proximate_phase2",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "250": [
+     2
+    ],
+    "500": [
+     2
+    ]
    }
   },
   "E 65 St & 2 Ave": {
@@ -11677,6 +12191,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "W 225 St & Exterior St": {
@@ -11773,6 +12292,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "72 St & Northern Blvd": {
@@ -11917,6 +12441,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "W 52 St & 6 Ave": {
@@ -11977,6 +12506,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Bainbridge Ave & E 196 St": {
@@ -12025,6 +12559,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "9 Ave & W 18 St": {
@@ -12133,6 +12672,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "86 St & 37 Ave": {
@@ -12577,6 +13121,14 @@
    "roles": {
     "250": "g_proximate_phase2",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "250": [
+     2
+    ],
+    "500": [
+     2
+    ]
    }
   },
   "E 155 St & Courtlandt Ave": {
@@ -12613,6 +13165,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "Meserole Ave & Manhattan Ave": {
@@ -12625,6 +13182,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "Franklin Ave & E 169 St": {
@@ -12685,6 +13247,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "6 Ave & Walker St": {
@@ -12829,6 +13396,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "Old Fulton St": {
@@ -12925,6 +13497,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "Broadway & W 48 St": {
@@ -12949,6 +13526,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "DeKalb Ave & Franklin Ave": {
@@ -12960,7 +13545,13 @@
    "nearest_g_dist_m": 295.8,
    "roles": {
     "250": "spillover_buffer",
-    "500": "g_proximate_phase3"
+    "500": "g_proximate_multi_23"
+   },
+   "exposed_phases": {
+    "500": [
+     2,
+     3
+    ]
    }
   },
   "Van Buren St & Broadway": {
@@ -13045,6 +13636,14 @@
    "roles": {
     "250": "g_proximate_phase1",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "250": [
+     1
+    ],
+    "500": [
+     1
+    ]
    }
   },
   "Broadway & W 165 St": {
@@ -13213,6 +13812,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Steinway St & 23 Ave": {
@@ -13249,6 +13853,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "Eastern Pkwy & Kingston Ave": {
@@ -13477,6 +14086,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "E 170 St & Webster Ave": {
@@ -13657,6 +14271,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "43 St & Broadway": {
@@ -13693,6 +14312,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "65 St & Roosevelt Ave": {
@@ -13957,6 +14584,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "McKibbin St & Bogart St": {
@@ -14041,6 +14673,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "St Johns Pl & Washington Ave": {
@@ -14185,6 +14822,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Ditmars Blvd & 102 St": {
@@ -14557,6 +15199,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "Lenox Ave & W 111 St": {
@@ -14737,6 +15384,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "6 Ave & W 33 St": {
@@ -15085,6 +15737,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "Grand Concourse & E 192 St": {
@@ -15325,6 +15982,14 @@
    "roles": {
     "250": "g_proximate_phase2",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "250": [
+     2
+    ],
+    "500": [
+     2
+    ]
    }
   },
   "W 144 St & Adam Clayton Powell Blvd": {
@@ -15493,6 +16158,14 @@
    "roles": {
     "250": "g_proximate_phase1",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "250": [
+     1
+    ],
+    "500": [
+     1
+    ]
    }
   },
   "Amsterdam Ave & W 136 St": {
@@ -15613,6 +16286,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "E 15 St & 3 Ave": {
@@ -15685,6 +16363,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "Sunken Meadow Comfort Station": {
@@ -15841,6 +16524,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "19 St & 8 Ave": {
@@ -16021,6 +16709,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "Calyer St & Jewel St": {
@@ -16093,6 +16786,14 @@
    "roles": {
     "250": "g_proximate_phase1",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "250": [
+     1
+    ],
+    "500": [
+     1
+    ]
    }
   },
   "57 St & Woodside Ave": {
@@ -16177,6 +16878,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "Forsyth St & Canal St": {
@@ -16405,6 +17111,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "Macon St & Nostrand Ave": {
@@ -16489,6 +17203,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "47 Ave & 48 St": {
@@ -16609,6 +17328,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Nassau St & Duffield St": {
@@ -16729,6 +17453,14 @@
    "roles": {
     "250": "g_proximate_phase1",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "250": [
+     1
+    ],
+    "500": [
+     1
+    ]
    }
   },
   "Waterloo Pl & Crotona Park East": {
@@ -16849,6 +17581,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "River Ave & McClellan St": {
@@ -16969,6 +17706,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Wilkins Ave & Crotona Park E": {
@@ -17077,6 +17819,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Beaver St & Fayette St": {
@@ -17473,6 +18220,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "10 Ave & W 207 St": {
@@ -17521,6 +18273,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "Bushwick Ave & Powers St": {
@@ -17605,6 +18365,14 @@
    "roles": {
     "250": "g_proximate_phase1",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "250": [
+     1
+    ],
+    "500": [
+     1
+    ]
    }
   },
   "Lafayette Ave & Classon Ave": {
@@ -17617,6 +18385,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "Willoughby Ave & Myrtle Ave": {
@@ -17761,6 +18537,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Knickerbocker Ave & George St": {
@@ -17809,6 +18590,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "E 163 St & Tiffany St": {
@@ -17965,6 +18751,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "President St & Henry St": {
@@ -17977,6 +18768,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Kent Ave & N 7 St": {
@@ -18109,6 +18905,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Amsterdam Ave & W 183 St": {
@@ -18169,6 +18970,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "Albemarle Rd & E 21 St": {
@@ -18217,6 +19026,14 @@
    "roles": {
     "250": "g_proximate_phase1",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "250": [
+     1
+    ],
+    "500": [
+     1
+    ]
    }
   },
   "49 Ave & 27 St": {
@@ -18301,6 +19118,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "W 170 St & University Ave": {
@@ -18589,6 +19411,14 @@
    "roles": {
     "250": "g_proximate_phase1",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "250": [
+     1
+    ],
+    "500": [
+     1
+    ]
    }
   },
   "Grove St & Fresh Pond Rd": {
@@ -18997,6 +19827,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "100 St & 37 Ave": {
@@ -19069,6 +19904,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "Center Blvd & 48 Ave": {
@@ -19093,6 +19936,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "Frederick Douglass Blvd & W 139 St": {
@@ -19393,6 +20241,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "60 St & 60 Rd": {
@@ -19693,6 +20546,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Adam Clayton Powell Blvd & W 141 St": {
@@ -19777,6 +20635,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Henry St & Bay St": {
@@ -20089,6 +20952,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "Fairview Ave & Linden St": {
@@ -20137,6 +21005,14 @@
    "roles": {
     "250": "g_proximate_phase1",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "250": [
+     1
+    ],
+    "500": [
+     1
+    ]
    }
   },
   "55 St & Northern Blvd": {
@@ -20269,6 +21145,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase1"
+   },
+   "exposed_phases": {
+    "500": [
+     1
+    ]
    }
   },
   "Prospect Ave & Longwood Ave": {
@@ -20449,6 +21330,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "Amsterdam Ave & W 189 St": {
@@ -21121,6 +22007,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Bergen St & Troy Ave": {
@@ -21277,6 +22168,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "Freeman St & Reverend James A Polite Ave": {
@@ -21457,6 +22356,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Ocean Ave & Crooke Ave": {
@@ -21793,6 +22697,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "Davidson Ave & W Burnside Ave": {
@@ -21889,6 +22798,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "University Ave & Macombs Rd": {
@@ -25860,7 +26774,13 @@
    "nearest_g_dist_m": 393.7,
    "roles": {
     "250": "spillover_buffer",
-    "500": "g_proximate_phase3"
+    "500": "g_proximate_multi_23"
+   },
+   "exposed_phases": {
+    "500": [
+     2,
+     3
+    ]
    }
   },
   "1 Ave & E 118 St": {
@@ -25957,6 +26877,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "DeKalb Ave & Bedford Ave": {
@@ -25968,7 +26896,16 @@
    "nearest_g_dist_m": 199.3,
    "roles": {
     "250": "g_proximate_phase2",
-    "500": "g_proximate_phase2"
+    "500": "g_proximate_multi_23"
+   },
+   "exposed_phases": {
+    "250": [
+     2
+    ],
+    "500": [
+     2,
+     3
+    ]
    }
   },
   "MacDougal St & Rockaway Ave": {
@@ -25993,6 +26930,14 @@
    "roles": {
     "250": "g_proximate_phase2",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "250": [
+     2
+    ],
+    "500": [
+     2
+    ]
    }
   },
   "Seaman Ave & Isham St": {
@@ -26017,6 +26962,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase2"
+   },
+   "exposed_phases": {
+    "500": [
+     2
+    ]
    }
   },
   "Marcy Ave & Gates Ave": {
@@ -26425,6 +27375,11 @@
    "roles": {
     "250": "spillover_buffer",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "500": [
+     3
+    ]
    }
   },
   "Clifton Pl & Bedford Ave": {
@@ -26436,7 +27391,16 @@
    "nearest_g_dist_m": 175.7,
    "roles": {
     "250": "g_proximate_phase2",
-    "500": "g_proximate_phase2"
+    "500": "g_proximate_multi_23"
+   },
+   "exposed_phases": {
+    "250": [
+     2
+    ],
+    "500": [
+     2,
+     3
+    ]
    }
   },
   "2 Ave & E 31 St": {
@@ -26532,7 +27496,16 @@
    "nearest_g_dist_m": 236.0,
    "roles": {
     "250": "g_proximate_phase3",
-    "500": "g_proximate_phase3"
+    "500": "g_proximate_multi_23"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     2,
+     3
+    ]
    }
   },
   "29 St & 40 Ave": {
@@ -26737,6 +27710,14 @@
    "roles": {
     "250": "g_proximate_phase3",
     "500": "g_proximate_phase3"
+   },
+   "exposed_phases": {
+    "250": [
+     3
+    ],
+    "500": [
+     3
+    ]
    }
   },
   "E 24 St & Park Ave S": {

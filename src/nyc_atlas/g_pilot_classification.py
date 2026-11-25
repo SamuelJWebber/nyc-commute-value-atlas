@@ -50,9 +50,15 @@ def main():
                "nearest_g_stop": name_near, "nearest_g_dist_m": round(dmin, 1),
                "roles": {}}
         for R in RADII:
-            if d_any <= R:
-                ph = stop_phase[name_near]
-                rec["roles"][str(R)] = f"g_proximate_phase{ph}"
+            within = [(dd, sid2, nm2) for dd, sid2, nm2 in dists if dd <= R]
+            if within:
+                # every phase in which ANY within-radius stop is closed
+                exposed = sorted({stop_phase[nm2] for _,_,nm2 in within})
+                if len(exposed) == 1:
+                    rec["roles"][str(R)] = f"g_proximate_phase{exposed[0]}"
+                else:
+                    rec["roles"][str(R)] = "g_proximate_multi_" + "".join(map(str, exposed))
+                rec.setdefault("exposed_phases", {})[str(R)] = exposed
             elif d_any <= 1000:
                 rec["roles"][str(R)] = "spillover_buffer"
             else:
