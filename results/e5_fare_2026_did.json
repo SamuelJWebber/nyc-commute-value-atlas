@@ -1,0 +1,119 @@
+{
+ "registry_id": "E5",
+ "event": "NYCT base fare $2.90 -> $3.00 effective 2026-01-04",
+ "sources": {
+  "mta_fares_page": "https://www.mta.info/fares-tolls/2025-changes",
+  "tariff": "https://www.mta.info/document/195636",
+  "stop_coords": "data/subway_stations.json (data.ny.gov 39hk-dx4f, GTFS values, pulled 2026-11-25)"
+ },
+ "params": {
+  "near_m": 250,
+  "far_m": 500,
+  "pre": [
+   "2025-11-10",
+   "2025-12-31"
+  ],
+  "post": [
+   "2026-01-05",
+   "2026-02-13"
+  ],
+  "holidays_excluded": [
+   [
+    "2025-11-27",
+    "2025-11-28"
+   ],
+   [
+    "2025-12-22",
+    "2026-01-01"
+   ],
+   [
+    "2024-11-28",
+    "2024-11-29"
+   ],
+   [
+    "2024-12-22",
+    "2025-01-01"
+   ]
+  ]
+ },
+ "n_days": {
+  "pre": 40,
+  "post": 40,
+  "yoy_pre": 40,
+  "yoy_post": 40
+ },
+ "headline_2026": {
+  "NEAR_SUBWAY_250M": {
+   "n_stations": 710,
+   "pre": 59.725,
+   "post": 34.724,
+   "change": -25.002,
+   "pct_change": -41.86
+  },
+  "FAR_500M": {
+   "n_stations": 657,
+   "pre": 28.547,
+   "post": 17.13,
+   "change": -11.416,
+   "pct_change": -39.99
+  },
+  "pct_did_near_minus_far": -1.87
+ },
+ "yoy_treated_baseline_2025": {
+  "NEAR_SUBWAY_250M": {
+   "n_stations": 706,
+   "pre": 64.46,
+   "post": 44.303,
+   "change": -20.156,
+   "pct_change": -31.27
+  },
+  "FAR_500M": {
+   "n_stations": 632,
+   "pre": 31.769,
+   "post": 22.489,
+   "change": -9.28,
+   "pct_change": -29.21
+  },
+  "pct_did_near_minus_far": -2.06
+ },
+ "diff_vs_treated_baseline": 0.19,
+ "pretrend_weekly_means": {
+  "2025-11-10..2025-11-14": {
+   "NEAR_SUBWAY_250M": 75.083,
+   "FAR_500M": 35.886,
+   "ratio_near_over_far": 2.092
+  },
+  "2025-11-17..2025-11-21": {
+   "NEAR_SUBWAY_250M": 75.224,
+   "FAR_500M": 36.204,
+   "ratio_near_over_far": 2.078
+  },
+  "2025-11-24..2025-11-28": {
+   "NEAR_SUBWAY_250M": 62.445,
+   "FAR_500M": 31.559,
+   "ratio_near_over_far": 1.979
+  },
+  "2025-12-01..2025-12-05": {
+   "NEAR_SUBWAY_250M": 57.123,
+   "FAR_500M": 28.436,
+   "ratio_near_over_far": 2.009
+  },
+  "2025-12-08..2025-12-12": {
+   "NEAR_SUBWAY_250M": 55.288,
+   "FAR_500M": 27.098,
+   "ratio_near_over_far": 2.04
+  },
+  "2025-12-15..2025-12-19": {
+   "NEAR_SUBWAY_250M": 48.4,
+   "FAR_500M": 23.072,
+   "ratio_near_over_far": 2.098
+  }
+ },
+ "limits": [
+  "A16/A17 (Citi Bike's own Jan 2026 price increases) are system-wide common shocks in the same month - entanglement documented, not resolved.",
+  "YoY reference contains the congestion-pricing launch (E2): treated baseline, not a clean control year.",
+  "+3.4% fare change is small; daily station noise likely swamps it - weak standalone per the registry.",
+  "Descriptive association; no inference intervals; weather is a common shock.",
+  "Groups per contrast are restricted to stations with any ride in that contrast's windows (stations closed before a window would otherwise average in zeros)."
+ ]
+}

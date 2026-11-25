@@ -109,13 +109,16 @@ status line records what happened when it was tested.
   differential-exposure design.
 
 ### E5 - Subway/bus base fare $2.90 -> $3.00 - WEAK candidate standalone
-- What/date: MTA Board approved 2025-09-30; effective with the January
-  2026 OMNY rollout. The EXACT effective date must be verified from an
-  official MTA source before any event window is built; do not use the
-  "January 2026" generalization.
+- What/date: MTA Board approved 2025-09-30; effective 2026-01-04
+  (VERIFIED 2026-11-25 against the NYCTA Passenger Tariff effective
+  January 4, 2026 and mta.info/fares-tolls/2025-changes).
 - Mechanism: substitute price rises - could push short trips to bike share.
 - Problem: same month as Citi Bike's own Jan 2026 increases - entangled;
-  system-wide. Use as covariate/context, not as its own event study.
+  system-wide. EXECUTED-DESCRIPTIVE anyway (run 22, e5_fare_study.py,
+  results/e5_fare_2026_did.json): near-subway (250m) vs far (>500m)
+  pct differential -1.87pp vs -2.06pp in the treated-baseline YoY window,
+  diff +0.19pp - null, consistent with the weak-standalone assessment.
+  Entanglement with A16/A17 documented, not resolved.
 - Source: https://www.mta.info/press-release/mta-board-adopts-fare-and-toll-increases-take-effect-january-2026
 
 ### E6 - G train 2026 weekend closures - MODERATE candidate (pending enumeration)
@@ -214,8 +217,13 @@ in the count - a documented rejection is completed research, not a deletion):
   exist - extension queued).
 - A15-A17 Citi Bike price dates: 3, EXECUTED-DESCRIPTIVE
   (price_diffstudy.py, results/price_diffstudy_v1.json).
-- E2 congestion pricing launch: 1, CANDIDATE-CORROBORATED.
-- E5 subway fare hike: 1, CANDIDATE-CORROBORATED (weak standalone).
+- E2 congestion pricing launch: 1, EXECUTED-DESCRIPTIVE (run 21,
+  e2_congestion_study.py, results/e2_congestion_2025_did.json; A15
+  same-week entanglement documented; pct-change differential primary).
+- E5 subway fare hike: 1, EXECUTED-DESCRIPTIVE (run 22,
+  e5_fare_study.py, results/e5_fare_2026_did.json; exact effective date
+  2026-01-04 verified from MTA tariff + fares page; near-subway vs far
+  differential null, as expected for a +3.4% change).
 - E3 service-area expansion: 1, BLOCKED on per-station install dating.
 Non-counted: E4/E6 containers; E7 (no discrete event); E8 (control, not a
 treatment candidate); E9/E10 (queues); Nov 27-30 future window; December
@@ -500,7 +508,7 @@ E1 counted once, not as three phases; model runs counted separately)
 
 - TESTED-REJECTED - 1 entry: E1 (three dated phase windows under one
   candidate ID; comparison invalid on all three).
-- EXECUTED - 36 entries: A22+A23 (run 3, results/g_weekend_clintonhill_febmar2025_did.json);
+- EXECUTED - 38 entries: A22+A23 (run 3, results/g_weekend_clintonhill_febmar2025_did.json);
   A24 (run 7, results/g_weekend_north_jun2025_partial_did.json); A25-A28
   (run 1, results/g_weekend_north_julaug2025_did.json); A29 (run 2,
   results/g_weekend_north_oct2025_did.json); A30+A31 (run 4,
@@ -514,7 +522,11 @@ E1 counted once, not as three phases; model runs counted separately)
   A15-A17 price differentials (run 19, descriptive,
   src/nyc_atlas/price_diffstudy.py, results/price_diffstudy_v1.json); A51
   F/M swap (run 20, descriptive, src/nyc_atlas/fm_swap_study.py,
-  results/fm_swap_2025_did.json).
+  results/fm_swap_2025_did.json); E2 congestion launch (run 21,
+  descriptive, src/nyc_atlas/e2_congestion_study.py,
+  results/e2_congestion_2025_did.json); E5 fare hike (run 22,
+  descriptive, src/nyc_atlas/e5_fare_study.py,
+  results/e5_fare_2026_did.json).
 - RESEARCHED-REJECTED - 5 entries: A4, A8, A10, A11, A12 (official MTA
   ridership shows all G-only stations open at normal levels those weekends;
   rejection scoped to G-only-station exposure - southern F-shared-segment
@@ -525,15 +537,16 @@ E1 counted once, not as three phases; model runs counted separately)
   E3 (per-station install dating unavailable; first_active is first
   observed ride, not install date); A13, A14 (price-event pre windows
   2023-12..2024-08 not built; panels start 2024-09 - extension queued).
-- QUEUED, FEASIBLE, UNEXECUTED - 2 entries: E2 (congestion pricing launch);
-  E5 (subway fare hike, weak standalone).
+- QUEUED, FEASIBLE, UNEXECUTED - 0 entries. All 50 unique candidate IDs
+  adjudicated: 36 executed + 1 tested-rejected (37 explored), 5
+  researched-rejected, 5 blocked, 1 prospective; 2 extension queues
+  remain (A13/A14 pre-window panels; A18/A19 202611 tripdata).
 - PROSPECTIVE - 1 entry: A52 (member e-bike fare cap announced 2026-11-23,
   effective 2027; blocked on post-effective tripdata - never report as a
   completed study).
-- Total: 1 + 36 + 5 + 5 + 2 + 1 = 50 unique candidate IDs. Explored =
-  TESTED-REJECTED + EXECUTED = 37. "50" means researched/adjudicated
-  candidates, NOT executed; 2 feasible executions remain (E2/E5 citywide
-  events need design choices).
+- Total: 1 + 38 + 5 + 5 + 0 + 1 = 50 unique candidate IDs. Explored =
+  TESTED-REJECTED + EXECUTED = 39. "50" means researched/adjudicated
+  candidates; every feasible execution is now done.
 
 ### Remaining research queues (reference; 50/50 reached)
 

@@ -1,0 +1,174 @@
+{
+ "registry_id": "E2",
+ "event": "Congestion pricing (CBD tolling) started 2025-01-05",
+ "source": "governor.ny.gov 2024 announcement + MTA; verified 2026-11-25",
+ "input_sha256": {
+  "202411-citibike-tripdata.zip": "92912a6907ea5029907dd6c95d80cbf7cd3560f2da5014ab23dbee1851189a88",
+  "202412-citibike-tripdata.zip": "c83f6e01ef4a288a3940ae08373593bd282cbe7dee6e79a854ba993486b0cdeb"
+ },
+ "panels": [
+  "results/station_day_202411.json",
+  "results/station_day_202412.json",
+  "results/station_day_202501.json",
+  "results/station_day_202502.json"
+ ],
+ "params": {
+  "cbd_box": {
+   "lat": [
+    40.7,
+    40.764
+   ],
+   "lng": [
+    -74.02,
+    -73.94
+   ]
+  },
+  "manhattan_north_box": {
+   "lat": [
+    40.764,
+    40.83
+   ],
+   "lng": [
+    -74.02,
+    -73.92
+   ]
+  },
+  "pre": [
+   "2024-11-04",
+   "2025-01-03"
+  ],
+  "post": [
+   "2025-01-06",
+   "2025-02-14"
+  ],
+  "holidays_excluded": [
+   [
+    "2024-11-28",
+    "2024-11-29"
+   ],
+   [
+    "2024-12-22",
+    "2025-01-01"
+   ]
+  ]
+ },
+ "n_days": {
+  "pre": 48,
+  "post": 40,
+  "pre_weekdays": 35,
+  "post_weekdays": 30
+ },
+ "headline_all_days": {
+  "TREATED_CBD": {
+   "n_stations": 515,
+   "pre": 114.937,
+   "post": 77.314,
+   "change": -37.623,
+   "pct_change": -32.73
+  },
+  "CONTROL_ALL_OUTSIDE": {
+   "n_stations": 1653,
+   "pre": 28.766,
+   "post": 18.33,
+   "change": -10.435,
+   "pct_change": -36.28
+  },
+  "CONTROL_MANHATTAN_NORTH": {
+   "n_stations": 287,
+   "pre": 64.761,
+   "post": 41.352,
+   "change": -23.409,
+   "pct_change": -36.15
+  },
+  "did_vs_all_outside": -27.188,
+  "did_vs_manhattan_north": -14.214,
+  "pct_did_vs_all_outside": 3.55,
+  "pct_did_vs_manhattan_north": 3.42
+ },
+ "sensitivity_weekdays": {
+  "TREATED_CBD": {
+   "n_stations": 515,
+   "pre": 122.34,
+   "post": 82.125,
+   "change": -40.214,
+   "pct_change": -32.87
+  },
+  "CONTROL_ALL_OUTSIDE": {
+   "n_stations": 1653,
+   "pre": 29.902,
+   "post": 19.049,
+   "change": -10.853,
+   "pct_change": -36.3
+  },
+  "CONTROL_MANHATTAN_NORTH": {
+   "n_stations": 287,
+   "pre": 68.556,
+   "post": 43.696,
+   "change": -24.86,
+   "pct_change": -36.26
+  },
+  "did_vs_all_outside": -29.361,
+  "did_vs_manhattan_north": -15.354,
+  "pct_did_vs_all_outside": 3.43,
+  "pct_did_vs_manhattan_north": 3.39
+ },
+ "pretrend_weekly_means": {
+  "2024-11-04..2024-11-08": {
+   "TREATED_CBD": 178.075,
+   "CONTROL_ALL_OUTSIDE": 43.109,
+   "CONTROL_MANHATTAN_NORTH": 99.038,
+   "ratio_cbd_vs_all_outside": 4.131,
+   "ratio_cbd_vs_manhattan_north": 1.798
+  },
+  "2024-11-11..2024-11-15": {
+   "TREATED_CBD": 146.41,
+   "CONTROL_ALL_OUTSIDE": 34.964,
+   "CONTROL_MANHATTAN_NORTH": 80.692,
+   "ratio_cbd_vs_all_outside": 4.187,
+   "ratio_cbd_vs_manhattan_north": 1.814
+  },
+  "2024-11-18..2024-11-22": {
+   "TREATED_CBD": 122.993,
+   "CONTROL_ALL_OUTSIDE": 29.727,
+   "CONTROL_MANHATTAN_NORTH": 67.256,
+   "ratio_cbd_vs_all_outside": 4.137,
+   "ratio_cbd_vs_manhattan_north": 1.829
+  },
+  "2024-11-25..2024-11-29": {
+   "TREATED_CBD": 87.657,
+   "CONTROL_ALL_OUTSIDE": 24.687,
+   "CONTROL_MANHATTAN_NORTH": 57.498,
+   "ratio_cbd_vs_all_outside": 3.551,
+   "ratio_cbd_vs_manhattan_north": 1.525
+  },
+  "2024-12-02..2024-12-06": {
+   "TREATED_CBD": 107.254,
+   "CONTROL_ALL_OUTSIDE": 25.791,
+   "CONTROL_MANHATTAN_NORTH": 59.472,
+   "ratio_cbd_vs_all_outside": 4.159,
+   "ratio_cbd_vs_manhattan_north": 1.803
+  },
+  "2024-12-09..2024-12-13": {
+   "TREATED_CBD": 97.722,
+   "CONTROL_ALL_OUTSIDE": 22.882,
+   "CONTROL_MANHATTAN_NORTH": 51.51,
+   "ratio_cbd_vs_all_outside": 4.271,
+   "ratio_cbd_vs_manhattan_north": 1.897
+  },
+  "2024-12-16..2024-12-20": {
+   "TREATED_CBD": 102.753,
+   "CONTROL_ALL_OUTSIDE": 25.075,
+   "CONTROL_MANHATTAN_NORTH": 57.487,
+   "ratio_cbd_vs_all_outside": 4.098,
+   "ratio_cbd_vs_manhattan_north": 1.787
+  }
+ },
+ "limits": [
+  "A15 price increase (2025-01-06) lands the same week: system-wide common shock in levels, possible interaction with the toll response - entanglement documented, not resolved.",
+  "No YoY baseline (Jan 2024 panels not built); raw pre/post + control differential only.",
+  "Descriptive association; no inference intervals; weather is a common shock.",
+  "Treatment is station location inside the CBD, a proxy for zone-related demand, not individual tolled trips.",
+  "Levels fall steeply into winter, so level DiD overstates a treated decline; read the pct_change differential as the primary contrast.",
+  "Groups per contrast are restricted to stations with any ride in that contrast's windows."
+ ]
+}
