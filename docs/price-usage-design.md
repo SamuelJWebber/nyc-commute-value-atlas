@@ -4,11 +4,14 @@ Question (Sam, 2026-11-25): did Citi Bike price increases affect usage, and did
 they shift riders off e-bikes onto classic bikes?
 
 This document fixes the design BEFORE the data pulls. Scope: NYC monthly
-tripdata around the verified price events, with year-over-year same-month
-contrasts as the seasonality control. This is retrospective association
-analysis. It cannot isolate causality: no rider-level panel exists (tripdata
-has no rider IDs), prices changed system-wide so there is no untreated NYC
-control group, and supply (fleet, stations, service area) grew over the same
+tripdata around the verified price events, analyzed as a DESCRIPTIVE YoY
+event study: same-calendar-month comparisons across years, with matched
+pre/post seasonal baselines on both sides of each January event. This is
+retrospective association analysis. It cannot isolate causality: no
+rider-level panel exists (tripdata has no rider IDs), prices changed
+system-wide so there is no untreated NYC control group (the YoY comparison
+months have their own price events - they are treated baselines, not
+controls), and supply (fleet, stations, service area) grew over the same
 period. Every result will be stated with those limits.
 
 ## Verified price events (member e-bike per-minute, NYC)
@@ -22,6 +25,11 @@ period. Every result will be stated with those limits.
 | announced 2027-01-19 | cap -> $3.65 | $3.65 | freeze through 2029-05-26 | | NYC Mayor's Office 2026-11-23 (recorded in bike_fares.ANNOUNCED_2027) |
 
 Cumulative member e-bike rate Jan 2024 -> Jan 2026: $0.17 -> $0.27 (+58.8%).
+The January 2026 event has TWO separate effective dates: per-minute/cap
+rates on Jan 5, the annual membership fee on Jan 28. January 2026 is
+therefore a fractional-treatment month at monthly resolution (4 days at old
+rates, 23 days partially treated, full stack only from Jan 28); it is
+reported but excluded from headline pre/post averages in a sensitivity cut.
 
 Not yet verified (extension work): exact NJ member rate before Jan 2026
 (page states only the new $0.23); non-member NYC ebike rate in 2025
@@ -49,35 +57,58 @@ Not yet verified (extension work): exact NJ member rate before Jan 2026
 
 ## v1 scope
 
-Focal event: January 2026 increase (largest combined shock: per-minute +8%,
-cap +8%, annual fee +8.6%).
+Focal event: the January 2026 increase (per-minute +8% and cap +8% on
+Jan 5; annual fee +8.6% on Jan 28). No claim is made that it is the largest
+shock; the July 2024 per-minute increase (+20%) was larger on that margin,
+and no comparable impact basis exists for ranking the combined events.
 
-Months (12): Sep-Dec 2025 (pre) + Jan-Apr 2026 (post) as the event window,
-and Jan-Apr 2025 as the YoY same-month control. Oct 2026 is already done;
-May-Oct 2026 and Sep-Dec 2024 (pre-period YoY control, tests whether the
-2024->2025 change continued a trend) are extensions.
+Months (16): Sep-Dec 2024 and Sep-Dec 2025 give matched pre/post seasonal
+baselines on both sides of the Jan 2025 and Jan 2026 events; Jan-Apr 2025
+and Jan-Apr 2026 give the post-event winter/spring months. Oct 2026 is
+already aggregated. May-Oct 2026 is an extension.
+
+Per-month data quality: HTTP HEAD only proves a zip exists. Each downloaded
+month is validated before use: expected CSV columns present in every part,
+row counts, skipped/malformed row counts and duplicate-ride counts recorded
+in the result JSON as data-quality evidence; a month that fails validation
+is reported, not silently used.
 
 ## Metrics per month (from aggregate_month_zip output)
 
 - rides per day (usage level)
 - e-bike share of rides: overall, and split by member vs casual
   (the substitution signal Sam asked about)
-- member vs casual share of rides (annual-fee shock could shift plan mix)
+- member vs casual share of rides. member_casual is the rider's
+  membership status at ride time, NOT plan identity: it cannot separate
+  annual from monthly members, so it cannot measure an annual-fee response;
+  it is reported only as the member-classified ride share, with that
+  qualification.
+- ABSOLUTE rides/day for each bike type alongside every share. A falling
+  e-bike share can come from fleet-mix changes or classic-rider growth
+  rather than individual switching; levels plus fleet supply denominators
+  (below) are required before reading a share shift as substitution.
 - duration histogram by rider x bike (already produced): do member e-bike
   rides shorten after the increase (rate is per minute), and does the
   <=45-min cap bunching move?
 
 ## Identification approach
 
-- Primary contrast: YoY same-month. E-bike share of member rides in
-  Jan-Apr 2026 vs Jan-Apr 2025 differences out seasonality at month
-  resolution. Both periods sit under elevated prices, so this estimates the
-  incremental association of the 2026 increase, not the full price effect.
-- Secondary: within 2025-26 season pre/post (Sep-Dec 2025 vs Jan-Apr 2026),
-  interpreted only together with the YoY deltas.
-- Placebo/trend check (extension): the same YoY contrasts for 2024->2025,
-  where the January event was small (+$0.01) but July 2024 was large; a
-  smooth pre-existing e-bike-share trend would show up there.
+- Primary contrast: YoY same-month, e.g. e-bike share of member-classified
+  rides in Jan-Apr 2026 vs Jan-Apr 2025, which differences out seasonality
+  at month resolution. Both sides sit under treated baselines (the Jan 2025
+  event applies to the 2025 months), so this is the association of the 2026
+  increase on an already-treated baseline, not a treated-vs-control estimate
+  and not the full price effect.
+- Matched seasonal baseline: Sep-Dec 2024 vs Sep-Dec 2025 (both pre the
+  respective January events, but the 2025 months carry the July 2024 +
+  Jan 2025 rates) shows the YoY change WITHOUT a new January shock between
+  them; comparing that delta to the Jan-Apr YoY delta is the core
+  descriptive structure. January months are fractional-treatment and shown
+  separately.
+- Trend check: the Sep-Dec 2024 -> Sep-Dec 2025 delta itself describes the
+  e-bike-share trend across the July 2024 + Jan 2025 events; a smooth
+  pre-existing upward or downward share trend would qualify any Jan 2026
+  reading.
 - Confound controls: e-bike share of the active fleet and station count from
   monthly operating reports; the 250-station Bronx/Queens/Brooklyn expansion
   (announced on the 2026 price page) adds both supply and new riders -
@@ -97,8 +128,9 @@ May-Oct 2026 and Sep-Dec 2024 (pre-period YoY control, tests whether the
 
 ## Execution plan
 
-1. Download + aggregate the 12 v1 months with the existing streaming
-   aggregator (offline-tested), one result JSON per month in results/.
+1. Download + validate + aggregate the 15 remaining v1 months with the
+   existing streaming aggregator (offline-tested), one result JSON per
+   month in results/; validation failures are reported, not worked around.
 2. Analysis module `bike_price_usage.py`: loads monthly aggregates, computes
    the metrics and YoY/pre-post contrasts, emits results/price_usage_v1.json.
    Offline fixture tests.
