@@ -16,6 +16,22 @@ plus a sha256 sidecar.
 
 ## Versions
 
+### v42 - HEAD a2e55f6 (2026-11-25) - all 50 candidates adjudicated; runs 19-22 (A15-A17, A51, E2, E5); A49 rerun record
+- sha256 (assembled bundle): 6de1ca576bf859e28ce3312146fc2c4ce7b46d08fa048837ad66459287f20f46
+- part00: Drive id `1vrmHs4MKAchMiwUR-yM-BaiX94ieSYcX` (15,728,640 bytes)
+- part01: Drive id `1QMoCXlFv3gw04qCEWiBgCwshy5h8HsOo` (15,728,640 bytes)
+- part02: Drive id `1aR60zyJk8rkeglYSzhDO987A_hKt6FPC` (6,954,160 bytes)
+- sidecar: `nyc-atlas-v42-parts.sha256`, Drive id `1ELckYF8yeO4SIy-V6VuNondWvxQwez2i`
+- Transport validation 2026-11-25: parts re-downloaded from Drive,
+  concatenation hash matched the assembled-bundle sha256, fresh clone from
+  the re-downloaded bytes showed HEAD a2e55f6 with results/fm_swap_2025_did.json
+  and results/e5_fare_2026_did.json present.
+- Code archive (same tree, working-copy form): `nyc-atlas-code-a2e55f6.tgz.part00/01/02`,
+  Drive ids `1qGtKbggEdvTKg20qfKuBt1VksUHDRwUy`, `1gfso_hzZSIbBtraWFje8_AL74y_mJBfc`,
+  `11eycg5LoQaiRInp6Lx6D737Zo2oRNvCc`; sidecar `nyc-atlas-code-a2e55f6.sha256`,
+  Drive id `11l2dfk_3EXJqlwWi5jZ0vzLujf2sXcQI`; assembled tgz sha256
+  e9b1042d80c2fe6afaa261770abe0d9148aa5b7627396a78aa5d1c679a183d7c.
+
 ### v41 - HEAD 1fbaa3f (2026-11-25) - runs 8-18 corrections, 202404 panel, full-sample primaries
 - sha256 (assembled bundle): fba6caf17783683f979e020f98534de8309f67693c53a714d956c77358e02b4f
 - part-aa: Drive id `1ytKRWvs7HKy_NLJJwD8ace5Lg8xynrE3` (16,000,000 bytes)
