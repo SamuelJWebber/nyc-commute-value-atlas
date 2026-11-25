@@ -124,3 +124,35 @@ def test_committed_docs_index_html_matches_fresh_build(tmp_path: Path) -> None:
     assert COMMITTED_HTML.exists(), "docs/index.html must be generated and committed"
     fresh_path = build_dashboard(FIXTURE_PATH, tmp_path / "index.html")
     assert COMMITTED_HTML.read_text(encoding="utf-8") == fresh_path.read_text(encoding="utf-8")
+
+
+def _tiny_bike_summary() -> dict:
+    return {"cost": {
+        "totals": {"rides": 100, "own_plan_fees_total_usd": 1234.5},
+        "groups": {"member|classic_bike": {
+            "rides": 100, "member_cost_mean": 0.1, "casual_cost_mean": 5.4,
+            "own_plan_le_subway_share": 0.995}},
+        "neighborhoods": {
+            "East <Village>": {"rides": 100, "own_plan_fees_mean": 1.88,
+                               "ebike_share": 0.65},
+            "OUTSIDE_ATLAS_NEIGHBORHOODS": {"rides": 50}},
+        "subway_comparison": {"base_fare_usd": 3.0, "verified": "2026-11-25"},
+        "fare_verified": "2026-11-25"}}
+
+
+def test_bike_october_section_renders_when_summary_provided() -> None:
+    atlas = score_atlas(FIXTURE_PATH)
+    html_text = render_dashboard_html(atlas, _tiny_bike_summary())
+    assert "Citi Bike, October 2026" in html_text
+    assert "marginal counterfactual pricing" in html_text
+    assert "Member · classic" in html_text
+    assert "99.5%" in html_text
+    # injected neighborhood name is escaped, not raw
+    assert "East &lt;Village&gt;" in html_text
+    assert "East <Village>" not in html_text
+
+
+def test_bike_october_section_omitted_without_summary() -> None:
+    atlas = score_atlas(FIXTURE_PATH)
+    html_text = render_dashboard_html(atlas)
+    assert "Citi Bike, October 2026" not in html_text

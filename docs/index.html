@@ -862,6 +862,49 @@
     </div>
   </section>
 
+  <section aria-label="Citi Bike October 2026 usage and price">
+    <div class="section-head">
+      <h2>Citi Bike, October 2026: Usage &times; Price</h2>
+      <span class="meta-pill">marginal counterfactual pricing &middot; not revenue</span>
+    </div>
+    <div class="method-grid">
+      <div class="panel">
+        <h2>What October rides cost under 2026 fares</h2>
+        <p class="panel-sub">5,087,442 published rides re-priced
+        per ride from tripdata durations (per-minute fees rounded up; member e-bike
+        capped at $5.40 for &le;45-min rides touching Manhattan). Own-plan marginal
+        fees total $19,530,534.92. Membership fixed
+        fee is not amortised; NJ rates, day-pass grouping and Bike Angels credits are
+        not modeled, so this is counterfactual pricing, not revenue.</p>
+        <div class="table-wrap">
+          <table class="sources-table">
+            <thead><tr><th>Rider &middot; bike</th><th class="num">Rides</th><th class="num">Member mean</th><th class="num">Casual mean</th><th class="num">&le; subway fare</th></tr></thead>
+            <tbody><tr><td>Member · classic</td><td class="num">1,146,005</td><td class="num">$0.17</td><td class="num">$5.43</td><td class="num">99.5%</td></tr><tr><td>Member · e-bike</td><td class="num">3,034,683</td><td class="num">$3.07</td><td class="num">$9.95</td><td class="num">60.8%</td></tr><tr><td>Casual · classic</td><td class="num">198,933</td><td class="num">$1.02</td><td class="num">$7.23</td><td class="num">0.0%</td></tr><tr><td>Casual · e-bike</td><td class="num">707,821</td><td class="num">$4.34</td><td class="num">$12.13</td><td class="num">0.0%</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Against the subway &amp; across neighborhoods</h2>
+        <p class="panel-sub">Share of rides whose marginal own-plan fee beats one MTA
+        base fare ($3.00, mta.info verified
+        2026-11-25); ignores transfers, trip length
+        and the OMNY weekly cap. Fares verified 2026-11-25
+        on citibikenyc.com took effect January 2026, so they are the fares October
+        riders faced. Highest dock turnover (one-shot GBFS capacity read): Pier 61 at Chelsea Piers ~26.4, Cleveland Pl &amp; Spring St ~25.3, Great Jones St ~23.6 rides/dock/day.</p>
+        <div class="table-wrap">
+          <table class="sources-table">
+            <thead><tr><th>Start neighborhood</th><th class="num">Rides</th><th class="num">Own-plan mean</th><th class="num">e-bike share</th></tr></thead>
+            <tbody><tr><td>Riverdale</td><td class="num">2,844</td><td class="num">$5.24</td><td class="num">96%</td></tr><tr><td>Bay Ridge</td><td class="num">10,309</td><td class="num">$4.72</td><td class="num">68%</td></tr><tr><td>Washington Heights</td><td class="num">25,389</td><td class="num">$4.63</td><td class="num">87%</td></tr><tr><td>Bushwick</td><td class="num">94,050</td><td class="num">$4.31</td><td class="num">76%</td></tr><tr><td>Ridgewood</td><td class="num">32,024</td><td class="num">$4.30</td><td class="num">81%</td></tr></tbody>
+          </table>
+        </div>
+        <p class="panel-sub" style="margin-bottom:0;">Top 5 curated neighborhoods by
+        own-plan mean. 61% of rides start outside the curated atlas neighborhoods. Dock empty/full availability is not
+        sampled (collector deliberately off), so nothing here speaks to whether a
+        bike was findable at a given moment.</p>
+      </div>
+    </div>
+  </section>
+
   <section aria-label="Methodology and provenance">
     <div class="section-head">
       <h2>Methodology &amp; Data-Source Provenance</h2>
