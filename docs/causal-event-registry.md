@@ -175,29 +175,57 @@ Status taxonomy (kept separate, never merged into one number):
   yet run.
 - CANDIDATE-PLANNED: dates from MTA planned-service publications; NOT
   execution-ready until the closure is corroborated as actually run.
+- CANDIDATE-PROXY: exposure inferred from official MTA ridership data by
+  our threshold detector; NOT confirmed by independent official service
+  evidence. Low entries can have other causes (feed/payment gaps, gate
+  closures, demand shocks); the >=2-station rule and the 15% threshold
+  make a pure demand shock implausible (closed days read 1-61 entries vs
+  thousands; holiday weekends dip only to 50-65% of median), but proxy
+  stays proxy until an official source confirms segment and window.
+- CANDIDATE-OFFICIAL: official MTA service evidence content-verified for
+  the specific window and segment.
+- RESEARCHED-REJECTED: researched and rejected with evidence (e.g. no
+  exposure). Retained in the candidate count: rejection is a result.
 - BLOCKED: real event, execution blocked on a named gap.
 - UNRESEARCHED: queue slot, no verified date yet.
 
-DEDUP LEDGER (current unique count: 42/50):
+DEDUP LEDGER (current unique count: 47/50; rejected candidates retained
+in the count - a documented rejection is completed research, not a deletion):
 - E1 phases P1/P2/P3 (2024-06-28, 07-05, 08-12): 3, TESTED-REJECTED.
-- G-2026 weekends corroborated ACTUAL (A1, A2, A3, A5, A6, A7, A9): 7,
-  CANDIDATE-CORROBORATED.
-- G closure weekends detected in ridership (A20-A41): 22,
-  CANDIDATE-CORROBORATED (method-validated own detection; 2025 events need
-  station-day pulls before execution).
+- A1 G-2026 Apr 17-20: 1, CANDIDATE-OFFICIAL (MTA Weekender content
+  verified) + proxy-detected.
+- A2, A3, A5, A6, A7, A9 G-2026 weekends: 6, CANDIDATE-PROXY (press
+  announcements support A2/A7/A9; official segment/window confirmation
+  pending for all six).
+- A20-A41 detected closure weekends 2024-2026: 22, CANDIDATE-PROXY.
+- A4, A8, A10, A11, A12: 5, RESEARCHED-REJECTED (official ridership shows
+  all G-only stations open at normal levels those weekends; high north
+  entries rule out a full north closure but NOT southern F-shared-segment
+  exposure, which this method cannot see - rejection is scoped to
+  G-only-station exposure).
 - A18-A19 G-2026 partial stop-skip weekends: 2, CANDIDATE-PLANNED + BLOCKED
   on 202611 tripdata publication.
-- A13-A17 Citi Bike price dates: 5, CANDIDATE-CORROBORATED (system-wide;
-  differential-exposure designs only).
+- A13-A17 Citi Bike price dates: 5, CANDIDATE-CORROBORATED (officially
+  dated; system-wide; differential-exposure designs only).
 - E2 congestion pricing launch: 1, CANDIDATE-CORROBORATED.
-- E3 service-area expansion: 1, BLOCKED on per-station install dating.
 - E5 subway fare hike: 1, CANDIDATE-CORROBORATED (weak standalone).
-REJECTED-NO-EXPOSURE (documented, not counted): A4, A8, A10, A11, A12 -
-  official ridership shows all G-only stations open at normal levels on
-  those weekends.
+- E3 service-area expansion: 1, BLOCKED on per-station install dating.
 Non-counted: E4/E6 containers; E7 (no discrete event); E8 (control, not a
 treatment candidate); E9/E10 (queues); Nov 27-30 future window; December
 cancellation (placebo, not a treatment).
+Dedup notes: 2024 weekends inside E1 phase windows (Jul 6 - Aug 31
+detections) ARE the E1 exposures, never separate candidates. No date
+appears twice in the ledger (checked A20-A41 against E1/E6 windows).
+Method limitations (detector): F-shared stretch south of Hoyt-Schermerhorn
+invisible (counts are a floor); reroutes that keep stations open invisible;
+our 2024 count (11) differs from NYCuriosity's published 12 - unresolved,
+likely a threshold or scope difference; station IDs verified 10 complexes
+(282,283,284,286-292; id 285 does not exist; Lorimer/Metropolitan is
+L-shared and correctly excluded); identical IDs in both ridership datasets.
+Endogeneity guard: treatment windows are defined ONLY from subway-side
+data (MTA ridership, official pages), never from Citi Bike outcomes.
+Exploratory proxy-window estimates may run but must be labeled
+proxy-treatment, exploratory.
 
 ### Batch 1 (GROUNDED 2026-11-25): 14 G-2026 closure weekends (12 full + 2 partial) + 5 Citi Bike price dates = 19 atomic candidates
 
@@ -210,34 +238,34 @@ positive actual evidence; Kaggle dock-availability covers only through
 - A1 2026-04-17 to 04-20, full closure (segment not recorded in snapshot).
   Status: planned; corroboration pending. Feasible: tripdata Apr 2026 +
   station-day panel (202604 done).
-  Detection: CORROBORATED ACTUAL (ridership detection 2026-04-18, all 6 north stations dark; MTA Weekender Apr 17-20 official page also confirms segment Court Sq to Bedford-Nostrand).
+  Detection: OFFICIAL + PROXY: MTA Weekender Apr 17-20 page content verified ("trains aren't running between Court Sq and Bedford-Nostrand Avs") AND ridership proxy detection 2026-04-18 (ridership detection 2026-04-18, all 6 north stations dark; MTA Weekender Apr 17-20 official page also confirms segment Court Sq to Bedford-Nostrand).
 - A2 2026-05-29 to 06-01, Bedford-Nostrand Avs to Church Av. Status:
   planned; corroboration pending. Feasible: 202605/202606 panels (done) +
   Kaggle 2026 availability.
-  Detection: CORROBORATED ACTUAL (2026-05-30, south segment Classon/Clinton-Washington/Fulton dark = Bedford-Nostrand to Hoyt-Schermerhorn; PIX11 2026-05-28 contemporaneous).
+  Detection: EXPOSURE PROXY (ridership-inferred, official service evidence still pending except where a verified official page is named) (2026-05-30, south segment Classon/Clinton-Washington/Fulton dark = Bedford-Nostrand to Hoyt-Schermerhorn; PIX11 2026-05-28 contemporaneous).
 - A3 2026-06-06 to 06-07, full closure. Status: planned (announced list).
   Feasible: 202606 panel + Kaggle.
-  Detection: CORROBORATED ACTUAL but exposure differs from plan label: 2026-06-06 detection shows NORTH partial (5 stations, Court Sq to Nassau Av pattern), not a full closure. Use actual exposure, not the announced one.
+  Detection: EXPOSURE PROXY (ridership-inferred, official service evidence still pending except where a verified official page is named) but exposure differs from plan label: 2026-06-06 detection shows NORTH partial (5 stations, Court Sq to Nassau Av pattern), not a full closure. Use actual exposure, not the announced one.
 - A4 2026-06-12 to 06-15, full closure. Status: planned (announced list).
   Feasible: 202606 panel + Kaggle.
   Detection: REJECTED-NO-EXPOSURE. Ridership at all ten G-only stations was normal on 2026-06-13/14 (e.g. Greenpoint Av ~7,000+ entries vs ~20 when actually closed). No station-closing exposure occurred on the G-only stretch this weekend; any work was on the F-shared southern stretch (invisible to this detector) or did not run. Not a usable treatment for Greenpoint exposure designs; retained as documentation, NOT counted.
 - A5 2026-06-19 to 06-22, Court Sq to Bedford-Nostrand Avs. Status:
   planned. Feasible: 202606 panel + Kaggle.
-  Detection: CORROBORATED ACTUAL (2026-06-20, all 6 north stations dark; MTA Weekender Jun 19-22 official).
+  Detection: EXPOSURE PROXY (ridership-inferred, official service evidence still pending except where a verified official page is named) (2026-06-20, all 6 north stations dark; MTA Weekender Jun 19-22 official).
 - A6 2026-07-10 to 07-13, Court Sq to Bedford-Nostrand Avs. Status:
   planned. Feasible: 202607 panel (done) + Kaggle.
-  Detection: CORROBORATED ACTUAL (2026-07-11, all 6 north stations dark).
+  Detection: EXPOSURE PROXY (ridership-inferred, official service evidence still pending except where a verified official page is named) (2026-07-11, all 6 north stations dark).
 - A7 2026-09-11 to 09-14, Court Sq to Bedford-Nostrand Avs (per snapshot).
   Status: planned. Feasible: 202609 panel (TODO) + Kaggle (ends 09-27,
   covers window).
-  Detection: CORROBORATED ACTUAL (2026-09-12, all 6 north stations dark; Greenpoint Av 21 entries vs ~5,700 median Saturday).
+  Detection: EXPOSURE PROXY (ridership-inferred, official service evidence still pending except where a verified official page is named) (2026-09-12, all 6 north stations dark; Greenpoint Av 21 entries vs ~5,700 median Saturday).
 - A8 2026-09-18 to 09-21, full closure. Status: planned, LOW CONFIDENCE
   (fragment snapshot). Feasible: 202609 panel (TODO) + Kaggle (partially:
   window ends 09-21, within coverage).
   Detection: REJECTED-NO-EXPOSURE. Ridership at all ten G-only stations was normal on 2026-09-19/20 (e.g. Greenpoint Av ~7,000+ entries vs ~20 when actually closed). No station-closing exposure occurred on the G-only stretch this weekend; any work was on the F-shared southern stretch (invisible to this detector) or did not run. Not a usable treatment for Greenpoint exposure designs; retained as documentation, NOT counted.
 - A9 2026-09-25 to 09-28, full closure. Status: planned. Feasibility
   LIMITED: Kaggle archive ends 09-27 mid-window; tripdata 202609 only.
-  Detection: CORROBORATED ACTUAL (2026-09-26, all 6 north stations dark; NYCuriosity Sep 21 article + MTA Weekender Sep 25-28).
+  Detection: EXPOSURE PROXY (ridership-inferred, official service evidence still pending except where a verified official page is named) (2026-09-26, all 6 north stations dark; NYCuriosity Sep 21 article + MTA Weekender Sep 25-28).
 - A10 2026-10-09 to 10-12, full closure. Status: planned. Tripdata only
   (202610 panel TODO); no availability data.
   Detection: REJECTED-NO-EXPOSURE. Ridership at all ten G-only stations was normal on 2026-10-10/11 (e.g. Greenpoint Av ~7,000+ entries vs ~20 when actually closed). No station-closing exposure occurred on the G-only stretch this weekend; any work was on the F-shared southern stretch (invisible to this detector) or did not run. Not a usable treatment for Greenpoint exposure designs; retained as documentation, NOT counted.
@@ -268,7 +296,7 @@ each is a differential-exposure design, not a clean event study):
 - A16 2026-01-05 price increase (same month as subway fare E5).
 - A17 2026-01-28 annual membership fee increase.
 
-### Batch 2 (GROUNDED 2026-11-25, ACTUAL closures detected in official MTA ridership): 22 additional G closure weekends 2024-2026
+### Batch 2 (GROUNDED 2026-11-25, closures detected in official MTA ridership - proxy grade): 22 additional G closure weekends 2024-2026
 
 Source: our own detection pipeline (src/nyc_atlas/g_closure_detection.py,
 results/g_closure_detection.json) over MTA Subway Hourly Ridership
@@ -277,8 +305,9 @@ NYCuriosity's published method: a G-only station-day is closed when entries
 fall below 15% of its same-weekday same-year median; a closure weekend has
 >=2 closed stations. Method validation: our Jan-Aug 2026 count is exactly
 15 of the first 34 weekends, matching NYCuriosity's published count.
-These are ACTUAL exposures (positive evidence), one grade above
-CANDIDATE-PLANNED. All are CANDIDATE-CORROBORATED. Data feasibility: 2024
+These are PROXY exposures (ridership-inferred), one grade above
+CANDIDATE-PLANNED but below CANDIDATE-OFFICIAL: each still needs
+independent official segment/window confirmation. All are CANDIDATE-PROXY. Data feasibility: 2024
 windows have panels (202405-202410); 2026 windows have panels
 (202604-202610); 2025 windows need new station-day pulls (tripdata zips
 exist, compute only).
@@ -318,7 +347,7 @@ Concentration note: north-segment closures are the Greenpoint-relevant
 exposures; south-segment closures (Classon/Clinton-Washington/Fulton) are
 a different treated geography. Choose per design, do not pool blindly.
 
-### Remaining research queues to reach 50 (8 slots)
+### Remaining research queues to reach 50 (3 slots)
 
 - Q-TRANSIT (from E10, target 8-12): other MTA line segment closures
   2024-2026 (L, F, J/M, A/C, 7, N/R) + PATH Hoboken closure Jan-Feb 2025.
@@ -338,14 +367,15 @@ a different treated geography. Choose per design, do not pool blindly.
 
 ### Milestones
 
-- M1 (DONE 2026-11-25): batch 1 written; deduplicated ledger = 42/50 (batch 2 added 22 actual-detected closures; A4/A8/A10/A11/A12 rejected-no-exposure)
-  (3 tested-rejected, 36 candidate-corroborated, 2 candidate-planned,
-  1 blocked, 5 rejected-no-exposure not counted).
+- M1 (DONE 2026-11-25): batch 1 written; deduplicated ledger = 47/50 after Main reconciliation: batch 2 added 22 proxy-detected closures and the 5 rejected planned windows stay in the count as researched-rejected
+  (3 tested-rejected, 1 candidate-official, 28 candidate-proxy,
+  5 researched-rejected, 7 candidate-corroborated, 2 candidate-planned,
+  1 blocked).
 - M1b: official-source date verification for every A1-A12 weekend (each
   keeps a corroboration checkbox; A8 low-confidence fragment needs an
   official MTA source or demotion).
 - M2: Q-TRANSIT enumeration with official MTA sources.
-- M3: Q-ROAD + Q-WEATHER + Q-POLICY + Q-SYSTEM batches (8 slots to 50; pick the strongest, not filler).
+- M3: Q-ROAD + Q-WEATHER + Q-POLICY + Q-SYSTEM batches (3 slots to 50; pick the strongest, not filler).
 - M4: feasibility classification (data windows, corroboration status,
   comparison-group availability) for all 50.
 - M5: execute feasible designs in batches; hard blockers documented, not
