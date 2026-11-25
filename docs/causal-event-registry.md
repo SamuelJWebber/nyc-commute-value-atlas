@@ -325,8 +325,8 @@ exist, compute only).
 - A27 2025-08-09 (north, 6). EXECUTED (run 1: north_julaug2025, results/g_weekend_north_julaug2025_did.json; 4 weekends pooled).
 - A28 2025-08-16 (north, 6). EXECUTED (run 1: north_julaug2025, results/g_weekend_north_julaug2025_did.json; 4 weekends pooled).
 - A29 2025-10-11 (north, 6). EXECUTED (run 2: north_oct2025, results/g_weekend_north_oct2025_did.json).
-- A30 2025-12-13 (north, 6).
-- A31 2025-12-20 (north, 6).
+- A30 2025-12-13 (north, 6). EXECUTED (run 4: north_dec2025, results/g_weekend_north_dec2025_did.json; pooled with A31).
+- A31 2025-12-20 (north, 6). EXECUTED (run 4, same file).
 
 2026 (8 weekends NOT in the MTA planned list we had enumerated - the
 Jan-Mar closures were never in our registry, and Aug 8/22 fall in the
@@ -349,23 +349,35 @@ a different treated geography. Choose per design, do not pool blindly.
 
 ### Model-run accounting (2026-11-25)
 
-3 weekend-DiD model runs cover 7 registry entries: run 1 north_julaug2025
-(A25-A28 pooled), run 2 north_oct2025 (A29), run 3 clintonhill_febmar2025
-(A22+A23 pooled). A24, A30, A31 remain unexecuted (A30/A31 need 2026-01..03
-panels for post-windows). All runs: proxy-treatment, exploratory; contrasts
-are design-corrected after initial model review, not pre-declared.
+5 model runs cover 9 registry entries: run 1 north_julaug2025 (A25-A28
+pooled), run 2 north_oct2025 (A29), run 3 clintonhill_febmar2025 (A22+A23
+pooled), run 4 north_dec2025 (A30+A31 pooled; contrast -0.095, SE 0.298,
+CI95 [-0.679, +0.490], very imprecise), run 5 congestion_pause_2024 (A48;
+pretrend diagnostic FAILED). A49 RESEARCHED-BLOCKED (no NJ treated units).
+A24 unexecuted. A50 compute-unblocked (2026-01..03 panels built 2026-11-25),
+execution queued. All weekend runs: proxy-treatment, exploratory; contrasts
+design-corrected after initial model review, not pre-declared.
 
 ### Slots 48-50 (added 2026-11-25 17:05, grounding verified)
 
 - A48 (Q-POLICY) Congestion-pricing PAUSE announced 2024-06-05 -
   CANDIDATE-CORROBORATED (governor.ny.gov transcript dated June 5, 2024).
-  Distinct from E2 (program start 2025-01-05): opposite-signed expectation,
-  inside our 2024 panel window (May-Oct). Cross-referenced as E2's
-  anticipation confound; separate event, separate slot.
+  Distinct from E2 (program start 2025-01-05). EXECUTED 2026-11-25 (run 5,
+  results/congestion_pause_2024_did.json): CBD (769 stations south of 60th
+  St) vs 1,335 others, station+date FE. Estimate -0.007 (SE 0.020), CI95
+  [-0.046, +0.032] - tight null, consistent with an expectations-only event.
+  DIAGNOSTIC FAILED: pretrend placebo (fake 2024-05-15 event, pre rows) -0.098
+  (SE 0.018), CI95 [-0.134, -0.062] - CBD stations drift down vs non-CBD
+  within May, so parallel trends do not hold for this split and the null is
+  not a validated causal read. Reported as executed-with-failed-diagnostic.
 - A49 (Q-TRANSIT) PATH Hoboken Terminal full closure 2025-01-30 23:59 to
   2025-02-25 05:00 - CANDIDATE-CORROBORATED (panynj.gov press release +
-  hobokennj.gov advisory). Executable with 2025 panels; treated = Citi Bike
-  stations near Hoboken Terminal (NJ coverage to verify at execution).
+  hobokennj.gov advisory), RESEARCHED-BLOCKED 2026-11-25: no treated units
+  exist - tripdata contains ZERO New Jersey stations (verified
+  station_day_202502: nearest station to Hoboken Terminal is 1,639m away on
+  the Manhattan side; only 2 stations west of -74.03, both "LA Metro Demo"
+  test rows). A Manhattan-waterfront spillover design would be a different,
+  weaker candidate. Stays in the count as researched with blocker documented.
 - A50 (Q-WEATHER) Feb 2026 blizzard (multi-day snow, IEM SN codes observed
   in-house Feb 15/16, 22/23, 25) - CANDIDATE, execution BLOCKED-ON-COMPUTE
   (202601-202603 station-day panels not yet built; zips verified present).

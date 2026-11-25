@@ -1,0 +1,27 @@
+{
+ "registry_id": "A48",
+ "design": "Congestion-pricing PAUSE announcement (2024-06-05) - registry A48.\n\nDesign: CBD vs non-CBD DiD around the announcement date. The pause changed\nEXPECTATIONS only (no physical toll before or after within our window: pricing\nwas announced, paused before ever starting, and started 2025-01-05), so the\nprior is a near-zero physical ridership response; this doubles as a\nmethod check (a large estimate here would indict the design, not the policy).\n",
+ "event": "2024-06-05",
+ "window": [
+  "2024-05-01",
+  "2024-10-31"
+ ],
+ "n_stations": 2104,
+ "n_treated_cbd": 769,
+ "pause_coef": -0.007,
+ "pause_se": 0.0201,
+ "pause_ci95": [
+  -0.0464,
+  0.0324
+ ],
+ "pretrend_placebo_coef": -0.098,
+ "pretrend_placebo_se": 0.0182,
+ "pretrend_placebo_ci95": [
+  -0.1337,
+  -0.0623
+ ],
+ "labels": [
+  "exploratory",
+  "expectations-only event; near-zero physical response expected; doubles as design check"
+ ]
+}

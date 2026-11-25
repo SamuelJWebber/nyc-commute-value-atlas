@@ -51,6 +51,12 @@ COHORTS = {
         sats=[date(2025, 10, 11)],
         stops=["21 St", "Greenpoint Av", "Broadway", "Flushing Av", "Nassau Av",
                "Myrtle-Willoughby Avs"]),
+    "north_dec2025": dict(
+        months=["202511", "202512", "202601"],
+        window=(date(2025, 11, 1), date(2026, 1, 31)),
+        sats=[date(2025, 12, 13), date(2025, 12, 20)],
+        stops=["21 St", "Greenpoint Av", "Broadway", "Flushing Av", "Nassau Av",
+               "Myrtle-Willoughby Avs"]),
     "clintonhill_febmar2025": dict(
         months=["202501", "202502", "202503", "202504"],
         window=(date(2025, 1, 1), date(2025, 4, 30)),
