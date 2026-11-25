@@ -158,11 +158,103 @@ status line records what happened when it was tested.
 - L/F/J/M/A/C line works (e.g. any 2025-2026 segment shutdowns) to be
   enumerated from MTA service-change pages/news.
 
+
+## Atomic expansion toward 50 candidates (Sam, 2026-11-25 16:01)
+
+Sam asked for 50 DISTINCT meaningful candidate questions/events. Counting
+rule: one atomic candidate = one dated event or one well-posed question
+with its own exposure window and comparison design. Families above (E1-E10)
+count once each; this section adds atomic candidates. Plan: 10 family
+entries + 40 atomic candidates = 50. Research queues and milestones live at
+the bottom of this section.
+
+### Batch 1 (GROUNDED 2026-11-25): 12 G-2026 full-closure weekends + 5 Citi Bike price dates = 17 atomic candidates
+
+G-2026 weekend closures (source: data/g_2026_weekends.json, enumerated from
+Wayback snapshots of https://www.mta.info/article/service-changes-g-line-2026
+plus live page 2026-11-25; ALL are PLANNED exposure until corroborated by
+positive actual evidence; Kaggle dock-availability covers only through
+2026-09-27, so October windows need tripdata-only designs):
+
+- A1 2026-04-17 to 04-20, full closure (segment not recorded in snapshot).
+  Status: planned; corroboration pending. Feasible: tripdata Apr 2026 +
+  station-day panel (202604 done).
+- A2 2026-05-29 to 06-01, Bedford-Nostrand Avs to Church Av. Status:
+  planned; corroboration pending. Feasible: 202605/202606 panels (done) +
+  Kaggle 2026 availability.
+- A3 2026-06-06 to 06-07, full closure. Status: planned (announced list).
+  Feasible: 202606 panel + Kaggle.
+- A4 2026-06-12 to 06-15, full closure. Status: planned (announced list).
+  Feasible: 202606 panel + Kaggle.
+- A5 2026-06-19 to 06-22, Court Sq to Bedford-Nostrand Avs. Status:
+  planned. Feasible: 202606 panel + Kaggle.
+- A6 2026-07-10 to 07-13, Court Sq to Bedford-Nostrand Avs. Status:
+  planned. Feasible: 202607 panel (done) + Kaggle.
+- A7 2026-09-11 to 09-14, Court Sq to Bedford-Nostrand Avs (per snapshot).
+  Status: planned. Feasible: 202609 panel (TODO) + Kaggle (ends 09-27,
+  covers window).
+- A8 2026-09-18 to 09-21, full closure. Status: planned, LOW CONFIDENCE
+  (fragment snapshot). Feasible: 202609 panel (TODO) + Kaggle (partially:
+  window ends 09-21, within coverage).
+- A9 2026-09-25 to 09-28, full closure. Status: planned. Feasibility
+  LIMITED: Kaggle archive ends 09-27 mid-window; tripdata 202609 only.
+- A10 2026-10-09 to 10-12, full closure. Status: planned. Tripdata only
+  (202610 panel TODO); no availability data.
+- A11 2026-10-16 to 10-19, full closure. Status: planned. Tripdata only.
+- A12 2026-10-23 to 10-26, full closure. Status: planned. Tripdata only.
+Excluded from atomic count: Nov 13-16 and Nov 20-23 partial stop-skips
+(different exposure class, fold into A-family robustness), Nov 27-30 future
+window (not yet exposable), December weekends (cancelled - usable as a
+placebo/cancellation check, not a treatment).
+
+Citi Bike price events (source: docs/price-usage-design.md; system-wide, so
+each is a differential-exposure design, not a clean event study):
+
+- A13 2024-01-04 price increase. Differentials: member vs casual, ebike vs
+  classic, NJ.
+- A14 2024-07-10 price increase (lands INSIDE E1 Phase 2 window -
+  entanglement must be modeled, not ignored).
+- A15 2025-01-06 price increase (one day after congestion pricing E2 -
+  entangled).
+- A16 2026-01-05 price increase (same month as subway fare E5).
+- A17 2026-01-28 annual membership fee increase.
+
+### Remaining research queues to reach 50 (23 slots)
+
+- Q-TRANSIT (from E10, target 8-12): other MTA line segment closures
+  2024-2026 (L, F, J/M, A/C, 7, N/R) + PATH Hoboken closure Jan-Feb 2025.
+  Source: MTA service-change pages, press releases, Wayback where needed.
+- Q-ROAD (from E9, target 3-5): bridge/tunnel/street closures with
+  mode-shift potential (BQE work, bridge bike-path closures, major Open
+  Streets conversions).
+- Q-WEATHER (from E8, target 4-6): specific 2024-2026 dated storms/heat
+  events as availability/demand instruments or controls (Feb 2026 blizzard
+  already documented; enumerate others from NOAA/IEM records we hold).
+- Q-POLICY (target 5-8): congestion pricing pause (Jun 2024) and revival
+  (Nov 2024) as separate events; OMNY full rollout (Dec 2025, MetroCard
+  retirement); Sammy's Law speed-limit change; ferry fare/service changes;
+  e-bike/battery regulation dates; delivery-pay rules.
+- Q-SYSTEM (target 2-4): Citi Bike system outages, OMNY outages, major
+  unplanned subway disruptions with dated windows.
+
+### Milestones
+
+- M1 (DONE 2026-11-25): batch 1, 17 atomic candidates written (27/50).
+- M2: Q-TRANSIT enumeration with official MTA sources.
+- M3: Q-ROAD + Q-WEATHER + Q-POLICY + Q-SYSTEM batches (23 total to 50).
+- M4: feasibility classification (data windows, corroboration status,
+  comparison-group availability) for all 50.
+- M5: execute feasible designs in batches; hard blockers documented, not
+  papered over.
+
 ## What the data cannot do (applies to every entry)
 
 - No rider IDs: no individual switching, no rider-level panel.
 - No trip GPS: mileage unobservable; straight-line distance proxy and
   duration only, always labeled as proxies.
-- Availability (dock empty/full) is not observed historically; saturation
-  during treated periods caps measurable ridership.
+- Availability (dock empty/full) was previously unobserved; the Kaggle
+  GBFS archive (docs/kaggle-data-manifest.md) now provides 2-minute
+  station-level availability for 2024 and 2026-01-01 to 2026-09-27.
+  Saturation is measurable inside those windows; outside them (Oct-Dec
+  2026, all 2025) it remains a stated bias.
 - Monthly operating reports give total fleet only, not e-bike/classic mix.
