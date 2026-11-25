@@ -40,3 +40,18 @@ def test_merge_and_top_imbalance():
     top = top_imbalance(merged["stations"], n=2)
     assert top["net_outflow"][0]["station_id"] == "s1"
     assert top["net_inflow"][0]["station_id"] == "s2"
+
+
+def test_attach_capacity_matches_by_coordinate():
+    from nyc_atlas.bike_flow import attach_capacity
+    stations = {"s1": {"name": "A", "lat": 40.7000, "lng": -74.0000,
+                       "departures": 620, "arrivals": 310, "net": 310,
+                       "am_net": 0, "pm_net": 0},
+                "s2": {"name": "far", "lat": 41.5, "lng": -75.5,
+                       "departures": 1, "arrivals": 1, "net": 0,
+                       "am_net": 0, "pm_net": 0}}
+    info = {"gbfs1": {"lat": 40.7001, "lon": -73.9999, "capacity": 30}}
+    out = attach_capacity(stations, info)
+    assert out["matched"] == 1 and out["unmatched"] == 1
+    assert stations["s1"]["rides_per_dock_day"] == 1.0
+    assert stations["s1"]["net_pct_of_capacity"] == 1033.3

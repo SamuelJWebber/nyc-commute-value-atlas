@@ -1,0 +1,417 @@
+{
+ "month": "2026-10",
+ "metric": "October station flow normalized by dock capacity; capacity from a one-shot GBFS station_information pull 2026-11-25 (static metadata read, not the held availability collector). Capacity drifted between October and the snapshot; matched by nearest coordinate within 60m (tripdata legacy IDs do not match GBFS IDs).",
+ "capacity_match": {
+  "matched": 2415,
+  "unmatched": 27,
+  "unmatched_ids": [
+   "1234.56",
+   "3080.01",
+   "3394.03",
+   "3914.02",
+   "4025.02",
+   "4122.03",
+   "4461.04",
+   "4470.09",
+   "4513.06",
+   "4546.06",
+   "4804.03",
+   "5137.12",
+   "5854.10",
+   "5917.02",
+   "6115.06",
+   "6364.10",
+   "6779.07",
+   "6839.15",
+   "7079.06",
+   "7141.07",
+   "7253.04",
+   "7788.13",
+   "7790.04",
+   "SYS016",
+   "SYS033",
+   "SYS038",
+   "Shop Morgan"
+  ],
+  "match_rule": "nearest GBFS station coordinate within 60.0m"
+ },
+ "n_stations": 2442,
+ "top_turnover": [
+  {
+   "station_id": "6233.04",
+   "name": "Pier 61 at Chelsea Piers",
+   "rides_per_dock_day": 26.388,
+   "capacity": 43
+  },
+  {
+   "station_id": "5492.05",
+   "name": "Cleveland Pl & Spring St",
+   "rides_per_dock_day": 25.323,
+   "capacity": 33
+  },
+  {
+   "station_id": "5636.11",
+   "name": "Great Jones St",
+   "rides_per_dock_day": 23.554,
+   "capacity": 23
+  },
+  {
+   "station_id": "5696.03",
+   "name": "Pier 40 - Hudson River Park",
+   "rides_per_dock_day": 23.529,
+   "capacity": 23
+  },
+  {
+   "station_id": "6072.11",
+   "name": "8 Ave & W 16 St",
+   "rides_per_dock_day": 20.003,
+   "capacity": 36
+  },
+  {
+   "station_id": "5204.05",
+   "name": "S 4 St & Wythe Ave",
+   "rides_per_dock_day": 19.337,
+   "capacity": 37
+  },
+  {
+   "station_id": "5779.11",
+   "name": "Ave A & E 14 St",
+   "rides_per_dock_day": 18.524,
+   "capacity": 41
+  },
+  {
+   "station_id": "7116.04",
+   "name": "W 67 St & Broadway",
+   "rides_per_dock_day": 18.498,
+   "capacity": 31
+  },
+  {
+   "station_id": "7100.07",
+   "name": "5 Ave & E 72 St",
+   "rides_per_dock_day": 18.173,
+   "capacity": 33
+  },
+  {
+   "station_id": "6854.05",
+   "name": "W 50 St & 9 Ave",
+   "rides_per_dock_day": 18.059,
+   "capacity": 18
+  },
+  {
+   "station_id": "5235.05",
+   "name": "S 3 St & Bedford Ave",
+   "rides_per_dock_day": 17.957,
+   "capacity": 25
+  },
+  {
+   "station_id": "6611.02",
+   "name": "W 37 St & 10 Ave",
+   "rides_per_dock_day": 17.366,
+   "capacity": 39
+  },
+  {
+   "station_id": "5944.01",
+   "name": "Franklin St & Dupont St",
+   "rides_per_dock_day": 17.189,
+   "capacity": 27
+  },
+  {
+   "station_id": "6313.10",
+   "name": "Lexington Ave & E 36 St",
+   "rides_per_dock_day": 16.954,
+   "capacity": 23
+  },
+  {
+   "station_id": "6140.05",
+   "name": "W 21 St & 6 Ave",
+   "rides_per_dock_day": 16.136,
+   "capacity": 74
+  },
+  {
+   "station_id": "5276.04",
+   "name": "S 2 St & Kent Ave",
+   "rides_per_dock_day": 16.045,
+   "capacity": 47
+  },
+  {
+   "station_id": "4157.10",
+   "name": "Bergen St & Vanderbilt Ave",
+   "rides_per_dock_day": 16.041,
+   "capacity": 27
+  },
+  {
+   "station_id": "3651.04",
+   "name": "West Drive & Prospect Park West",
+   "rides_per_dock_day": 15.403,
+   "capacity": 29
+  },
+  {
+   "station_id": "6039.06",
+   "name": "Washington St & Gansevoort St",
+   "rides_per_dock_day": 15.112,
+   "capacity": 51
+  },
+  {
+   "station_id": "5379.09",
+   "name": "Berry St & N 8 St",
+   "rides_per_dock_day": 15.105,
+   "capacity": 27
+  }
+ ],
+ "neighborhood_flow": {
+  "Astoria": {
+   "departures": 82110,
+   "arrivals": 82161,
+   "am_net": 3340,
+   "pm_net": -2556,
+   "net": -51,
+   "capacity": 1585,
+   "rides_per_dock_day": 185,
+   "net_pct_of_capacity": -283,
+   "rides": 82110
+  },
+  "Bay Ridge": {
+   "departures": 10309,
+   "arrivals": 10696,
+   "am_net": 187,
+   "pm_net": -469,
+   "net": -387,
+   "capacity": 797,
+   "rides_per_dock_day": 17,
+   "net_pct_of_capacity": -2353,
+   "rides": 10309
+  },
+  "Bushwick": {
+   "departures": 94050,
+   "arrivals": 91597,
+   "am_net": 3735,
+   "pm_net": -2461,
+   "net": 2453,
+   "capacity": 1449,
+   "rides_per_dock_day": 227,
+   "net_pct_of_capacity": 8219,
+   "rides": 94050
+  },
+  "Central Harlem": {
+   "departures": 74558,
+   "arrivals": 74696,
+   "am_net": 3362,
+   "pm_net": -3351,
+   "net": -138,
+   "capacity": 1117,
+   "rides_per_dock_day": 141,
+   "net_pct_of_capacity": -330,
+   "rides": 74558
+  },
+  "Chelsea": {
+   "departures": 317099,
+   "arrivals": 317950,
+   "am_net": -10372,
+   "pm_net": 8952,
+   "net": -851,
+   "capacity": 2352,
+   "rides_per_dock_day": 335,
+   "net_pct_of_capacity": -1336,
+   "rides": 317099
+  },
+  "Concourse": {
+   "departures": 19123,
+   "arrivals": 19154,
+   "am_net": -837,
+   "pm_net": 308,
+   "net": -31,
+   "capacity": 607,
+   "rides_per_dock_day": 39,
+   "net_pct_of_capacity": -239,
+   "rides": 19123
+  },
+  "Crown Heights": {
+   "departures": 86261,
+   "arrivals": 83892,
+   "am_net": 5790,
+   "pm_net": -2057,
+   "net": 2369,
+   "capacity": 1277,
+   "rides_per_dock_day": 198,
+   "net_pct_of_capacity": 8938,
+   "rides": 86261
+  },
+  "East Village": {
+   "departures": 248861,
+   "arrivals": 247982,
+   "am_net": 25885,
+   "pm_net": -27371,
+   "net": 879,
+   "capacity": 2411,
+   "rides_per_dock_day": 258,
+   "net_pct_of_capacity": 1121,
+   "rides": 248861
+  },
+  "Fordham": {
+   "departures": 10665,
+   "arrivals": 10767,
+   "am_net": -106,
+   "pm_net": 47,
+   "net": -102,
+   "capacity": 540,
+   "rides_per_dock_day": 15,
+   "net_pct_of_capacity": -450,
+   "rides": 10665
+  },
+  "Forest Hills": {
+   "departures": 9540,
+   "arrivals": 9631,
+   "am_net": -39,
+   "pm_net": -85,
+   "net": -91,
+   "capacity": 669,
+   "rides_per_dock_day": 13,
+   "net_pct_of_capacity": -526,
+   "rides": 9540
+  },
+  "Fort Greene": {
+   "departures": 82788,
+   "arrivals": 82597,
+   "am_net": -85,
+   "pm_net": -1356,
+   "net": 191,
+   "capacity": 825,
+   "rides_per_dock_day": 107,
+   "net_pct_of_capacity": 673,
+   "rides": 82788
+  },
+  "Jackson Heights": {
+   "departures": 25585,
+   "arrivals": 25334,
+   "am_net": 1738,
+   "pm_net": -1170,
+   "net": 251,
+   "capacity": 978,
+   "rides_per_dock_day": 49,
+   "net_pct_of_capacity": 1032,
+   "rides": 25585
+  },
+  "Long Island City": {
+   "departures": 54764,
+   "arrivals": 55349,
+   "am_net": -3103,
+   "pm_net": 2247,
+   "net": -585,
+   "capacity": 799,
+   "rides_per_dock_day": 104,
+   "net_pct_of_capacity": -1730,
+   "rides": 54764
+  },
+  "Mott Haven": {
+   "departures": 18935,
+   "arrivals": 19189,
+   "am_net": -884,
+   "pm_net": 555,
+   "net": -254,
+   "capacity": 638,
+   "rides_per_dock_day": 45,
+   "net_pct_of_capacity": -1222,
+   "rides": 18935
+  },
+  "Park Slope": {
+   "departures": 90588,
+   "arrivals": 90681,
+   "am_net": 250,
+   "pm_net": -596,
+   "net": -93,
+   "capacity": 841,
+   "rides_per_dock_day": 173,
+   "net_pct_of_capacity": -912,
+   "rides": 90588
+  },
+  "Ridgewood": {
+   "departures": 32024,
+   "arrivals": 31678,
+   "am_net": 2181,
+   "pm_net": -1453,
+   "net": 346,
+   "capacity": 886,
+   "rides_per_dock_day": 87,
+   "net_pct_of_capacity": 1238,
+   "rides": 32024
+  },
+  "Riverdale": {
+   "departures": 2844,
+   "arrivals": 2905,
+   "am_net": 217,
+   "pm_net": -184,
+   "net": -61,
+   "capacity": 233,
+   "rides_per_dock_day": 3,
+   "net_pct_of_capacity": -422,
+   "rides": 2844
+  },
+  "Sunnyside": {
+   "departures": 27852,
+   "arrivals": 26235,
+   "am_net": -305,
+   "pm_net": 1235,
+   "net": 1617,
+   "capacity": 799,
+   "rides_per_dock_day": 58,
+   "net_pct_of_capacity": 5815,
+   "rides": 27852
+  },
+  "Sunset Park": {
+   "departures": 28360,
+   "arrivals": 28662,
+   "am_net": 63,
+   "pm_net": 490,
+   "net": -302,
+   "capacity": 1394,
+   "rides_per_dock_day": 46,
+   "net_pct_of_capacity": -1220,
+   "rides": 28360
+  },
+  "Upper East Side": {
+   "departures": 197467,
+   "arrivals": 197866,
+   "am_net": 5429,
+   "pm_net": -3379,
+   "net": -399,
+   "capacity": 2054,
+   "rides_per_dock_day": 282,
+   "net_pct_of_capacity": -647,
+   "rides": 197467
+  },
+  "Upper West Side": {
+   "departures": 230656,
+   "arrivals": 229532,
+   "am_net": 19695,
+   "pm_net": -17348,
+   "net": 1124,
+   "capacity": 2086,
+   "rides_per_dock_day": 337,
+   "net_pct_of_capacity": 2340,
+   "rides": 230656
+  },
+  "Washington Heights": {
+   "departures": 25389,
+   "arrivals": 24277,
+   "am_net": 376,
+   "pm_net": 151,
+   "net": 1112,
+   "capacity": 1058,
+   "rides_per_dock_day": 44,
+   "net_pct_of_capacity": 3839,
+   "rides": 25389
+  },
+  "Williamsburg": {
+   "departures": 220526,
+   "arrivals": 222534,
+   "am_net": 166,
+   "pm_net": -4126,
+   "net": -2008,
+   "capacity": 1629,
+   "rides_per_dock_day": 336,
+   "net_pct_of_capacity": -4347,
+   "rides": 220526
+  },
+  "_unmatched_rides": 3081223
+ }
+}

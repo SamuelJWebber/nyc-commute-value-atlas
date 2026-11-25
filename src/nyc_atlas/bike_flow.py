@@ -138,3 +138,48 @@ def top_imbalance(stations: Mapping[str, Mapping[str, Any]], n: int = 20,
                  "departures": st["departures"], "arrivals": st["arrivals"]}
                 for sid, st in pairs]
     return {"net_inflow": view(items[:n]), "net_outflow": view(items[-n:][::-1])}
+
+
+def _haversine_m(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
+    import math
+    r = 6371000.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp, dl = math.radians(lat2 - lat1), math.radians(lng2 - lng1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(a))
+
+
+def attach_capacity(stations: dict[str, dict[str, Any]],
+                    info: Mapping[str, Mapping[str, Any]],
+                    max_dist_m: float = 60.0) -> dict[str, Any]:
+    """Match trip stations to GBFS station_info by nearest coordinate.
+
+    Tripdata uses legacy short station IDs that no longer match GBFS IDs,
+    so matching is by nearest coordinate within max_dist_m. Adds capacity,
+    rides_per_dock_day (31-day October basis), and net_pct_of_capacity.
+    Returns {"matched": n, "unmatched": n, "unmatched_ids": [...]}.
+    """
+    import math
+    points = [(i["lat"], i["lon"], i.get("capacity"))
+              for i in info.values()
+              if i.get("lat") is not None and i.get("lon") is not None]
+    matched = 0
+    unmatched_ids: list[str] = []
+    for sid, st in stations.items():
+        lat, lng = st.get("lat"), st.get("lng")
+        if lat is None or lng is None or math.isnan(lat) or math.isnan(lng):
+            unmatched_ids.append(sid)
+            continue
+        best = min(points, key=lambda p: _haversine_m(lat, lng, p[0], p[1]))
+        if _haversine_m(lat, lng, best[0], best[1]) > max_dist_m or not best[2]:
+            unmatched_ids.append(sid)
+            continue
+        cap = best[2]
+        st["capacity"] = cap
+        st["rides_per_dock_day"] = round(
+            (st["departures"] + st["arrivals"]) / 31.0 / cap, 3)
+        st["net_pct_of_capacity"] = round(100.0 * st["net"] / cap, 1)
+        matched += 1
+    return {"matched": matched, "unmatched": len(unmatched_ids),
+            "unmatched_ids": sorted(unmatched_ids)[:50],
+            "match_rule": f"nearest GBFS station coordinate within {max_dist_m}m"}
