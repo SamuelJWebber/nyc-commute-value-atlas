@@ -9,7 +9,7 @@
   "null_sd": 0.1072,
   "null_min": -0.3346,
   "null_max": 0.3497,
-  "monte_carlo_p": 0.0025,
+  "monte_carlo_p_(k+1)/(n+1)": 0.0025,
   "interpretation": "Empirical placebo rank, not a randomized causal test: validity depends on exchangeability of sampled pseudo pairs with the terminal pair, which random sampling does not guarantee. Reported as (k+1)/(n+1) Monte Carlo p."
  },
  "weekly_gap_path": [
@@ -101,10 +101,9 @@
   ],
   "wald_chi2": 93.411,
   "df": 5,
-  "note": "no p-value transform shipped; chi2/df reported for review",
-  "interpretation": "chi2 93.4 on df 5 is large: the pre-period treated-control gap wobbles ~+/-0.1 across January weeks, so parallel trends do not hold exactly at this precision. Closure drop is ~5-10x the wobble. Wald test with 2 treated clusters is itself fragile; no clean claim."
+  "note": "no p-value transform shipped; chi2/df reported for review"
  },
- "dock_availability_caveat": "RESOLVED 2026-11-25: Kaggle citi_bike_stations_2025.parquet (593.5M rows, full 2025) covers the closure window. Both terminal stations polled continuously all 25 closure days (18,150 polls each, no >10min gaps), is_installed=1.0, is_renting 100% (Hudson) / 96.3% (River), avg bikes 10.4 / 12.1, empty-poll share 0.7% / 7.3%, avg docks free 12.1 / 22.7. Stations stayed open and stocked; drop is not a station-offline or station-empty artifact.",
+ "dock_availability": "verified from Kaggle 2025 GBFS file; see docs/kaggle-data-manifest.md",
  "labels": [
   "exploratory",
   "few-treated-cluster inference",

@@ -172,13 +172,13 @@ def main():
                           "null_min": round(float(null.min()), 4),
                           "null_max": round(float(null.max()), 4),
                           "monte_carlo_p_(k+1)/(n+1)": round((np.mean(np.abs(null) >= abs(actual))*N_NULL+1)/(N_NULL+1), 4),
-                          "interpretation": "empirical placebo rank, not a randomized causal test; depends on exchangeability of pseudo pairs with the terminal pair"},
+                          "interpretation": "Empirical placebo rank, not a randomized causal test: validity depends on exchangeability of sampled pseudo pairs with the terminal pair, which random sampling does not guarantee. Reported as (k+1)/(n+1) Monte Carlo p."},
         "weekly_gap_path": path,
         "joint_pretrend": {"weeks": weeks, "coefs": [round(float(x), 4) for x in b_pre],
                            "wald_chi2": round(chi2, 3), "df": len(weeks),
                            "note": "no p-value transform shipped; chi2/df reported for review"},
         "dock_availability": "verified from Kaggle 2025 GBFS file; see docs/kaggle-data-manifest.md",
-        "labels": ["exploratory", "few-treated-cluster inference", "2 treated stations"],
+        "labels": ["exploratory", "few-treated-cluster inference", "2 treated stations", "supply verified via Kaggle 2025 GBFS"],
     }
     dest = ROOT / "results/path_hoboken_2025_inference_r250.json"
     json.dump(out, open(dest, "w"), indent=1)
