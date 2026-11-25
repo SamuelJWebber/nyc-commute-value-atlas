@@ -178,22 +178,22 @@ Status taxonomy (kept separate, never merged into one number):
 - BLOCKED: real event, execution blocked on a named gap.
 - UNRESEARCHED: queue slot, no verified date yet.
 
-DEDUP LEDGER (current unique count: 23/50):
+DEDUP LEDGER (current unique count: 25/50):
 - E1 phases P1/P2/P3 (2024-06-28, 07-05, 08-12): 3, TESTED-REJECTED.
 - A1-A12 G-2026 full-closure weekends: 12, CANDIDATE-PLANNED (A8 also low
   source confidence).
+- A18-A19 G-2026 partial stop-skip weekends: 2, CANDIDATE-PLANNED + BLOCKED
+  on 202611 tripdata publication.
 - A13-A17 Citi Bike price dates: 5, CANDIDATE-CORROBORATED (system-wide;
   differential-exposure designs only).
 - E2 congestion pricing launch: 1, CANDIDATE-CORROBORATED.
 - E3 service-area expansion: 1, BLOCKED on per-station install dating.
 - E5 subway fare hike: 1, CANDIDATE-CORROBORATED (weak standalone).
 Non-counted: E4/E6 containers; E7 (no discrete event); E8 (control, not a
-treatment candidate); E9/E10 (queues); Nov 2026 partial stop-skips (2 dated
-exposures held in reserve pending a decision on whether partial exposures
-count); Nov 27-30 future window; December cancellation (placebo, not a
-treatment).
+treatment candidate); E9/E10 (queues); Nov 27-30 future window; December
+cancellation (placebo, not a treatment).
 
-### Batch 1 (GROUNDED 2026-11-25): 12 G-2026 full-closure weekends + 5 Citi Bike price dates = 17 atomic candidates
+### Batch 1 (GROUNDED 2026-11-25): 14 G-2026 closure weekends (12 full + 2 partial) + 5 Citi Bike price dates = 19 atomic candidates
 
 G-2026 weekend closures (source: data/g_2026_weekends.json, enumerated from
 Wayback snapshots of https://www.mta.info/article/service-changes-g-line-2026
@@ -227,10 +227,16 @@ positive actual evidence; Kaggle dock-availability covers only through
   (202610 panel TODO); no availability data.
 - A11 2026-10-16 to 10-19, full closure. Status: planned. Tripdata only.
 - A12 2026-10-23 to 10-26, full closure. Status: planned. Tripdata only.
-Excluded from atomic count: Nov 13-16 and Nov 20-23 partial stop-skips
-(different exposure class, fold into A-family robustness), Nov 27-30 future
-window (not yet exposable), December weekends (cancelled - usable as a
-placebo/cancellation check, not a treatment).
+- A18 2026-11-13 to 11-16, PARTIAL exposure (Church Av-bound trains skip
+  4 Av-9 St, 15 St-Prospect Park, Fort Hamilton Pkwy). Status: planned.
+  Counted per Main 16:20 (partial exposures are a valid class; design must
+  use stop-level exposure, not segment closure). DATA BLOCKED: 202611
+  tripdata not yet published (NoSuchKey 2026-11-25).
+- A19 2026-11-20 to 11-23, PARTIAL exposure (same skip pattern both
+  directions per live page). Status: planned. Same 202611 data block.
+Excluded from atomic count: Nov 27-30 future window (not yet exposable),
+December weekends (cancelled - usable as a placebo/cancellation check,
+not a treatment).
 
 Citi Bike price events (source: docs/price-usage-design.md; system-wide, so
 each is a differential-exposure design, not a clean event study):
@@ -244,7 +250,7 @@ each is a differential-exposure design, not a clean event study):
 - A16 2026-01-05 price increase (same month as subway fare E5).
 - A17 2026-01-28 annual membership fee increase.
 
-### Remaining research queues to reach 50 (27 slots)
+### Remaining research queues to reach 50 (25 slots)
 
 - Q-TRANSIT (from E10, target 8-12): other MTA line segment closures
   2024-2026 (L, F, J/M, A/C, 7, N/R) + PATH Hoboken closure Jan-Feb 2025.
@@ -264,14 +270,15 @@ each is a differential-exposure design, not a clean event study):
 
 ### Milestones
 
-- M1 (DONE 2026-11-25): batch 1 written; deduplicated ledger = 23/50
-  (3 tested-rejected, 8 candidate-corroborated, 12 candidate-planned,
-  1 blocked).
+- M1 (DONE 2026-11-25): batch 1 written; deduplicated ledger = 25/50
+  (3 tested-rejected, 7 candidate-corroborated, 14 candidate-planned,
+  1 blocked; A18-A19 added after Main confirmed partial exposures are a
+  valid candidate class).
 - M1b: official-source date verification for every A1-A12 weekend (each
   keeps a corroboration checkbox; A8 low-confidence fragment needs an
   official MTA source or demotion).
 - M2: Q-TRANSIT enumeration with official MTA sources.
-- M3: Q-ROAD + Q-WEATHER + Q-POLICY + Q-SYSTEM batches (27 slots to 50).
+- M3: Q-ROAD + Q-WEATHER + Q-POLICY + Q-SYSTEM batches (25 slots to 50).
 - M4: feasibility classification (data windows, corroboration status,
   comparison-group availability) for all 50.
 - M5: execute feasible designs in batches; hard blockers documented, not
