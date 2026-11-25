@@ -78,20 +78,26 @@ COHORTS = {
     # Windows chosen so no OTHER detected closure weekend falls inside.
     # Registry planned "full closures" (A1/A3/A9) read as north-segment in
     # ridership; detector lists are the treatment source of truth.
-    "north_mayjun2024": dict(  # A20, A21 (202404 panel not built; May start)
-        months=["202405", "202406"],
-        window=(date(2024, 5, 1), date(2024, 6, 27)),
+    "north_mayjun2024": dict(  # A20, A21 (full April pre-period; May-start
+        # sensitivity run gave +0.029 [-0.327, +0.385])
+        months=["202404", "202405", "202406"],
+        window=(date(2024, 4, 1), date(2024, 6, 27)),
         sats=[date(2024, 5, 4), date(2024, 6, 8)], stops=N6),
-    "south_jan2026": dict(  # A32, A33, A34; blizzard Sat 2026-02-21 dropped
+    "south_jan2026": dict(  # A32, A33, A34; snow Sat 2026-02-07 dropped
+        # (IEM SN-flag day, systemwide ratio 0.246 vs Saturday baseline in
+        # results/blizzard_2026_descriptive.json). Window ends 2026-02-20,
+        # before the official storm window Feb 22-23; 2026-02-15 (Sun,
+        # ratio 0.798) retained and noted.
         months=["202512", "202601", "202602"],
         window=(date(2025, 12, 27), date(2026, 2, 20)),
         sats=[date(2026, 1, 3), date(2026, 1, 10), date(2026, 1, 17)],
-        stops=S3, drop_days={date(2026, 2, 21)}),
+        stops=S3, drop_days={date(2026, 2, 7)}),
     "north_febmar2026": dict(  # A35-A39 (window starts after blizzard)
         months=["202602", "202603", "202604"],
         window=(date(2026, 2, 2), date(2026, 4, 12)),
         sats=[date(2026, 2, 28), date(2026, 3, 7), date(2026, 3, 14),
-              date(2026, 3, 21), date(2026, 3, 28)], stops=N6),
+              date(2026, 3, 21), date(2026, 3, 28)], stops=N6,
+        drop_days={date(2026, 2, 7)}),  # snow Sat, ratio 0.246 (A50 file)
     "north_apr2026": dict(  # A1
         months=["202603", "202604", "202605"],
         window=(date(2026, 3, 29), date(2026, 5, 24)),

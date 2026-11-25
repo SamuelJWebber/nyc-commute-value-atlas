@@ -349,7 +349,7 @@ a different treated geography. Choose per design, do not pool blindly.
 
 ### Model-run accounting (2026-11-25)
 
-18 model runs + 1 descriptive execution cover 29 registry entries (runs 8-18 added 2026-11-25 17:23): run 1 north_julaug2025 (A25-A28
+18 model runs + 1 descriptive execution cover 32 registry entries (runs 8-18 added 2026-11-25 17:23): run 1 north_julaug2025 (A25-A28
 pooled), run 2 north_oct2025 (A29), run 3 clintonhill_febmar2025 (A22+A23
 pooled), run 4 north_dec2025 (A30+A31 pooled; contrast -0.095, SE 0.298,
 CI95 [-0.679, +0.490], very imprecise), run 5 congestion_pause_2024 (A48;
@@ -361,12 +361,19 @@ Runs 8-18 (2026-11-25, queue execution batch; all proxy-treatment,
 exploratory, contrasts design-corrected; stop sets and dates ONLY from
 results/g_closure_detection.json - planned full closures A1/A3/A9 read as
 north-segment in ridership, so detector lists are the treatment source of
-truth; windows exclude every other detected closure weekend; blizzard Sat
-2026-02-21 dropped from south_jan2026; 202404 panel not built so
-north_mayjun2024 window starts 2024-05-01):
-- run 8 north_mayjun2024 (A20+A21): contrast +0.029 (SE 0.182), CI95 [-0.327, +0.385]; weekend placebo +0.150 [+0.011, +0.289] nonzero. results/g_weekend_north_mayjun2024_did.json
-- run 9 south_jan2026 (A32-A34): contrast +0.481 (SE 0.104), CI95 [+0.276, +0.685]; placebo -0.135 [-0.263, -0.008]. results/g_weekend_south_jan2026_did.json
-- run 10 north_febmar2026 (A35-A39): contrast +0.235 (SE 0.096), CI95 [+0.048, +0.423]; placebo +0.008 [-0.159, +0.176]. results/g_weekend_north_febmar2026_did.json
+truth; windows exclude every other detected closure weekend; snow Sat 2026-02-07 dropped from
+south_jan2026 and north_febmar2026 placebo pools (grounded: IEM SN-flag
+day, systemwide ratio 0.246 in the A50 descriptive; the earlier
+2026-02-21 drop was a no-op outside the window and is removed);
+north_mayjun2024 uses the full April 2024 pre-period (202404 panel
+built 2026-11-25; May-start truncation recorded as sensitivity only).
+MULTIPLICITY: 18 runs x 2+ radii/spec variants across the project are
+many exploratory comparisons over few treated clusters with proxy
+exposures; CIs are unadjusted and positive results need joint pretrend
+tests before any causal reading - none claimed here):
+- run 8 north_mayjun2024 (A20+A21): contrast +0.060 (SE 0.180), CI95 [-0.293, +0.413]; weekend placebo +0.120 [-0.009, +0.249] borderline. Sensitivity: May-start window (before 202404 panel was built) gave +0.029 [-0.327, +0.385], placebo +0.150 [+0.011, +0.289] - same imprecise near-zero read. results/g_weekend_north_mayjun2024_did.json
+- run 9 south_jan2026 (A32-A34): contrast +0.478 (SE 0.099), CI95 [+0.285, +0.672]; placebo -0.133 [-0.277, +0.012]. Placebo pool: snow Sat 2026-02-07 (systemwide ratio 0.246, A50 file) dropped; 2026-02-15 (Sun, 0.798) retained - sensitivity not yet run. results/g_weekend_south_jan2026_did.json
+- run 10 north_febmar2026 (A35-A39): contrast +0.218 (SE 0.103), CI95 [+0.017, +0.420]; placebo +0.025 [-0.147, +0.197]. Snow Sat 2026-02-07 dropped from placebo pool (A50 file). results/g_weekend_north_febmar2026_did.json
 - run 11 north_apr2026 (A1): contrast +0.182 (SE 0.104), CI95 [-0.022, +0.386]; placebo +0.087 [-0.047, +0.220]. results/g_weekend_north_apr2026_did.json
 - run 12 south_may2026 (A2): contrast -0.534 (SE 0.369), CI95 [-1.257, +0.189], very imprecise; placebo +0.162 [+0.072, +0.252] nonzero. results/g_weekend_south_may2026_did.json
 - run 13 north_jun6_2026 (A3): contrast +0.077 (SE 0.152), CI95 [-0.222, +0.375]; placebo +0.038 [-0.104, +0.179]. results/g_weekend_north_jun6_2026_did.json
@@ -459,7 +466,7 @@ first_active is first observed ride, not a verified install date).
 
 ### Ledger status matrix (2026-11-25 17:20; counts are REGISTRY ENTRIES, model runs counted separately)
 
-- EXECUTED - 32 entries: E1 phases P1/P2/P3 (3, TESTED-REJECTED,
+- EXECUTED - 35 entries: E1 phases P1/P2/P3 (3, TESTED-REJECTED,
   comparison invalid); A22+A23 (run 3, results/g_weekend_clintonhill_febmar2025_did.json);
   A24 (run 7, results/g_weekend_north_jun2025_partial_did.json); A25-A28
   (run 1, results/g_weekend_north_julaug2025_did.json); A29 (run 2,
@@ -469,7 +476,7 @@ first_active is first observed ride, not a verified install date).
   A49 (run 6, results/path_hoboken_2025_did_r250.json + _r500.json +
   path_hoboken_2025_inference_r250.json); A50 (descriptive,
   results/blizzard_2026_descriptive.json); runs 8-18 cover A20, A21,
-  A32-A41, A1, A2, A3, A5, A6, A7, A9 (16 entries, see Model-run
+  A32-A41, A1, A2, A3, A5, A6, A7, A9 (19 entries, see Model-run
   accounting). 18 model runs + 1 descriptive + the E1 pilot runs.
 - RESEARCHED-REJECTED - 5 entries: A4, A8, A10, A11, A12 (official MTA
   ridership shows all G-only stations open at normal levels those weekends;
@@ -480,11 +487,11 @@ first_active is first observed ride, not a verified install date).
   no alternative historical source - Kaggle GBFS archive ends 2026-09-27);
   E3 (per-station install dating unavailable; first_active is first
   observed ride, not install date).
-- QUEUED, FEASIBLE, UNEXECUTED - 10 entries: A13-A17 (5 Citi Bike price
-  dates, differential-exposure designs only); E2 (congestion pricing
-  launch); E5 (subway fare hike, weak standalone).
-- Total: 32 + 5 + 3 + 10 = 50 (as of runs 8-18). "50/50" means
-  researched/adjudicated, NOT executed; 10 feasible executions remain
+- QUEUED, FEASIBLE, UNEXECUTED - 7 entries: A13, A14, A15, A16, A17
+  (Citi Bike price dates, differential-exposure designs only); E2
+  (congestion pricing launch); E5 (subway fare hike, weak standalone).
+- Total: 35 + 5 + 3 + 7 = 50 (as of runs 8-18). "50/50" means
+  researched/adjudicated, NOT executed; 7 feasible executions remain
   (price dates A13-A17 need differential-exposure designs; E2/E5 citywide
   events need design choices).
 

@@ -73,7 +73,7 @@
   }
  ],
  "window": [
-  "2024-05-01",
+  "2024-04-01",
   "2024-06-27"
  ],
  "closure_days": [
@@ -82,27 +82,27 @@
   "2024-06-08",
   "2024-06-09"
  ],
- "n_stations": 1813,
+ "n_stations": 1788,
  "n_treated": 13,
- "n_controls": 1800,
- "n_rows": 105154,
- "closure_vs_weekday_coef": 0.1787,
- "closure_vs_weekday_se": 0.1687,
+ "n_controls": 1775,
+ "n_rows": 157344,
+ "closure_vs_weekday_coef": 0.18,
+ "closure_vs_weekday_se": 0.1684,
  "closure_vs_weekday_ci95": [
-  -0.1521,
-  0.5094
+  -0.1502,
+  0.5101
  ],
- "other_weekend_vs_weekday_coef_placebo": 0.1499,
- "other_weekend_se": 0.0708,
+ "other_weekend_vs_weekday_coef_placebo": 0.1199,
+ "other_weekend_se": 0.0659,
  "other_weekend_ci95": [
-  0.011,
-  0.2887
+  -0.0093,
+  0.249
  ],
- "contrast_closure_vs_ordinary_weekend_design_corrected": 0.0288,
- "contrast_se": 0.1817,
+ "contrast_closure_vs_ordinary_weekend_design_corrected": 0.0601,
+ "contrast_se": 0.1801,
  "contrast_ci95": [
-  -0.3274,
-  0.385
+  -0.2929,
+  0.4131
  ],
- "contrast_approx_pct": 2.9
+ "contrast_approx_pct": 6.2
 }
