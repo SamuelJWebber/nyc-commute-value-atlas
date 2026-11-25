@@ -5,7 +5,7 @@
    "n_days": 63,
    "rain_day_share_ge1mm": 0.365,
    "precip_median_mm": 0.0,
-   "precip_max_mm": 52.3,
+   "precip_max_mm": 58.1,
    "temp_mean_c_avg": 24.8,
    "snow_days": 0,
    "partial_precip_days": 2
@@ -14,7 +14,7 @@
    "n_days": 59,
    "rain_day_share_ge1mm": 0.203,
    "precip_median_mm": 0.0,
-   "precip_max_mm": 19.5,
+   "precip_max_mm": 19.9,
    "temp_mean_c_avg": 21.9,
    "snow_days": 0,
    "partial_precip_days": 2

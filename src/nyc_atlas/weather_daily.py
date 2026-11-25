@@ -1,11 +1,20 @@
 """Daily weather aggregates from v2 per-report records, with documented rules.
 
 AGGREGATION RULES (deliberate, documented):
-1. Hourly step: group reports by exact UTC hour. Within an hour prefer the last
-   regular report (FM-15 METAR for ISD; IEM report_type=3 rows are all METAR);
-   use SPECI (FM-16) only when no regular report exists in that hour. Nothing is
-   merged across hours. The fall-DST repeat local hour is NOT special-cased at
-   hourly level because the key is the UTC hour, which never repeats.
+1. Hourly step: group reports by exact UTC hour. Within an hour pick ONE report:
+   the last regular report (FM-15 METAR for ISD; IEM report_type=3 rows are all
+   METAR); SPECI (FM-16) only when no regular report exists in that hour. ALL
+   fields, including precip, come from that picked report; another report in the
+   hour is consulted for precip ONLY when the picked report has no usable 1h
+   value (then the last usable one wins). One precip value per UTC hour, so no
+   intra-hour double counting; a SPECI's 1h accumulation window can be offset a
+   few minutes from the UTC hour - accepted, documented. The fall-DST repeat
+   local hour is NOT special-cased at hourly level because the key is the UTC
+   hour, which never repeats.
+   (Why picked-report-first: v1 of this script scanned all reports in the hour
+   and took the last usable precip, which let a post-METAR SPECI carrying 0.0
+   with QC=2 (suspect) override the :51 METAR's measured value in 35 hours,
+   biasing the annual total 60.9mm LOW.)
 2. QC handling (ISD format document, NCEI, numeric quality code domain):
    QC 0/1/4/5/9 = passed checks (9 = gross-limits pass when element present) -> valid.
    QC 2 = Suspect -> kept in primary series, flagged; sensitivity series excludes.
@@ -29,6 +38,19 @@ closure windows when run with --balance.
 import json, os, sys
 from collections import defaultdict
 from datetime import datetime, timezone, date, timedelta
+from zoneinfo import ZoneInfo
+
+LOCAL = ZoneInfo("America/New_York")
+
+
+def expected_utc_hours(ds):
+    """UTC hours whose America/New_York local date is ds: 24 normally,
+    23 on spring-forward, 25 on fall-back."""
+    d = date.fromisoformat(ds)
+    start = datetime(d.year, d.month, d.day, tzinfo=LOCAL).astimezone(timezone.utc)
+    e = d + timedelta(days=1)
+    end = datetime(e.year, e.month, e.day, tzinfo=LOCAL).astimezone(timezone.utc)
+    return int((end - start).total_seconds() // 3600)
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 GOOD_QC = {"0", "1", "4", "5", "9"}
@@ -54,8 +76,6 @@ def hourly_series(records):
         hour_local[hour] = rs[-1]["local_date"]
         regular = [r for r in rs if r.get("report_type") in REGULAR]
         pick = (regular or rs)[-1]
-        # precip: use the picked report only if it carries a 1h-period value with
-        # usable QC; otherwise scan the hour's reports for any usable 1h value.
         def usable(r, excl_suspect=False):
             if r.get("precip_mm_1h") is None:
                 return False
@@ -67,14 +87,19 @@ def hourly_series(records):
             if excl_suspect and qc in SUSPECT_QC:
                 return False
             return True
-        cand = [r for r in rs if usable(r)]
-        cand_ns = [r for r in rs if usable(r, excl_suspect=True)]
+
+        def hour_precip(excl_suspect):
+            if usable(pick, excl_suspect):
+                return pick["precip_mm_1h"]
+            cand = [r for r in rs if usable(r, excl_suspect)]
+            return cand[-1]["precip_mm_1h"] if cand else None
+
         out[hour] = {
             "temp_c": pick["temp_c"],
             "wind_ms": pick["wind_ms"],
             "wx": pick["wx"],
-            "precip_mm": (cand[-1]["precip_mm_1h"] if cand else None),
-            "precip_mm_nosuspect": (cand_ns[-1]["precip_mm_1h"] if cand_ns else None),
+            "precip_mm": hour_precip(False),
+            "precip_mm_nosuspect": hour_precip(True),
             "n_reports": len(rs),
         }
     return out, hour_local
@@ -93,8 +118,11 @@ def daily_table(year):
         prec_ns = [v["precip_mm_nosuspect"] for _, v in items]
         n_missing_prec = sum(1 for p in prec if p is None)
         wx_all = " ".join(v["wx"] or "" for _, v in items)
+        exp = expected_utc_hours(ds)
         table[ds] = {
             "utc_hours_present": len(items),
+            "expected_utc_hours": exp,
+            "boundary_or_gap_partial": len(items) < exp,
             "temp_mean_c": round(sum(temps) / len(temps), 2) if temps else None,
             "temp_hours_missing": len(items) - len(temps),
             "precip_mm_day": round(sum(p for p in prec if p is not None), 2),
