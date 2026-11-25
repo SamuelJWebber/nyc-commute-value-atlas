@@ -1,0 +1,162 @@
+"""Weekend-closure DiD: 2025 north-segment G closures (proxy-treatment, exploratory).
+
+Cohort: Jul 26, Aug 2, Aug 9, Aug 16 2025 weekends - the 4 detected weekends in
+Jun-Sep 2025 closing the same 6-stop Court Sq-Bedford-Nostrand segment
+(21 St, Greenpoint Av, Nassau Av, Broadway, Flushing Av, Myrtle-Willoughby Avs,
+per results/g_closure_detection.json). Treatment timing
+comes ONLY from subway-side data (MTA ridership detector output); Citi Bike
+outcomes never define treatment (endogeneity guard).
+
+Design:
+- Window: 2025-06-01..2025-09-30 (122 days), station-day panel.
+- Treated: bike stations within 250m of any of the 6 closed subway complexes.
+- Controls: bike stations >1000m from EVERY G stop (spillover buffer 250-1000m
+  excluded). Station classification rebuilt from 2025 panels (coords = modal
+  observed); stations first active after window start dropped.
+- Spec: log1p(rides) ~ treated x closure_day + station FE + date FE.
+  Date FE absorb ALL citywide daily shocks (weather, weekdays, holidays), so no
+  weather regressor is added - it would be perfectly collinear (verified
+  numerically on the 2024 spec, residual norm 5.5e-14).
+- Placebo: treated x non_closure_weekend_day (all other Sat/Sun in window).
+  A nonzero placebo means treated stations just differ on weekends and the
+  closure coefficient is not interpretable as a closure effect.
+- SEs clustered by station.
+LABELS: proxy-treatment (ridership-detector weekends, not official pages),
+exploratory, descriptive weather context attached separately.
+"""
+import json, math, sys
+import numpy as np
+from pathlib import Path
+from datetime import date, timedelta
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+MONTHS = ["202506", "202507", "202508", "202509"]
+W0, W1 = date(2025, 6, 1), date(2025, 9, 30)
+CLOSURE_SATS = [date(2025, 7, 26), date(2025, 8, 2), date(2025, 8, 9), date(2025, 8, 16)]
+# Exact closed set for all 4 weekends, from results/g_closure_detection.json
+# (21 St, Broadway, Flushing Av, Greenpoint Av, Myrtle-Willoughby Avs, Nassau Av),
+# in data/g_stops.json naming (no " (G)" suffix).
+CLOSED_STOPS = ["21 St", "Greenpoint Av", "Broadway",
+                "Flushing Av", "Nassau Av", "Myrtle-Willoughby Avs"]
+RADIUS = 250
+BUFFER = 1000
+
+
+def hav(a, b, c, d):
+    R = 6371000.0
+    p1, p2 = math.radians(a), math.radians(c)
+    dp, dl = math.radians(c - a), math.radians(d - b)
+    x = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * R * math.asin(math.sqrt(x))
+
+
+def daterange(a, b):
+    d = a
+    while d <= b:
+        yield d
+        d += timedelta(days=1)
+
+
+def load_universe():
+    uni = {}
+    panels = {}
+    for m in MONTHS:
+        d = json.load(open(ROOT / f"results/station_day_{m}.json"))
+        for name, info in d["stations"].items():
+            u = uni.setdefault(name, {"lat": info["lat"], "lng": info["lng"],
+                                      "first": info["first_active"]})
+            u["first"] = min(u["first"], info["first_active"])
+            panels.setdefault(name, {}).update(info["days"])
+    return uni, panels
+
+
+def classify(uni):
+    g = json.load(open(ROOT / "data/g_stops.json"))["stops"]
+    out = {}
+    for name, u in uni.items():
+        dists = sorted((hav(u["lat"], u["lng"], s["lat"], s["lon"]), s["name"])
+                       for s in g.values())
+        dmin, near = dists[0]
+        closed_hits = [dd for dd, nm in dists
+                       if nm in CLOSED_STOPS and dd <= RADIUS]
+        if closed_hits:
+            role = "treated"
+        elif dmin <= BUFFER:
+            role = "buffer"
+        else:
+            role = "external_control"
+        out[name] = {"role": role, "nearest_g": near, "dist_m": round(dmin, 1)}
+    return out
+
+
+def main():
+    uni, panels = load_universe()
+    cls = classify(uni)
+    closure_days = set()
+    for sat in CLOSURE_SATS:
+        closure_days.add(sat)
+        closure_days.add(sat + timedelta(days=1))
+    days = list(daterange(W0, W1))
+    weekend_days = {d for d in days if d.weekday() in (5, 6)}
+    placebo_days = weekend_days - closure_days
+
+    names = [n for n, c in cls.items()
+             if c["role"] in ("treated", "external_control")
+             and n in panels and uni[n]["first"] <= W0.isoformat()]
+    treated = {n for n in names if cls[n]["role"] == "treated"}
+    st_id = {n: i for i, n in enumerate(names)}
+    dt_id = {d: i for i, d in enumerate(days)}
+    Y, X, sti, dti = [], [], [], []
+    for n in names:
+        for d in days:
+            agg = panels[n].get(d.isoformat())
+            y = math.log1p(agg["rides"]) if agg else 0.0
+            t = 1.0 if n in treated else 0.0
+            Y.append(y)
+            X.append([t if d in closure_days else 0.0,
+                      t if d in placebo_days else 0.0])
+            sti.append(st_id[n])
+            dti.append(dt_id[d])
+    Y = np.array(Y); X = np.array(X); sti = np.array(sti); dti = np.array(dti)
+
+    # within-transform: partial out station and date FE (alternating projections)
+    n_st, n_dt = len(names), len(days)
+    Yr = Y - np.bincount(sti, weights=Y, minlength=n_st)[sti] / np.bincount(sti, minlength=n_st)[sti]
+    Xr = X.copy()
+    for j in range(X.shape[1]):
+        Xr[:, j] -= np.bincount(sti, weights=X[:, j], minlength=n_st)[sti] / np.bincount(sti, minlength=n_st)[sti]
+    for _ in range(25):
+        Yr -= np.bincount(dti, weights=Yr, minlength=n_dt)[dti] / np.bincount(dti, minlength=n_dt)[dti]
+        Yr -= np.bincount(sti, weights=Yr, minlength=n_st)[sti] / np.bincount(sti, minlength=n_st)[sti]
+        for j in range(X.shape[1]):
+            Xr[:, j] -= np.bincount(dti, weights=Xr[:, j], minlength=n_dt)[dti] / np.bincount(dti, minlength=n_dt)[dti]
+            Xr[:, j] -= np.bincount(sti, weights=Xr[:, j], minlength=n_st)[sti] / np.bincount(sti, minlength=n_st)[sti]
+    beta, *_ = np.linalg.lstsq(Xr, Yr, rcond=None)
+    resid = Yr - Xr @ beta
+    XtX_inv = np.linalg.pinv(Xr.T @ Xr)
+    S = np.zeros((n_st, X.shape[1]))
+    np.add.at(S, sti, Xr * resid[:, None])
+    V = XtX_inv @ (S.T @ S) @ XtX_inv
+    se = np.sqrt(np.maximum(np.diag(V), 0))
+
+    out = {
+        "design": __doc__.split("LABELS:")[0],
+        "labels": ["proxy-treatment", "exploratory"],
+        "window": [str(W0), str(W1)],
+        "closure_days": sorted(str(d) for d in closure_days),
+        "n_stations": len(names), "n_treated": len(treated),
+        "n_controls": len(names) - len(treated),
+        "n_rows": len(Y),
+        "closure_coef_log1p": round(float(beta[0]), 4),
+        "closure_se_clustered": round(float(se[0]), 4),
+        "placebo_weekend_coef": round(float(beta[1]), 4),
+        "placebo_se_clustered": round(float(se[1]), 4),
+        "approx_pct_effect": round((math.exp(beta[0]) - 1) * 100, 1),
+    }
+    dest = ROOT / "results/g_weekend_2025_north_did.json"
+    json.dump(out, open(dest, "w"), indent=1)
+    print(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__":
+    main()

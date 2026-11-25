@@ -1,0 +1,30 @@
+{
+ "design": "Weekend-closure DiD: 2025 north-segment G closures (proxy-treatment, exploratory).\n\nCohort: Jul 26, Aug 2, Aug 9, Aug 16 2025 weekends - the 4 detected weekends in\nJun-Sep 2025 closing the same 6-stop Court Sq-Bedford-Nostrand segment\n(21 St, Greenpoint Av, Nassau Av, Broadway, Flushing Av, Myrtle-Willoughby Avs,\nper results/g_closure_detection.json). Treatment timing\ncomes ONLY from subway-side data (MTA ridership detector output); Citi Bike\noutcomes never define treatment (endogeneity guard).\n\nDesign:\n- Window: 2025-06-01..2025-09-30 (122 days), station-day panel.\n- Treated: bike stations within 250m of any of the 6 closed subway complexes.\n- Controls: bike stations >1000m from EVERY G stop (spillover buffer 250-1000m\n  excluded). Station classification rebuilt from 2025 panels (coords = modal\n  observed); stations first active after window start dropped.\n- Spec: log1p(rides) ~ treated x closure_day + station FE + date FE.\n  Date FE absorb ALL citywide daily shocks (weather, weekdays, holidays), so no\n  weather regressor is added - it would be perfectly collinear (verified\n  numerically on the 2024 spec, residual norm 5.5e-14).\n- Placebo: treated x non_closure_weekend_day (all other Sat/Sun in window).\n  A nonzero placebo means treated stations just differ on weekends and the\n  closure coefficient is not interpretable as a closure effect.\n- SEs clustered by station.\n",
+ "labels": [
+  "proxy-treatment",
+  "exploratory"
+ ],
+ "window": [
+  "2025-06-01",
+  "2025-09-30"
+ ],
+ "closure_days": [
+  "2025-07-26",
+  "2025-07-27",
+  "2025-08-02",
+  "2025-08-03",
+  "2025-08-09",
+  "2025-08-10",
+  "2025-08-16",
+  "2025-08-17"
+ ],
+ "n_stations": 1827,
+ "n_treated": 15,
+ "n_controls": 1812,
+ "n_rows": 222894,
+ "closure_coef_log1p": -0.0865,
+ "closure_se_clustered": 0.1517,
+ "placebo_weekend_coef": 0.099,
+ "placebo_se_clustered": 0.0684,
+ "approx_pct_effect": -8.3
+}
