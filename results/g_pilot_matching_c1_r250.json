@@ -1,0 +1,339 @@
+{
+ "design": "nearest-neighbor matching on pretreatment features (weekly mean log rides, slope, sd), fit May 2024; spec K chosen on held-out pretreatment validation Jun 1-27; partial-exposure days excluded from treated windows",
+ "fit_window": [
+  "2024-05-01",
+  "2024-05-31"
+ ],
+ "validation_window": [
+  "2024-06-01",
+  "2024-06-27"
+ ],
+ "cohort": 1,
+ "radius_m": 250,
+ "specs": [
+  {
+   "K": 3,
+   "n_treated": 12,
+   "validation_did_mean": 0.1245,
+   "validation_did_sd": 0.1306,
+   "validation_t": 3.304,
+   "closed_window_did_mean": 0.3656,
+   "closed_window_did_sd": 0.41,
+   "reopen_window_did_mean": 0.3641,
+   "matched": {
+    "44 Dr & Jackson Ave": [
+     "Clinton St & Cherry St",
+     "31 St & Broadway",
+     "Hicks St & Montague St"
+    ],
+    "46 Rd & 11 St": [
+     "Bedford Ave & Fenimore St",
+     "37 Ave & 35 St",
+     "Sigourney St & Columbia St"
+    ],
+    "49 Ave & 21 St": [
+     "Central Ave & Flushing Ave",
+     "Cauldwell Ave & E 158 St",
+     "Walton Ave & E 151 St"
+    ],
+    "Bedford Ave & Nassau Ave": [
+     "Thompson St & Bleecker St",
+     "S 4 St & Wythe Ave",
+     "Perry St & Bleecker St"
+    ],
+    "Davis St & Jackson Ave": [
+     "Willoughby Ave & Wyckoff Ave",
+     "Sharon St & Olive St",
+     "Water St & Gouverneur Ln"
+    ],
+    "Greenpoint Ave & Manhattan Ave": [
+     "Church St & Worth St",
+     "Warren St & W Broadway",
+     "Broadway & Battery Pl"
+    ],
+    "India St & Manhattan Ave": [
+     "Broadway & Berry St",
+     "W 11 St & 6 Ave",
+     "N 5 St & Wythe Ave"
+    ],
+    "Jackson Ave & 46 Rd": [
+     "Sharon St & Olive St",
+     "Willoughby Ave & Wyckoff Ave",
+     "31 St & Northern Blvd"
+    ],
+    "Jackson Ave & 49 Ave": [
+     "Kent Ave & Division Ave",
+     "Kent Ave & Grand St",
+     "Front St & Jay St"
+    ],
+    "Kent St & McGuinness Blvd": [
+     "Hamilton Pl & W 140 St",
+     "Pleasant Ave & E 120 St",
+     "21 St & 21 Ave"
+    ],
+    "Leonard St & Nassau Ave": [
+     "Frederick Douglass Blvd & W 115 St",
+     "E 2 St & 2 Ave",
+     "Pearl St & Hanover Square"
+    ],
+    "Norman Ave & Leonard St": [
+     "W 92 St & Broadway",
+     "31 St & Ditmars Blvd",
+     "West End Ave & W 107 St"
+    ]
+   }
+  },
+  {
+   "K": 5,
+   "n_treated": 12,
+   "validation_did_mean": 0.115,
+   "validation_did_sd": 0.1136,
+   "validation_t": 3.506,
+   "closed_window_did_mean": 0.3038,
+   "closed_window_did_sd": 0.3779,
+   "reopen_window_did_mean": 0.3074,
+   "matched": {
+    "44 Dr & Jackson Ave": [
+     "Clinton St & Cherry St",
+     "31 St & Broadway",
+     "Hicks St & Montague St",
+     "6 Ave & Canal St",
+     "William St & Pine St"
+    ],
+    "46 Rd & 11 St": [
+     "Bedford Ave & Fenimore St",
+     "37 Ave & 35 St",
+     "Sigourney St & Columbia St",
+     "34 St & 38 Ave",
+     "Amsterdam Ave & W 175 St"
+    ],
+    "49 Ave & 21 St": [
+     "Central Ave & Flushing Ave",
+     "Cauldwell Ave & E 158 St",
+     "Walton Ave & E 151 St",
+     "Eastern Pkwy & Troy Ave",
+     "Convent Ave & W 135 St"
+    ],
+    "Bedford Ave & Nassau Ave": [
+     "Thompson St & Bleecker St",
+     "S 4 St & Wythe Ave",
+     "Perry St & Bleecker St",
+     "E 4 St & 2 Ave",
+     "8 Ave & W 52 St"
+    ],
+    "Davis St & Jackson Ave": [
+     "Willoughby Ave & Wyckoff Ave",
+     "Sharon St & Olive St",
+     "Water St & Gouverneur Ln",
+     "36 Ave & 31 St",
+     "Central Ave & Starr St"
+    ],
+    "Greenpoint Ave & Manhattan Ave": [
+     "Church St & Worth St",
+     "Warren St & W Broadway",
+     "Broadway & Battery Pl",
+     "Pleasant Ave & E 116 St",
+     "Park Pl & Church St"
+    ],
+    "India St & Manhattan Ave": [
+     "Broadway & Berry St",
+     "W 11 St & 6 Ave",
+     "N 5 St & Wythe Ave",
+     "W 87 St & Amsterdam Ave",
+     "Greenwich St & Perry St"
+    ],
+    "Jackson Ave & 46 Rd": [
+     "Sharon St & Olive St",
+     "Willoughby Ave & Wyckoff Ave",
+     "31 St & Northern Blvd",
+     "Wilson Ave & Troutman St",
+     "Lenox Ave & W 130 St"
+    ],
+    "Jackson Ave & 49 Ave": [
+     "Kent Ave & Division Ave",
+     "Kent Ave & Grand St",
+     "Front St & Jay St",
+     "W 51 St & Rockefeller Plaza",
+     "Brooklyn Bridge Park - Pier 2"
+    ],
+    "Kent St & McGuinness Blvd": [
+     "Hamilton Pl & W 140 St",
+     "Pleasant Ave & E 120 St",
+     "21 St & 21 Ave",
+     "Lexington Ave & E 120 St",
+     "Macombs Pl & W 152 St"
+    ],
+    "Leonard St & Nassau Ave": [
+     "Frederick Douglass Blvd & W 115 St",
+     "E 2 St & 2 Ave",
+     "Pearl St & Hanover Square",
+     "W 106 St & Amsterdam Ave",
+     "Albany St & Greenwich St"
+    ],
+    "Norman Ave & Leonard St": [
+     "W 92 St & Broadway",
+     "31 St & Ditmars Blvd",
+     "West End Ave & W 107 St",
+     "E 12 St & Ave C",
+     "Dean St & Franklin Ave"
+    ]
+   }
+  },
+  {
+   "K": 10,
+   "n_treated": 12,
+   "validation_did_mean": 0.1334,
+   "validation_did_sd": 0.1437,
+   "validation_t": 3.216,
+   "closed_window_did_mean": 0.3156,
+   "closed_window_did_sd": 0.351,
+   "reopen_window_did_mean": 0.2813,
+   "matched": {
+    "44 Dr & Jackson Ave": [
+     "Clinton St & Cherry St",
+     "31 St & Broadway",
+     "Hicks St & Montague St",
+     "6 Ave & Canal St",
+     "William St & Pine St",
+     "W Broadway & W Houston St",
+     "W 74 St & Columbus Ave",
+     "W 100 St & Manhattan Ave",
+     "Bank St & Hudson St",
+     "W 36 St & 9 Ave"
+    ],
+    "46 Rd & 11 St": [
+     "Bedford Ave & Fenimore St",
+     "37 Ave & 35 St",
+     "Sigourney St & Columbia St",
+     "34 St & 38 Ave",
+     "Amsterdam Ave & W 175 St",
+     "Putnam Ave & Wyckoff Ave",
+     "39 Dr & 52 St",
+     "Onderdonk Ave & Gates Ave",
+     "Pinehurst Ave & W 187 St",
+     "E 18 St & Church Ave"
+    ],
+    "49 Ave & 21 St": [
+     "Central Ave & Flushing Ave",
+     "Cauldwell Ave & E 158 St",
+     "Walton Ave & E 151 St",
+     "Eastern Pkwy & Troy Ave",
+     "Convent Ave & W 135 St",
+     "W 168 St & Ft Washington Ave",
+     "Stewart Ave & Johnson Ave",
+     "Laight St & Hudson St",
+     "Lexington Ave & E 120 St",
+     "21 St & 21 Ave"
+    ],
+    "Bedford Ave & Nassau Ave": [
+     "Thompson St & Bleecker St",
+     "S 4 St & Wythe Ave",
+     "Perry St & Bleecker St",
+     "E 4 St & 2 Ave",
+     "8 Ave & W 52 St",
+     "Sullivan St & Washington Sq",
+     "Rivington St & Ridge St",
+     "W 15 St & 7 Ave",
+     "Mott St & Prince St",
+     "Kenmare St & Elizabeth St"
+    ],
+    "Davis St & Jackson Ave": [
+     "Willoughby Ave & Wyckoff Ave",
+     "Sharon St & Olive St",
+     "Water St & Gouverneur Ln",
+     "36 Ave & 31 St",
+     "Central Ave & Starr St",
+     "Irving Ave & Jefferson St",
+     "31 Ave & 34 St",
+     "McKibbin St & Bogart St",
+     "31 St & Northern Blvd",
+     "Melrose Ave & E 150 St"
+    ],
+    "Greenpoint Ave & Manhattan Ave": [
+     "Church St & Worth St",
+     "Warren St & W Broadway",
+     "Broadway & Battery Pl",
+     "Pleasant Ave & E 116 St",
+     "Park Pl & Church St",
+     "2 Ave & E 96 St",
+     "Old Fulton St",
+     "Fulton St & Broadway",
+     "Leonard St & Church St",
+     "Brooklyn Bridge Park - Pier 2"
+    ],
+    "India St & Manhattan Ave": [
+     "Broadway & Berry St",
+     "W 11 St & 6 Ave",
+     "N 5 St & Wythe Ave",
+     "W 87 St & Amsterdam Ave",
+     "Greenwich St & Perry St",
+     "8 Ave & W 27 St",
+     "W 87 St & West End Ave",
+     "W 47 St & 9 Ave",
+     "King St & Varick St",
+     "Frederick Douglass Blvd & W 117 St"
+    ],
+    "Jackson Ave & 46 Rd": [
+     "Sharon St & Olive St",
+     "Willoughby Ave & Wyckoff Ave",
+     "31 St & Northern Blvd",
+     "Wilson Ave & Troutman St",
+     "Lenox Ave & W 130 St",
+     "36 Ave & 31 St",
+     "Water St & Gouverneur Ln",
+     "Irving Ave & Jefferson St",
+     "25 Ave & 41 St",
+     "31 Ave & 34 St"
+    ],
+    "Jackson Ave & 49 Ave": [
+     "Kent Ave & Division Ave",
+     "Kent Ave & Grand St",
+     "Front St & Jay St",
+     "W 51 St & Rockefeller Plaza",
+     "Brooklyn Bridge Park - Pier 2",
+     "Broadway & W 48 St",
+     "Church St & Worth St",
+     "Shore Blvd & Astoria Park",
+     "Vernon Blvd & 31 Ave",
+     "Pleasant Ave & E 116 St"
+    ],
+    "Kent St & McGuinness Blvd": [
+     "Hamilton Pl & W 140 St",
+     "Pleasant Ave & E 120 St",
+     "21 St & 21 Ave",
+     "Lexington Ave & E 120 St",
+     "Macombs Pl & W 152 St",
+     "Madison St & Malcolm X Blvd",
+     "21 Ave & Crescent St",
+     "Boston Rd & Prospect Ave",
+     "35 St & 34 Ave",
+     "St Nicholas Ave & W 150 St"
+    ],
+    "Leonard St & Nassau Ave": [
+     "Frederick Douglass Blvd & W 115 St",
+     "E 2 St & 2 Ave",
+     "Pearl St & Hanover Square",
+     "W 106 St & Amsterdam Ave",
+     "Albany St & Greenwich St",
+     "75 St & Roosevelt Ave",
+     "W 36 St & 7 Ave",
+     "31 St & Newtown Ave",
+     "Adam Clayton Powell Blvd & W 126 St",
+     "E 51 St & Lexington Ave"
+    ],
+    "Norman Ave & Leonard St": [
+     "W 92 St & Broadway",
+     "31 St & Ditmars Blvd",
+     "West End Ave & W 107 St",
+     "E 12 St & Ave C",
+     "Dean St & Franklin Ave",
+     "Central Park W & W 103 St",
+     "E 89 St & 3 Ave",
+     "Division St & Bowery",
+     "E 88 St & 1 Ave",
+     "St James Pl & Oliver St"
+    ]
+   }
+  }
+ ]
+}
