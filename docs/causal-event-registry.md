@@ -235,27 +235,27 @@ plus live page 2026-11-25; ALL are PLANNED exposure until corroborated by
 positive actual evidence; Kaggle dock-availability covers only through
 2026-09-27, so October windows need tripdata-only designs):
 
-- A1 2026-04-17 to 04-20, full closure (segment not recorded in snapshot).
+- A1 2026-04-17 to 04-20, full closure (segment not recorded in snapshot). EXECUTED (run 11, results/g_weekend_north_apr2026_did.json).
   Status: planned; corroboration pending. Feasible: tripdata Apr 2026 +
   station-day panel (202604 done).
   Detection: OFFICIAL + PROXY: MTA Weekender Apr 17-20 page content verified ("trains aren't running between Court Sq and Bedford-Nostrand Avs") AND ridership proxy detection 2026-04-18 (ridership detection 2026-04-18, all 6 north stations dark; MTA Weekender Apr 17-20 official page also confirms segment Court Sq to Bedford-Nostrand).
-- A2 2026-05-29 to 06-01, Bedford-Nostrand Avs to Church Av. Status:
+- A2 2026-05-29 to 06-01, Bedford-Nostrand Avs to Church Av. Status: EXECUTED (run 12, results/g_weekend_south_may2026_did.json).
   planned; corroboration pending. Feasible: 202605/202606 panels (done) +
   Kaggle 2026 availability.
   Detection: EXPOSURE PROXY (ridership-inferred, official service evidence still pending except where a verified official page is named) (2026-05-30, south segment Classon/Clinton-Washington/Fulton dark = Bedford-Nostrand to Hoyt-Schermerhorn; PIX11 2026-05-28 contemporaneous).
-- A3 2026-06-06 to 06-07, full closure. Status: planned (announced list).
+- A3 2026-06-06 to 06-07, full closure. Status: planned (announced list). EXECUTED (run 13, results/g_weekend_north_jun6_2026_did.json).
   Feasible: 202606 panel + Kaggle.
   Detection: EXPOSURE PROXY (ridership-inferred, official service evidence still pending except where a verified official page is named) but exposure differs from plan label: 2026-06-06 detection shows NORTH partial (5 stations, Court Sq to Nassau Av pattern), not a full closure. Use actual exposure, not the announced one.
 - A4 2026-06-12 to 06-15, full closure. Status: planned (announced list).
   Feasible: 202606 panel + Kaggle.
   Detection: REJECTED-NO-EXPOSURE. Ridership at all ten G-only stations was normal on 2026-06-13/14 (e.g. Greenpoint Av ~7,000+ entries vs ~20 when actually closed). No station-closing exposure occurred on the G-only stretch this weekend; any work was on the F-shared southern stretch (invisible to this detector) or did not run. Not a usable treatment for Greenpoint exposure designs; retained as documentation, NOT counted.
-- A5 2026-06-19 to 06-22, Court Sq to Bedford-Nostrand Avs. Status:
+- A5 2026-06-19 to 06-22, Court Sq to Bedford-Nostrand Avs. Status: EXECUTED (run 14, results/g_weekend_north_jun20_2026_did.json).
   planned. Feasible: 202606 panel + Kaggle.
   Detection: EXPOSURE PROXY (ridership-inferred, official service evidence still pending except where a verified official page is named) (2026-06-20, all 6 north stations dark; MTA Weekender Jun 19-22 official).
-- A6 2026-07-10 to 07-13, Court Sq to Bedford-Nostrand Avs. Status:
+- A6 2026-07-10 to 07-13, Court Sq to Bedford-Nostrand Avs. Status: EXECUTED (run 15, results/g_weekend_north_jul2026_did.json).
   planned. Feasible: 202607 panel (done) + Kaggle.
   Detection: EXPOSURE PROXY (ridership-inferred, official service evidence still pending except where a verified official page is named) (2026-07-11, all 6 north stations dark).
-- A7 2026-09-11 to 09-14, Court Sq to Bedford-Nostrand Avs (per snapshot).
+- A7 2026-09-11 to 09-14, Court Sq to Bedford-Nostrand Avs (per snapshot). EXECUTED (run 17, results/g_weekend_north_sep12_2026_did.json).
   Status: planned. Feasible: 202609 panel (TODO) + Kaggle (ends 09-27,
   covers window).
   Detection: EXPOSURE PROXY (ridership-inferred, official service evidence still pending except where a verified official page is named) (2026-09-12, all 6 north stations dark; Greenpoint Av 21 entries vs ~5,700 median Saturday).
@@ -263,7 +263,7 @@ positive actual evidence; Kaggle dock-availability covers only through
   (fragment snapshot). Feasible: 202609 panel (TODO) + Kaggle (partially:
   window ends 09-21, within coverage).
   Detection: REJECTED-NO-EXPOSURE. Ridership at all ten G-only stations was normal on 2026-09-19/20 (e.g. Greenpoint Av ~7,000+ entries vs ~20 when actually closed). No station-closing exposure occurred on the G-only stretch this weekend; any work was on the F-shared southern stretch (invisible to this detector) or did not run. Not a usable treatment for Greenpoint exposure designs; retained as documentation, NOT counted.
-- A9 2026-09-25 to 09-28, full closure. Status: planned. Feasibility
+- A9 2026-09-25 to 09-28, full closure. Status: planned. Feasibility EXECUTED (run 18, results/g_weekend_north_sep26_2026_did.json).
   LIMITED: Kaggle archive ends 09-27 mid-window; tripdata 202609 only.
   Detection: EXPOSURE PROXY (ridership-inferred, official service evidence still pending except where a verified official page is named) (2026-09-26, all 6 north stations dark; NYCuriosity Sep 21 article + MTA Weekender Sep 25-28).
 - A10 2026-10-09 to 10-12, full closure. Status: planned. Tripdata only
@@ -313,8 +313,8 @@ windows have panels (202405-202410); 2026 windows have panels
 exist, compute only).
 
 2024 (pre-E1 weekends, north segment):
-- A20 2024-05-04 weekend (Court Sq to Bedford-Nostrand, 6 stations).
-- A21 2024-06-08 weekend (Court Sq to Bedford-Nostrand, 6 stations).
+- A20 2024-05-04 weekend (Court Sq to Bedford-Nostrand, 6 stations). EXECUTED (run 8, results/g_weekend_north_mayjun2024_did.json).
+- A21 2024-06-08 weekend (Court Sq to Bedford-Nostrand, 6 stations). EXECUTED (run 8, results/g_weekend_north_mayjun2024_did.json).
 
 2025 (10 weekends):
 - A22 2025-02-15 (Bedford-Nostrand to Hoyt-Schermerhorn, 3 south). EXECUTED (run 3: clintonhill_febmar2025, results/g_weekend_clintonhill_febmar2025_did.json).
@@ -331,17 +331,17 @@ exist, compute only).
 2026 (8 weekends NOT in the MTA planned list we had enumerated - the
 Jan-Mar closures were never in our registry, and Aug 8/22 fall in the
 Wayback snapshot gap):
-- A32 2026-01-03 (south, 3).
-- A33 2026-01-10 (south, 3).
-- A34 2026-01-17 (south, 3).
-- A35 2026-02-28 (north, 6).
-- A36 2026-03-07 (north, 6).
-- A37 2026-03-14 (north, 6).
-- A38 2026-03-21 (north, 6).
-- A39 2026-03-28 (north, 6). (A35-A39 = the five consecutive March
+- A32 2026-01-03 (south, 3). EXECUTED (run 9, results/g_weekend_south_jan2026_did.json).
+- A33 2026-01-10 (south, 3). EXECUTED (run 9, results/g_weekend_south_jan2026_did.json).
+- A34 2026-01-17 (south, 3). EXECUTED (run 9, results/g_weekend_south_jan2026_did.json).
+- A35 2026-02-28 (north, 6). EXECUTED (run 10, results/g_weekend_north_febmar2026_did.json).
+- A36 2026-03-07 (north, 6). EXECUTED (run 10, results/g_weekend_north_febmar2026_did.json).
+- A37 2026-03-14 (north, 6). EXECUTED (run 10, results/g_weekend_north_febmar2026_did.json).
+- A38 2026-03-21 (north, 6). EXECUTED (run 10, results/g_weekend_north_febmar2026_did.json).
+- A39 2026-03-28 (north, 6). (A35-A39 = the five consecutive March EXECUTED (run 10, results/g_weekend_north_febmar2026_did.json).
   weekends NYCuriosity reported.)
-- A40 2026-08-08 (north, 6).
-- A41 2026-08-22 (north, 6).
+- A40 2026-08-08 (north, 6). EXECUTED (run 16, results/g_weekend_north_aug2026_did.json).
+- A41 2026-08-22 (north, 6). EXECUTED (run 16, results/g_weekend_north_aug2026_did.json).
 
 Concentration note: north-segment closures are the Greenpoint-relevant
 exposures; south-segment closures (Classon/Clinton-Washington/Fulton) are
@@ -349,14 +349,33 @@ a different treated geography. Choose per design, do not pool blindly.
 
 ### Model-run accounting (2026-11-25)
 
-7 model runs + 1 descriptive execution cover 13 registry entries: run 1 north_julaug2025 (A25-A28
+18 model runs + 1 descriptive execution cover 29 registry entries (runs 8-18 added 2026-11-25 17:23): run 1 north_julaug2025 (A25-A28
 pooled), run 2 north_oct2025 (A29), run 3 clintonhill_febmar2025 (A22+A23
 pooled), run 4 north_dec2025 (A30+A31 pooled; contrast -0.095, SE 0.298,
 CI95 [-0.679, +0.490], very imprecise), run 5 congestion_pause_2024 (A48;
 pretrend diagnostic FAILED - keep any no-effect claim out), run 6
 path_hoboken_2025 (A49; large terminal-station drop, clean pretrends, tiny
 cohort), run 7 north_jun2025_partial (A24; positive contrast, single weekend).
-A50 executed-descriptive. All 10 detected 2025 weekends now executed. All weekend runs:
+A50 executed-descriptive. All 10 detected 2025 weekends now executed.
+Runs 8-18 (2026-11-25, queue execution batch; all proxy-treatment,
+exploratory, contrasts design-corrected; stop sets and dates ONLY from
+results/g_closure_detection.json - planned full closures A1/A3/A9 read as
+north-segment in ridership, so detector lists are the treatment source of
+truth; windows exclude every other detected closure weekend; blizzard Sat
+2026-02-21 dropped from south_jan2026; 202404 panel not built so
+north_mayjun2024 window starts 2024-05-01):
+- run 8 north_mayjun2024 (A20+A21): contrast +0.029 (SE 0.182), CI95 [-0.327, +0.385]; weekend placebo +0.150 [+0.011, +0.289] nonzero. results/g_weekend_north_mayjun2024_did.json
+- run 9 south_jan2026 (A32-A34): contrast +0.481 (SE 0.104), CI95 [+0.276, +0.685]; placebo -0.135 [-0.263, -0.008]. results/g_weekend_south_jan2026_did.json
+- run 10 north_febmar2026 (A35-A39): contrast +0.235 (SE 0.096), CI95 [+0.048, +0.423]; placebo +0.008 [-0.159, +0.176]. results/g_weekend_north_febmar2026_did.json
+- run 11 north_apr2026 (A1): contrast +0.182 (SE 0.104), CI95 [-0.022, +0.386]; placebo +0.087 [-0.047, +0.220]. results/g_weekend_north_apr2026_did.json
+- run 12 south_may2026 (A2): contrast -0.534 (SE 0.369), CI95 [-1.257, +0.189], very imprecise; placebo +0.162 [+0.072, +0.252] nonzero. results/g_weekend_south_may2026_did.json
+- run 13 north_jun6_2026 (A3): contrast +0.077 (SE 0.152), CI95 [-0.222, +0.375]; placebo +0.038 [-0.104, +0.179]. results/g_weekend_north_jun6_2026_did.json
+- run 14 north_jun20_2026 (A5): contrast +0.275 (SE 0.236), CI95 [-0.189, +0.739]; placebo -0.009 [-0.199, +0.181]. results/g_weekend_north_jun20_2026_did.json
+- run 15 north_jul2026 (A6): contrast +0.188 (SE 0.039), CI95 [+0.112, +0.265]; placebo +0.110 [-0.033, +0.253]. results/g_weekend_north_jul2026_did.json
+- run 16 north_aug2026 (A40+A41): contrast +0.054 (SE 0.041), CI95 [-0.027, +0.134]; placebo +0.107 [-0.042, +0.256]. results/g_weekend_north_aug2026_did.json
+- run 17 north_sep12_2026 (A7): contrast +0.106 (SE 0.065), CI95 [-0.022, +0.233]; placebo +0.027 [-0.110, +0.164]. results/g_weekend_north_sep12_2026_did.json
+- run 18 north_sep26_2026 (A9): contrast +0.103 (SE 0.068), CI95 [-0.032, +0.237]; placebo +0.058 [-0.095, +0.211]. results/g_weekend_north_sep26_2026_did.json
+ All weekend runs:
 proxy-treatment, exploratory; contrasts design-corrected after initial model
 review, not pre-declared. first_active audit 2026-11-25: min-across-months
 verified in classification and weekend-study loaders; only the new pause
@@ -440,7 +459,7 @@ first_active is first observed ride, not a verified install date).
 
 ### Ledger status matrix (2026-11-25 17:20; counts are REGISTRY ENTRIES, model runs counted separately)
 
-- EXECUTED - 16 entries: E1 phases P1/P2/P3 (3, TESTED-REJECTED,
+- EXECUTED - 32 entries: E1 phases P1/P2/P3 (3, TESTED-REJECTED,
   comparison invalid); A22+A23 (run 3, results/g_weekend_clintonhill_febmar2025_did.json);
   A24 (run 7, results/g_weekend_north_jun2025_partial_did.json); A25-A28
   (run 1, results/g_weekend_north_julaug2025_did.json); A29 (run 2,
@@ -449,8 +468,9 @@ first_active is first observed ride, not a verified install date).
   results/congestion_pause_2024_did.json, pretrend diagnostic FAILED);
   A49 (run 6, results/path_hoboken_2025_did_r250.json + _r500.json +
   path_hoboken_2025_inference_r250.json); A50 (descriptive,
-  results/blizzard_2026_descriptive.json). 7 model runs + 1 descriptive +
-  the E1 pilot runs.
+  results/blizzard_2026_descriptive.json); runs 8-18 cover A20, A21,
+  A32-A41, A1, A2, A3, A5, A6, A7, A9 (16 entries, see Model-run
+  accounting). 18 model runs + 1 descriptive + the E1 pilot runs.
 - RESEARCHED-REJECTED - 5 entries: A4, A8, A10, A11, A12 (official MTA
   ridership shows all G-only stations open at normal levels those weekends;
   rejection scoped to G-only-station exposure - southern F-shared-segment
@@ -460,15 +480,13 @@ first_active is first observed ride, not a verified install date).
   no alternative historical source - Kaggle GBFS archive ends 2026-09-27);
   E3 (per-station install dating unavailable; first_active is first
   observed ride, not install date).
-- QUEUED, FEASIBLE, UNEXECUTED - 26 entries: A1 (2026-04-17 weekend,
-  CANDIDATE-OFFICIAL); A2, A3, A5, A6, A7, A9 (2026 weekends,
-  CANDIDATE-PROXY, tripdata months held); A20, A21 (2024 weekends),
-  A32-A34 (2026-01 south), A35-A39 (2026-02/03 north), A40, A41 (2026-08
-  north) - all CANDIDATE-PROXY with tripdata held; A13-A17 (5 Citi Bike
-  price dates, differential-exposure designs only); E2 (congestion pricing
+- QUEUED, FEASIBLE, UNEXECUTED - 10 entries: A13-A17 (5 Citi Bike price
+  dates, differential-exposure designs only); E2 (congestion pricing
   launch); E5 (subway fare hike, weak standalone).
-- Total: 16 + 5 + 3 + 26 = 50. "50/50" means researched/adjudicated, NOT
-  executed; 26 feasible executions remain and are the active queue.
+- Total: 32 + 5 + 3 + 10 = 50 (as of runs 8-18). "50/50" means
+  researched/adjudicated, NOT executed; 10 feasible executions remain
+  (price dates A13-A17 need differential-exposure designs; E2/E5 citywide
+  events need design choices).
 
 ### Remaining research queues (reference; 50/50 reached)
 

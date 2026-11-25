@@ -38,6 +38,12 @@ from pathlib import Path
 from datetime import date, timedelta
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+N6 = ["21 St", "Greenpoint Av", "Nassau Av", "Broadway", "Flushing Av",
+      "Myrtle-Willoughby Avs"]
+S3 = ["Classon Av", "Clinton-Washington Avs", "Fulton St"]
+N5 = ["Greenpoint Av", "Nassau Av", "Broadway", "Flushing Av",
+      "Myrtle-Willoughby Avs"]
+
 COHORTS = {
     "north_julaug2025": dict(
         months=["202506", "202507", "202508", "202509"],
@@ -67,6 +73,57 @@ COHORTS = {
         window=(date(2025, 1, 1), date(2025, 4, 30)),
         sats=[date(2025, 2, 15), date(2025, 3, 29)],
         stops=["Classon Av", "Clinton-Washington Avs", "Fulton St"]),
+    # 2026-11-25 queue executions (A20-A21, A32-A41, A1-A9). Stop sets and
+    # dates come ONLY from results/g_closure_detection.json (subway-side).
+    # Windows chosen so no OTHER detected closure weekend falls inside.
+    # Registry planned "full closures" (A1/A3/A9) read as north-segment in
+    # ridership; detector lists are the treatment source of truth.
+    "north_mayjun2024": dict(  # A20, A21 (202404 panel not built; May start)
+        months=["202405", "202406"],
+        window=(date(2024, 5, 1), date(2024, 6, 27)),
+        sats=[date(2024, 5, 4), date(2024, 6, 8)], stops=N6),
+    "south_jan2026": dict(  # A32, A33, A34; blizzard Sat 2026-02-21 dropped
+        months=["202512", "202601", "202602"],
+        window=(date(2025, 12, 27), date(2026, 2, 20)),
+        sats=[date(2026, 1, 3), date(2026, 1, 10), date(2026, 1, 17)],
+        stops=S3, drop_days={date(2026, 2, 21)}),
+    "north_febmar2026": dict(  # A35-A39 (window starts after blizzard)
+        months=["202602", "202603", "202604"],
+        window=(date(2026, 2, 2), date(2026, 4, 12)),
+        sats=[date(2026, 2, 28), date(2026, 3, 7), date(2026, 3, 14),
+              date(2026, 3, 21), date(2026, 3, 28)], stops=N6),
+    "north_apr2026": dict(  # A1
+        months=["202603", "202604", "202605"],
+        window=(date(2026, 3, 29), date(2026, 5, 24)),
+        sats=[date(2026, 4, 18)], stops=N6),
+    "south_may2026": dict(  # A2
+        months=["202604", "202605", "202606"],
+        window=(date(2026, 4, 25), date(2026, 6, 4)),
+        sats=[date(2026, 5, 30)], stops=S3),
+    "north_jun6_2026": dict(  # A3 (detector saw 5 stops, no 21 St)
+        months=["202605", "202606"],
+        window=(date(2026, 5, 4), date(2026, 6, 18)),
+        sats=[date(2026, 6, 6)], stops=N5),
+    "north_jun20_2026": dict(  # A5
+        months=["202606", "202607"],
+        window=(date(2026, 6, 8), date(2026, 7, 6)),
+        sats=[date(2026, 6, 20)], stops=N6),
+    "north_jul2026": dict(  # A6
+        months=["202606", "202607", "202608"],
+        window=(date(2026, 6, 22), date(2026, 8, 1)),
+        sats=[date(2026, 7, 11)], stops=N6),
+    "north_aug2026": dict(  # A40, A41
+        months=["202607", "202608", "202609"],
+        window=(date(2026, 7, 13), date(2026, 9, 7)),
+        sats=[date(2026, 8, 8), date(2026, 8, 22)], stops=N6),
+    "north_sep12_2026": dict(  # A7
+        months=["202608", "202609"],
+        window=(date(2026, 8, 24), date(2026, 9, 24)),
+        sats=[date(2026, 9, 12)], stops=N6),
+    "north_sep26_2026": dict(  # A9
+        months=["202609", "202610"],
+        window=(date(2026, 9, 14), date(2026, 10, 31)),
+        sats=[date(2026, 9, 26)], stops=N6),
 }
 # Closed sets per cohort verified against results/g_closure_detection.json
 # (g_stops.json naming, no " (G)" suffix).
@@ -134,7 +191,8 @@ def main():
     for sat in CLOSURE_SATS:
         closure_days.add(sat)
         closure_days.add(sat + timedelta(days=1))
-    days = list(daterange(W0, W1))
+    drop = cfg.get("drop_days", set())
+    days = [d for d in daterange(W0, W1) if d not in drop]
     weekend_days = {d for d in days if d.weekday() in (5, 6)}
     placebo_days = weekend_days - closure_days
 
