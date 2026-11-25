@@ -117,7 +117,8 @@ status line records what happened when it was tested.
   system-wide. EXECUTED-DESCRIPTIVE anyway (run 22, e5_fare_study.py,
   results/e5_fare_2026_did.json): near-subway (250m) vs far (>500m)
   pct differential -1.87pp vs -2.06pp in the treated-baseline YoY window,
-  diff +0.19pp - null, consistent with the weak-standalone assessment.
+  diff +0.19pp; no inference intervals - a small descriptive estimate is
+  not evidence of no effect.
   Entanglement with A16/A17 documented, not resolved.
 - Source: https://www.mta.info/press-release/mta-board-adopts-fare-and-toll-increases-take-effect-january-2026
 
@@ -212,9 +213,9 @@ in the count - a documented rejection is completed research, not a deletion):
   G-only-station exposure).
 - A18-A19 G-2026 partial stop-skip weekends: 2, CANDIDATE-PLANNED + BLOCKED
   on 202611 tripdata publication.
-- A13, A14 Citi Bike price dates: 2, BLOCKED-COVERAGE (pre windows
+- A13, A14 Citi Bike price dates: 2, QUEUED DATA-PREP (pre windows
   2023-12..2024-08 not built; panels start 2024-09; zips verified to
-  exist - extension queued).
+  exist - work to do, not an external block).
 - A15-A17 Citi Bike price dates: 3, EXECUTED-DESCRIPTIVE
   (price_diffstudy.py, results/price_diffstudy_v1.json).
 - E2 congestion pricing launch: 1, EXECUTED-DESCRIPTIVE (run 21,
@@ -223,7 +224,8 @@ in the count - a documented rejection is completed research, not a deletion):
 - E5 subway fare hike: 1, EXECUTED-DESCRIPTIVE (run 22,
   e5_fare_study.py, results/e5_fare_2026_did.json; exact effective date
   2026-01-04 verified from MTA tariff + fares page; near-subway vs far
-  differential null, as expected for a +3.4% change).
+  differential +0.19pp vs the treated-baseline YoY window (no inference
+  intervals; a small descriptive estimate is not evidence of no effect).
 - E3 service-area expansion: 1, BLOCKED on per-station install dating.
 Non-counted: E4/E6 containers; E7 (no discrete event); E8 (control, not a
 treatment candidate); E9/E10 (queues); Nov 27-30 future window; December
@@ -532,21 +534,21 @@ E1 counted once, not as three phases; model runs counted separately)
   rejection scoped to G-only-station exposure - southern F-shared-segment
   exposure is invisible to this method). Proof: detector output
   results/g_closure_detection.json + ridership audit notes in Batch 1.
-- BLOCKED - 5 entries: A18, A19 (202611 tripdata not published, NoSuchKey;
+- BLOCKED - 3 entries: A18, A19 (202611 tripdata not published, NoSuchKey;
   no alternative historical source - Kaggle GBFS archive ends 2026-09-27);
   E3 (per-station install dating unavailable; first_active is first
-  observed ride, not install date); A13, A14 (price-event pre windows
-  2023-12..2024-08 not built; panels start 2024-09 - extension queued).
-- QUEUED, FEASIBLE, UNEXECUTED - 0 entries. All 50 unique candidate IDs
-  adjudicated: 36 executed + 1 tested-rejected (37 explored), 5
-  researched-rejected, 5 blocked, 1 prospective; 2 extension queues
-  remain (A13/A14 pre-window panels; A18/A19 202611 tripdata).
+  observed ride, not install date).
+- QUEUED DATA-PREP - 2 entries: A13, A14 (price-event pre windows
+  2023-12..2024-08 not built; zips verified to exist - work to do).
+- All 50 unique candidate IDs adjudicated: 38 executed + 1
+  tested-rejected (39 explored), 5 researched-rejected, 3 externally
+  blocked, 2 queued data-prep, 1 prospective.
 - PROSPECTIVE - 1 entry: A52 (member e-bike fare cap announced 2026-11-23,
   effective 2027; blocked on post-effective tripdata - never report as a
   completed study).
-- Total: 1 + 38 + 5 + 5 + 0 + 1 = 50 unique candidate IDs. Explored =
+- Total: 1 + 38 + 5 + 3 + 2 + 1 = 50 unique candidate IDs. Explored =
   TESTED-REJECTED + EXECUTED = 39. "50" means researched/adjudicated
-  candidates; every feasible execution is now done.
+  candidates; remaining work is the A13/A14 data-prep extension.
 
 ### Remaining research queues (reference; 50/50 reached)
 
