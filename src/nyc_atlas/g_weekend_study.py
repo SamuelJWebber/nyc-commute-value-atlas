@@ -1,11 +1,14 @@
 """Weekend-closure DiD: 2025 north-segment G closures (proxy-treatment, exploratory).
 
 Cohort: Jul 26, Aug 2, Aug 9, Aug 16 2025 weekends - the 4 detected weekends in
-Jun-Sep 2025 closing the same 6-stop Court Sq-Bedford-Nostrand segment
-(21 St, Greenpoint Av, Nassau Av, Broadway, Flushing Av, Myrtle-Willoughby Avs,
-per results/g_closure_detection.json). Treatment timing
-comes ONLY from subway-side data (MTA ridership detector output); Citi Bike
-outcomes never define treatment (endogeneity guard).
+Jun-Sep 2025 closing the same 6 G-only stops on the Court Sq-Bedford-Nostrand
+segment: 21 St, Greenpoint Av, Nassau Av, Broadway, Flushing Av,
+Myrtle-Willoughby Avs (per results/g_closure_detection.json; coordinates in
+data/g_stops.json verify these are exactly the stops between Court Sq and
+Bedford-Nostrand Avs; Metropolitan Av is excluded BY DESIGN because it is
+L-shared and the G-only ridership detector cannot see its closure).
+Treatment timing comes ONLY from subway-side data (MTA ridership detector
+output); Citi Bike outcomes never define treatment (endogeneity guard).
 
 Design:
 - Window: 2025-06-01..2025-09-30 (122 days), station-day panel.
@@ -13,14 +16,18 @@ Design:
 - Controls: bike stations >1000m from EVERY G stop (spillover buffer 250-1000m
   excluded). Station classification rebuilt from 2025 panels (coords = modal
   observed); stations first active after window start dropped.
-- Spec: log1p(rides) ~ treated x closure_day + station FE + date FE.
-  Date FE absorb ALL citywide daily shocks (weather, weekdays, holidays), so no
-  weather regressor is added - it would be perfectly collinear (verified
-  numerically on the 2024 spec, residual norm 5.5e-14).
-- Placebo: treated x non_closure_weekend_day (all other Sat/Sun in window).
-  A nonzero placebo means treated stations just differ on weekends and the
-  closure coefficient is not interpretable as a closure effect.
-- SEs clustered by station.
+- Spec: log1p(rides) ~ treated x closure_day + treated x other_weekend_day
+  + station FE + date FE. The two dummies are mutually exclusive, so each
+  coefficient's baseline is treated-station WEEKDAYS. Date FE absorb ALL
+  citywide daily shocks (weather, weekdays, holidays), so no weather regressor
+  is added - it would be perfectly collinear (verified numerically on the 2024
+  spec, residual norm 5.5e-14).
+- PRE-DECLARED ESTIMAND: the closure increment relative to an ordinary weekend
+  at the same stations = b_closure - b_other_weekend, SE from the joint
+  covariance matrix. b_other_weekend is simultaneously the weekend placebo:
+  nonzero means treated stations differ on weekends generally.
+- SEs clustered by station throughout; 95% CI ranges reported (an interval
+  covering zero is a precision statement, never proof of no effect).
 LABELS: proxy-treatment (ridership-detector weekends, not official pages),
 exploratory, descriptive weather context attached separately.
 """
@@ -138,20 +145,36 @@ def main():
     np.add.at(S, sti, Xr * resid[:, None])
     V = XtX_inv @ (S.T @ S) @ XtX_inv
     se = np.sqrt(np.maximum(np.diag(V), 0))
+    # pre-declared contrast: closure increment vs ordinary weekend
+    contrast = float(beta[0] - beta[1])
+    contrast_se = float(math.sqrt(max(V[0, 0] + V[1, 1] - 2 * V[0, 1], 0)))
 
+    treated_list = sorted(
+        ({"station": n, "nearest_g": cls[n]["nearest_g"], "dist_m": cls[n]["dist_m"]}
+         for n in treated),
+        key=lambda t: t["dist_m"])
     out = {
         "design": __doc__.split("LABELS:")[0],
         "labels": ["proxy-treatment", "exploratory"],
+        "treated_stations": treated_list,
         "window": [str(W0), str(W1)],
         "closure_days": sorted(str(d) for d in closure_days),
         "n_stations": len(names), "n_treated": len(treated),
         "n_controls": len(names) - len(treated),
         "n_rows": len(Y),
-        "closure_coef_log1p": round(float(beta[0]), 4),
-        "closure_se_clustered": round(float(se[0]), 4),
-        "placebo_weekend_coef": round(float(beta[1]), 4),
-        "placebo_se_clustered": round(float(se[1]), 4),
-        "approx_pct_effect": round((math.exp(beta[0]) - 1) * 100, 1),
+        "closure_vs_weekday_coef": round(float(beta[0]), 4),
+        "closure_vs_weekday_se": round(float(se[0]), 4),
+        "closure_vs_weekday_ci95": [round(float(beta[0] - 1.96 * se[0]), 4),
+                                   round(float(beta[0] + 1.96 * se[0]), 4)],
+        "other_weekend_vs_weekday_coef_placebo": round(float(beta[1]), 4),
+        "other_weekend_se": round(float(se[1]), 4),
+        "other_weekend_ci95": [round(float(beta[1] - 1.96 * se[1]), 4),
+                               round(float(beta[1] + 1.96 * se[1]), 4)],
+        "predeclared_contrast_closure_vs_ordinary_weekend": round(contrast, 4),
+        "contrast_se": round(contrast_se, 4),
+        "contrast_ci95": [round(contrast - 1.96 * contrast_se, 4),
+                          round(contrast + 1.96 * contrast_se, 4)],
+        "contrast_approx_pct": round((math.exp(contrast) - 1) * 100, 1),
     }
     dest = ROOT / "results/g_weekend_2025_north_did.json"
     json.dump(out, open(dest, "w"), indent=1)

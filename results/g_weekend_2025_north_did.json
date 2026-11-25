@@ -1,8 +1,85 @@
 {
- "design": "Weekend-closure DiD: 2025 north-segment G closures (proxy-treatment, exploratory).\n\nCohort: Jul 26, Aug 2, Aug 9, Aug 16 2025 weekends - the 4 detected weekends in\nJun-Sep 2025 closing the same 6-stop Court Sq-Bedford-Nostrand segment\n(21 St, Greenpoint Av, Nassau Av, Broadway, Flushing Av, Myrtle-Willoughby Avs,\nper results/g_closure_detection.json). Treatment timing\ncomes ONLY from subway-side data (MTA ridership detector output); Citi Bike\noutcomes never define treatment (endogeneity guard).\n\nDesign:\n- Window: 2025-06-01..2025-09-30 (122 days), station-day panel.\n- Treated: bike stations within 250m of any of the 6 closed subway complexes.\n- Controls: bike stations >1000m from EVERY G stop (spillover buffer 250-1000m\n  excluded). Station classification rebuilt from 2025 panels (coords = modal\n  observed); stations first active after window start dropped.\n- Spec: log1p(rides) ~ treated x closure_day + station FE + date FE.\n  Date FE absorb ALL citywide daily shocks (weather, weekdays, holidays), so no\n  weather regressor is added - it would be perfectly collinear (verified\n  numerically on the 2024 spec, residual norm 5.5e-14).\n- Placebo: treated x non_closure_weekend_day (all other Sat/Sun in window).\n  A nonzero placebo means treated stations just differ on weekends and the\n  closure coefficient is not interpretable as a closure effect.\n- SEs clustered by station.\n",
+ "design": "Weekend-closure DiD: 2025 north-segment G closures (proxy-treatment, exploratory).\n\nCohort: Jul 26, Aug 2, Aug 9, Aug 16 2025 weekends - the 4 detected weekends in\nJun-Sep 2025 closing the same 6 G-only stops on the Court Sq-Bedford-Nostrand\nsegment: 21 St, Greenpoint Av, Nassau Av, Broadway, Flushing Av,\nMyrtle-Willoughby Avs (per results/g_closure_detection.json; coordinates in\ndata/g_stops.json verify these are exactly the stops between Court Sq and\nBedford-Nostrand Avs; Metropolitan Av is excluded BY DESIGN because it is\nL-shared and the G-only ridership detector cannot see its closure).\nTreatment timing comes ONLY from subway-side data (MTA ridership detector\noutput); Citi Bike outcomes never define treatment (endogeneity guard).\n\nDesign:\n- Window: 2025-06-01..2025-09-30 (122 days), station-day panel.\n- Treated: bike stations within 250m of any of the 6 closed subway complexes.\n- Controls: bike stations >1000m from EVERY G stop (spillover buffer 250-1000m\n  excluded). Station classification rebuilt from 2025 panels (coords = modal\n  observed); stations first active after window start dropped.\n- Spec: log1p(rides) ~ treated x closure_day + treated x other_weekend_day\n  + station FE + date FE. The two dummies are mutually exclusive, so each\n  coefficient's baseline is treated-station WEEKDAYS. Date FE absorb ALL\n  citywide daily shocks (weather, weekdays, holidays), so no weather regressor\n  is added - it would be perfectly collinear (verified numerically on the 2024\n  spec, residual norm 5.5e-14).\n- PRE-DECLARED ESTIMAND: the closure increment relative to an ordinary weekend\n  at the same stations = b_closure - b_other_weekend, SE from the joint\n  covariance matrix. b_other_weekend is simultaneously the weekend placebo:\n  nonzero means treated stations differ on weekends generally.\n- SEs clustered by station throughout; 95% CI ranges reported (an interval\n  covering zero is a precision statement, never proof of no effect).\n",
  "labels": [
   "proxy-treatment",
   "exploratory"
+ ],
+ "treated_stations": [
+  {
+   "station": "Union Ave & Wallabout St",
+   "nearest_g": "Flushing Av",
+   "dist_m": 11.2
+  },
+  {
+   "station": "Boerum St & Broadway",
+   "nearest_g": "Broadway",
+   "dist_m": 91.2
+  },
+  {
+   "station": "Myrtle Ave & Marcy Ave",
+   "nearest_g": "Myrtle-Willoughby Avs",
+   "dist_m": 101.8
+  },
+  {
+   "station": "India St & Manhattan Ave",
+   "nearest_g": "Greenpoint Av",
+   "dist_m": 120.4
+  },
+  {
+   "station": "Greenpoint Ave & Manhattan Ave",
+   "nearest_g": "Greenpoint Av",
+   "dist_m": 128.8
+  },
+  {
+   "station": "Norman Ave & Leonard St",
+   "nearest_g": "Nassau Av",
+   "dist_m": 137.3
+  },
+  {
+   "station": "Leonard St & Nassau Ave",
+   "nearest_g": "Nassau Av",
+   "dist_m": 142.5
+  },
+  {
+   "station": "Marcy Ave & Hart St",
+   "nearest_g": "Myrtle-Willoughby Avs",
+   "dist_m": 174.9
+  },
+  {
+   "station": "Bedford Ave & Nassau Ave",
+   "nearest_g": "Nassau Av",
+   "dist_m": 182.8
+  },
+  {
+   "station": "49 Ave & 21 St",
+   "nearest_g": "21 St",
+   "dist_m": 186.9
+  },
+  {
+   "station": "46 Rd & 11 St",
+   "nearest_g": "21 St",
+   "dist_m": 211.4
+  },
+  {
+   "station": "Jackson Ave & 49 Ave",
+   "nearest_g": "21 St",
+   "dist_m": 232.4
+  },
+  {
+   "station": "Willoughby Ave & Tompkins Ave",
+   "nearest_g": "Myrtle-Willoughby Avs",
+   "dist_m": 236.7
+  },
+  {
+   "station": "Kent St & McGuinness Blvd",
+   "nearest_g": "Greenpoint Av",
+   "dist_m": 239.5
+  },
+  {
+   "station": "Jackson Ave & 46 Rd",
+   "nearest_g": "21 St",
+   "dist_m": 240.9
+  }
  ],
  "window": [
   "2025-06-01",
@@ -22,9 +99,23 @@
  "n_treated": 15,
  "n_controls": 1812,
  "n_rows": 222894,
- "closure_coef_log1p": -0.0865,
- "closure_se_clustered": 0.1517,
- "placebo_weekend_coef": 0.099,
- "placebo_se_clustered": 0.0684,
- "approx_pct_effect": -8.3
+ "closure_vs_weekday_coef": -0.0865,
+ "closure_vs_weekday_se": 0.1517,
+ "closure_vs_weekday_ci95": [
+  -0.384,
+  0.2109
+ ],
+ "other_weekend_vs_weekday_coef_placebo": 0.099,
+ "other_weekend_se": 0.0684,
+ "other_weekend_ci95": [
+  -0.0351,
+  0.2331
+ ],
+ "predeclared_contrast_closure_vs_ordinary_weekend": -0.1856,
+ "contrast_se": 0.1806,
+ "contrast_ci95": [
+  -0.5395,
+  0.1684
+ ],
+ "contrast_approx_pct": -16.9
 }
