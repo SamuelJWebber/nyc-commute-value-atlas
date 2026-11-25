@@ -39,3 +39,14 @@ def test_member_by_bike_breakdown():
     agg = aggregate_trip_rows(csv.DictReader(io.StringIO(CSV)))
     assert agg["by_rider_and_bike"] == {"member|classic_bike": 2, "casual|electric_bike": 1}
     assert agg["timestamp_basis"].startswith("started_at is published local")
+
+
+
+def test_duration_stats():
+    agg = aggregate_trip_rows(csv.DictReader(io.StringIO(CSV)))
+    d = agg["duration"]
+    # fixture: member classic 15 min and 20 min; casual ebike 15 min
+    assert d["rides_timed"]["member|classic_bike"] == 2
+    assert d["rides_timed"]["casual|electric_bike"] == 1
+    assert d["histogram_minutes"]["member|classic_bike"] == {"15-30": 2}  # 15.0 and 20.0 min
+    assert d["mean_minutes"]["member|classic_bike"] == 17.5

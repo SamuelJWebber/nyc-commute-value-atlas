@@ -17,6 +17,64 @@
     "casual|electric_bike": 707059,
     "casual|classic_bike": 199337
   },
+  "duration": {
+    "histogram_minutes": {
+      "member|classic_bike": {
+        "0-15": 887498,
+        "15-30": 196206,
+        "30-45": 48384,
+        "45-60": 9634,
+        "60+": 4283
+      },
+      "member|electric_bike": {
+        "0-15": 2290464,
+        "15-30": 609766,
+        "30-45": 101549,
+        "45-60": 19842,
+        "60+": 10951
+      },
+      "casual|electric_bike": {
+        "0-15": 438558,
+        "45-60": 17290,
+        "60+": 18282,
+        "30-45": 48268,
+        "15-30": 184655
+      },
+      "casual|classic_bike": {
+        "15-30": 65323,
+        "60+": 6605,
+        "0-15": 99201,
+        "30-45": 21057,
+        "45-60": 6747
+      }
+    },
+    "rides_timed": {
+      "member|classic_bike": 1146005,
+      "member|electric_bike": 3032572,
+      "casual|electric_bike": 707053,
+      "casual|classic_bike": 198933
+    },
+    "total_minutes": {
+      "member|classic_bike": 13148283.4,
+      "member|electric_bike": 35186599.4,
+      "casual|electric_bike": 11956159.8,
+      "casual|classic_bike": 4379789.0
+    },
+    "mean_minutes": {
+      "member|classic_bike": 11.47,
+      "member|electric_bike": 11.6,
+      "casual|electric_bike": 16.91,
+      "casual|classic_bike": 22.02
+    },
+    "outlier_rides_excluded": 923,
+    "outliers_by_group": {
+      "member|classic_bike": 511,
+      "casual|classic_bike": 404,
+      "casual|electric_bike": 6,
+      "member|electric_bike": 2
+    },
+    "note": "duration = ended_at - started_at, published NYC local time; >=24h or negative rides excluded as outliers; observed duration, not necessarily billed minutes"
+  },
   "by_start_hour": {
     "0": 73078,
     "1": 44802,

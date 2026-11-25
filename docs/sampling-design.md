@@ -77,3 +77,32 @@ answers the USAGE time-of-day question that one-snapshot-per-day could
 never answer, and it can be backfilled monthly at no recurring cost.
 Availability has a historical archive (see above), so even there a new
 recurring collector is only justified for forward continuity, not history.
+
+## Update 2026-11-24 (later): per-ride durations added
+
+results/tripdata_202610_aggregate.json now carries duration stats per
+rider|bike bucket (ended_at - started_at, local NYC; 923 outlier rides
+excluded at >=24h or negative; timestamps may carry fractional seconds).
+October 2026 means (observed ride duration, not necessarily billed time):
+member classic 11.5 min, member ebike 11.6 min, casual ebike 16.9 min,
+casual classic 22.0 min. Member classic rides stay mostly short: 96.2%
+finish within 30 min, 1.2% exceed the 45-min included window.
+
+PRELIMINARY, not a conclusion: member ebike rides totaled 35,186,599
+minutes; multiplying by the verified $0.27/min standard member rate gives
+~$9.5M - a HYPOTHETICAL GROSS TARIFF CALCULATION, not an established upper
+bound (it ignores every applicable discount, cap, promotion and plan;
+Lyft Pink members get >=25% off ebike minutes; per-plan splits are not
+possible from tripdata). It also CANNOT show that minute fees dominate any
+individual rider's cost: that needs member counts, annual-fee allocation
+across riders, and the plan mix, none of which tripdata contains. What it
+does establish: the aggregate scale of OBSERVED member ebike ride minutes
+(tripdata shows ride duration; which of those minutes were actually billed
+depends on each rider's plan, promotions and caps, which tripdata does not
+contain) is large relative to the $239 annual fee per member, and
+per-rider dominance is an open question requiring membership data.
+
+Outlier rule: durations >=24h or negative, or unparseable timestamps, are
+excluded; counts are recorded per rider|bike group in the results JSON
+(duration.outliers_by_group): 511 member-classic, 404 casual-classic,
+6 casual-ebike, 2 member-ebike.

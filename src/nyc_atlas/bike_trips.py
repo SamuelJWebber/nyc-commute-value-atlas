@@ -45,6 +45,13 @@ def aggregate_trip_rows(
     rider_type = Counter()
     bike_type = Counter()
     rider_by_bike = Counter()
+    # Duration stats per rider|bike bucket (observed ride duration; which
+    # minutes are actually billed depends on the rider's plan).
+    dur_hist: dict[str, Counter] = {}
+    dur_total_min = Counter()
+    dur_rides = Counter()
+    dur_outliers = 0
+    dur_outliers_by_group = Counter()
     total = 0
     skipped = 0
     duplicates = 0
@@ -75,7 +82,27 @@ def aggregate_trip_rows(
         c[rt] += 1
         rider_type[rt] += 1
         bike_type[bt] += 1
-        rider_by_bike[f"{rt}|{bt}"] += 1
+        key = f"{rt}|{bt}"
+        rider_by_bike[key] += 1
+        ended = (row.get("ended_at") or "").strip()
+        if ended:
+            try:
+                # tripdata timestamps may carry fractional seconds; truncate
+                t0 = datetime.strptime(started[:19], "%Y-%m-%d %H:%M:%S")
+                t1 = datetime.strptime(ended[:19], "%Y-%m-%d %H:%M:%S")
+                minutes = (t1 - t0).total_seconds() / 60.0
+                if 0 <= minutes < 24 * 60:
+                    b = ("0-15" if minutes < 15 else "15-30" if minutes < 30
+                         else "30-45" if minutes < 45 else "45-60" if minutes < 60 else "60+")
+                    dur_hist.setdefault(key, Counter())[b] += 1
+                    dur_total_min[key] += minutes
+                    dur_rides[key] += 1
+                else:
+                    dur_outliers += 1
+                    dur_outliers_by_group[key] += 1
+            except ValueError:
+                dur_outliers += 1
+                dur_outliers_by_group[key] += 1
         try:
             ts = datetime.fromisoformat(started)
             hourly[ts.hour] += 1
@@ -90,6 +117,18 @@ def aggregate_trip_rows(
         "by_rider_type": dict(rider_type),
         "by_bike_type": dict(bike_type),
         "by_rider_and_bike": dict(rider_by_bike),
+        "duration": {
+            "histogram_minutes": {k: dict(v) for k, v in dur_hist.items()},
+            "rides_timed": dict(dur_rides),
+            "total_minutes": {k: round(v, 1) for k, v in dur_total_min.items()},
+            "mean_minutes": {k: round(dur_total_min[k] / dur_rides[k], 2)
+                             for k in dur_rides if dur_rides[k]},
+            "outlier_rides_excluded": dur_outliers,
+            "outliers_by_group": dict(dur_outliers_by_group),
+            "note": "duration = ended_at - started_at, published NYC local time; "
+                    ">=24h or negative rides excluded as outliers; observed "
+                    "duration, not necessarily billed minutes",
+        },
         "by_start_hour": {str(h): hourly[h] for h in sorted(hourly)},
         "by_weekday": dict(weekday),
         "by_start_station": {sid: dict(c) for sid, c in by_station.items()},
@@ -156,6 +195,21 @@ def aggregate_month_zip(zip_path: Path) -> dict[str, Any]:
             combined["total_rides"] += part["total_rides"]
             combined["rows_skipped"] += part["rows_skipped"]
             combined["duplicate_rides_skipped"] += part["duplicate_rides_skipped"]
+            pd_ = part["duration"]
+            cd_ = combined["duration"]
+            cd_["outlier_rides_excluded"] += pd_["outlier_rides_excluded"]
+            for k, n in pd_["outliers_by_group"].items():
+                cd_["outliers_by_group"][k] = cd_["outliers_by_group"].get(k, 0) + n
+            for k, h in pd_["histogram_minutes"].items():
+                ch = cd_["histogram_minutes"].setdefault(k, {})
+                for b, n in h.items():
+                    ch[b] = ch.get(b, 0) + n
+            for k, n in pd_["rides_timed"].items():
+                cd_["rides_timed"][k] = cd_["rides_timed"].get(k, 0) + n
+            for k, m in pd_["total_minutes"].items():
+                cd_["total_minutes"][k] = round(cd_["total_minutes"].get(k, 0.0) + m, 1)
+            cd_["mean_minutes"] = {k: round(cd_["total_minutes"][k] / cd_["rides_timed"][k], 2)
+                                   for k in cd_["rides_timed"] if cd_["rides_timed"][k]}
             for key in ("by_rider_type", "by_bike_type", "by_start_hour", "by_weekday", "by_rider_and_bike"):
                 merged = Counter(combined[key])
                 merged.update(part[key])
