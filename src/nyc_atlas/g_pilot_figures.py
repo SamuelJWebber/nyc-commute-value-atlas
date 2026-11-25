@@ -130,32 +130,37 @@ def fig_matching_validation():
     valid control group. They are not (+0.11 to +0.13 log points), which is
     why the matched design was rejected; the event-window bars sit on the
     same pretreatment bias and cannot be read as adjusted effects.
+    Whiskers are 95% CIs of the mean: SE = sd/sqrt(n_treated), the same
+    estimator behind validation_t in the result JSON (one-sample t over
+    station-level DiD gaps, 11 df, iid-assumed, not cluster-robust; with
+    only 12 treated stations the intervals are approximate).
     """
     d = load(MATCHING)
     fig, ax = plt.subplots(figsize=(9, 5.2))
-    labels, vals, sds, colors = [], [], [], []
+    labels, vals, ses, colors = [], [], [], []
     for s in d["specs"]:
         labels.append("K=%d\nvalidation\n(pretreatment)" % s["K"])
         vals.append(s["validation_did_mean"])
-        sds.append(s["validation_did_sd"])
+        ses.append(s["validation_did_sd"] / (s["n_treated"] ** 0.5))
         colors.append("#b00020")
     for s in d["specs"][:1]:
         labels.append("K=%d\nclosed window" % s["K"])
         vals.append(s["closed_window_did_mean"])
-        sds.append(s["closed_window_did_sd"])
+        ses.append(s["closed_window_did_sd"] / (s["n_treated"] ** 0.5))
         colors.append("#1a1a1a")
         labels.append("K=%d\nreopen window" % s["K"])
         vals.append(s["reopen_window_did_mean"])
-        sds.append(s["closed_window_did_sd"])
+        ses.append(s["closed_window_did_sd"] / (s["n_treated"] ** 0.5))
         colors.append("#1a1a1a")
     xs = range(len(labels))
-    ax.bar(xs, vals, yerr=[1.96 * v for v in sds], color=colors, alpha=0.8,
+    ax.bar(xs, vals, yerr=[1.96 * v for v in ses], color=colors, alpha=0.8,
            capsize=3, error_kw=dict(lw=1))
     ax.axhline(0, color="grey", lw=0.8)
     ax.set_xticks(list(xs))
     ax.set_xticklabels(labels, fontsize=8)
     ax.set_ylabel("diff-in-diff of log daily rides (treated minus matched)")
-    ax.set_title("Matched-control design failed validation - red bars are pretreatment\n"
+    ax.set_title("Matched-control design failed validation - red bars are pretreatment gaps\n"
+                 "(+0.11 to +0.13 log points, t=3.2-3.5 on 12 stations; 95% CI of the mean shown)\n"
                  "and should be zero; event-window bars inherit that bias (not effects)")
     fig.tight_layout()
     out = os.path.join(FIGDIR, "g_pilot_matching_validation.png")
