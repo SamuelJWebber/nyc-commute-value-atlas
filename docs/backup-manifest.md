@@ -16,6 +16,15 @@ plus a sha256 sidecar.
 
 ## Versions
 
+### v38 - HEAD dfdc529 (2026-11-25) - A49 via JC dataset, A50 descriptive, JC panels
+- sha256 (assembled bundle): 9d5f139ae5926691f212e372610b206b02a5d8d5397483a773b39b06966316dc
+- part-aa: Drive id `1neMgVvunwVu8vUSmdbO02eYw8rR7Z_Qg` (16,000,000 bytes)
+- part-ab: Drive id `1OWxt4h4q1XdNVZD7jNRd_JNRWhU1iDRR` (16,000,000 bytes)
+- part-ac: Drive id `1NtWCvjJqi30CVWkKTZaNCdai4bWOCH8V`
+- sidecar: `nyc-commute-value-atlas-v38.sha256.txt`, Drive id `11_2JvRbpcsKiIog5QOH4ZctETFaUfVcM`
+- Transport validation 2026-11-25: parts re-downloaded, hash matched,
+  fresh clone from remote bytes showed HEAD dfdc529.
+
 ### v37 - HEAD def8ba2 (2026-11-25) - A30/A31/A48 executed, A49 blocked, 2026-01..03 panels
 - sha256 (assembled bundle): 8498b4cd163467898368187c125d3172483bf4097b144a820e4a3191c5050945
 - part-aa: Drive id `1ETchqJq8ztuwl8HiFkejQDnAYe_SvQBh` (16,000,000 bytes)
