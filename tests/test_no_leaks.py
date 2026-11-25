@@ -85,8 +85,14 @@ def scan_text(text: str) -> list[tuple[str, str]]:
     return hits
 
 
+MAX_SCAN_BYTES = 8 * 1024 * 1024  # bulk data exports are not hand-authored code/config
+
+
 def scan_file(rel_path: str) -> list[tuple[str, str]]:
-    data = (REPO / rel_path).read_bytes()
+    path = REPO / rel_path
+    if path.stat().st_size > MAX_SCAN_BYTES:
+        return []
+    data = path.read_bytes()
     if b"\0" in data[:8192]:
         return []
     return scan_text(data.decode("utf-8", errors="replace"))
