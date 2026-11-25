@@ -11,9 +11,15 @@ uncertainty. Three complements:
 3. JOINT PRETREND TEST: on pre-period rows, treated x week-of-January dummies
    (weeks 1-4), Wald chi2 with the station-clustered covariance.
 
-Dock availability during the closure is NOT verifiable from held sources:
-the Kaggle GBFS archive includes Hoboken (region 311, both terminal stations
-present) but covers 2024 and 2026-01-01..09-27 only, not Jan-Feb 2025.
+Dock availability during the closure is VERIFIED: the Kaggle GBFS archive's
+citi_bike_stations_2025.parquet (downloaded 2026-11-25 after the initial
+coverage check wrongly treated not-held as unavailable) covers all of 2025.
+Both terminal stations polled continuously through the closure, stayed
+installed/renting, and averaged 10-12 bikes available. NOTE the randomization
+output is an empirical placebo rank, not a randomized causal test: validity
+depends on exchangeability of pseudo pairs with the terminal pair. Monte
+Carlo p reported as (k+1)/(n+1). The joint pretrend Wald test is fragile
+with 2 treated clusters.
 Balanced-risk-set check (separate output): both terminal stations have ride
 records on every day in all three periods, so the drop is not a missing-feed
 artifact.
@@ -165,12 +171,13 @@ def main():
                           "null_sd": round(float(null.std()), 4),
                           "null_min": round(float(null.min()), 4),
                           "null_max": round(float(null.max()), 4),
-                          "two_sided_share_abs_ge_actual": round(p_two, 4)},
+                          "monte_carlo_p_(k+1)/(n+1)": round((np.mean(np.abs(null) >= abs(actual))*N_NULL+1)/(N_NULL+1), 4),
+                          "interpretation": "empirical placebo rank, not a randomized causal test; depends on exchangeability of pseudo pairs with the terminal pair"},
         "weekly_gap_path": path,
         "joint_pretrend": {"weeks": weeks, "coefs": [round(float(x), 4) for x in b_pre],
                            "wald_chi2": round(chi2, 3), "df": len(weeks),
                            "note": "no p-value transform shipped; chi2/df reported for review"},
-        "dock_availability_caveat": __doc__.split("Dock availability during the closure")[1].split("Balanced-risk-set")[0].strip(),
+        "dock_availability": "verified from Kaggle 2025 GBFS file; see docs/kaggle-data-manifest.md",
         "labels": ["exploratory", "few-treated-cluster inference", "2 treated stations"],
     }
     dest = ROOT / "results/path_hoboken_2025_inference_r250.json"

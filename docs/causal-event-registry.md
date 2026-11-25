@@ -389,9 +389,30 @@ change.
   pretrend fake-closure +0.013 (SE 0.070), CI95 [-0.124, +0.150] - clean.
   r500 (5 stations): closure -0.534 (SE 0.191), CI95 [-0.908, -0.161];
   pretrend -0.033 (SE 0.066) - clean. Direction: demand loss at terminal
-  stations without PATH arrivals, consistent with fewer inbound commuters;
-  the bike stations themselves stayed open. Labels: exploratory, tiny treated
-  cohort (2-5 stations), official-window corroborated.
+  stations without PATH arrivals, consistent with fewer inbound commuters.
+  DOCK/BIKE SUPPLY DURING CLOSURE VERIFIED 2026-11-25 from the Kaggle
+  citi_bike_stations_2025.parquet GBFS archive (downloaded same route as
+  2024/2026; 593.5M rows, full 2025): both terminal stations polled
+  continuously all 25 closure days (18,150 polls each, zero gaps >10min),
+  is_installed=1.0 throughout; Hudson St is_renting 100% of polls, avg 10.4
+  bikes available (0.7% of polls empty), avg 12.1 docks free; River St
+  is_renting 96.3% of polls, avg 12.1 bikes (7.3% of polls empty), avg 22.7
+  docks free. Stations stayed open and stocked; the ridership drop is not a
+  station-offline or station-empty artifact. FEW-TREATED INFERENCE
+  (results/path_hoboken_2025_inference_r250.json): 400 empirical placebo
+  reassignments of treated status to random eligible JC station pairs;
+  none reached the actual -1.029 (null mean +0.034, sd 0.107, range
+  [-0.335, +0.350]); Monte Carlo two-sided p = (0+1)/(400+1) ~ 0.0025.
+  This is an empirical placebo rank, not a randomized causal test - its
+  validity depends on exchangeability of pseudo pairs with the terminal
+  pair, which random sampling does not guarantee. Joint pretrend Wald on
+  treated x January-week dummies: chi2 93.4 (df 5) - the pre-period
+  treated-control gap wobbles 1.39-1.59 by week, so parallel trends do
+  not hold exactly at this precision (the closure drop to 0.38-0.51 is
+  ~5-10x the wobble); the Wald test itself is fragile with 2 treated
+  clusters. Labels: exploratory, tiny treated cohort (2-5 stations),
+  official-window corroborated, supply-side confound checked, promising
+  association with strong localization evidence - NOT a causal finding.
 - A50 (Q-WEATHER) Feb 2026 blizzard - EXECUTED-DESCRIPTIVE 2026-11-25
   (results/blizzard_2026_descriptive.json). Official dating corroborated
   BEFORE execution: nyc.gov state-of-emergency release dated 2026-02-22
