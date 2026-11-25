@@ -77,10 +77,15 @@ def ols_cluster(Yr, Xr, cl_idx, n_cl):
     V = XtX_inv@meat@XtX_inv
     return beta, np.sqrt(np.maximum(np.diag(V),0)), resid
 
-def run_cohort(c, radius, outcome, exclude_boundary=False, extra_drop_cohorts=()):
+def run_cohort(c, radius, outcome, exclude_boundary=False, trend=False, placebo_shift_days=0):
     days, clsst, panels = build_panel()
     day_index = {d.isoformat(): i for i, d in enumerate(days)}
-    info = COHORTS[c]
+    info = {k:(v if k!='boundary' else v) for k,v in COHORTS[c].items()}
+    if placebo_shift_days:
+        sh = timedelta(days=placebo_shift_days)
+        for k in ('closed_start','closed_end','reopened'):
+            info[k] = info[k] + sh
+        info['boundary'] = {d+sh: t for d,t in COHORTS[c]['boundary'].items()}
     roles = {n: r["roles"][str(radius)] for n, r in clsst.items()}
     treated = [n for n, r in roles.items() if r == f"g_proximate_phase{c}"]
     later = [n for n, r in roles.items() if r in (f"g_proximate_phase{p}" for p in COHORTS if p > c)]
@@ -96,6 +101,7 @@ def run_cohort(c, radius, outcome, exclude_boundary=False, extra_drop_cohorts=()
     if n_closed > 40: cols.append(("closed", "40+"))
     for k in range(0, 14): cols.append(("reopen", k))
     cols.append(("reopen", "14+"))
+    if trend: cols.append(("trend", 0))
     cidx = {c_: j for j, c_ in enumerate(cols)}
     rows_y, rows_x, rows_st, rows_dt = [], [], [], []
     tre_set = set(treated)
@@ -128,6 +134,7 @@ def run_cohort(c, radius, outcome, exclude_boundary=False, extra_drop_cohorts=()
                     k = (d - info["closed_start"]).days
                     key = ("pre", k) if -28 <= k <= -2 else None
                 if key and key in cidx: x[cidx[key]] = 1.0
+                if trend: x[cidx[("trend",0)]] = (d - info["closed_start"]).days
             rows_y.append(y); rows_x.append(x)
             rows_st.append(st_id[n]); rows_dt.append(day_index[ds])
     Y = np.array(rows_y); X = np.array(rows_x)
@@ -145,6 +152,7 @@ def run_cohort(c, radius, outcome, exclude_boundary=False, extra_drop_cohorts=()
       "n_stations": n_st, "n_treated": len(treated), "n_obs": len(Y),
       "control_composition": {"external": len(controls), "not_yet_treated": len(later),
                               "already_treated_excluded": True},
+      "trend_adjusted": trend, "placebo_shift_days": placebo_shift_days,
       "closed_days": n_closed,
       "coefficients": [{"term": f"{t[0]}_{t[1]}", "beta": round(float(beta[j]),5),
                          "se_station_cluster": round(float(se[j]),5),
@@ -158,9 +166,11 @@ if __name__ == "__main__":
     radius = int(sys.argv[1]) if len(sys.argv)>1 else 250
     outcome = sys.argv[2] if len(sys.argv)>2 else "log_rides"
     cohorts = [int(x) for x in sys.argv[3].split(",")] if len(sys.argv)>3 else [1,2,3]
-    excl = len(sys.argv)>4 and sys.argv[4]=="exclude_boundary"
-    res = [run_cohort(c, radius, outcome, excl) for c in cohorts]
-    tag = f"r{radius}_{outcome}" + ("_noboundary" if excl else "")
+    excl = len(sys.argv)>4 and "noboundary" in sys.argv[4]
+    trend = len(sys.argv)>4 and "trend" in sys.argv[4]
+    pshift = int(sys.argv[5]) if len(sys.argv)>5 else 0
+    res = [run_cohort(c, radius, outcome, excl, trend, pshift) for c in cohorts]
+    tag = f"r{radius}_{outcome}" + ("_noboundary" if excl else "") + ("_trend" if trend else "") + (f"_placebo{pshift}" if pshift else "")
     json.dump({"design":"per-cohort event-study DiD; controls=external+not-yet-treated; already-treated excluded; station+date FE; station-clustered SE (date-clustered sensitivity)",
                "results":res}, open(ROOT/f"results/g_pilot_eventstudy_{tag}.json","w"), indent=1)
     for r in res:
