@@ -1,3 +1,5 @@
 A13/A14 panel extension input hashes (official S3 tripdata bucket, pulled 2026-11-25)
 202401-citibike-tripdata.zip  sha256 0a2e81eacd7bf3890712de8f2a1b56bda985c17d9e61b08acf5e7c7ec9f20eb0  -> results/station_day_202401.json (2128 stations, 1,886,925 rides, 1160 skipped, 0 dupes)
 NOTE: no 202312 monthly key exists (NoSuchKey verified 2026-11-25); Dec 2023 comes from the annual file 2023-citibike-tripdata.zip (1,602,415,356 bytes, Content-Length via HEAD 2026-11-25); 202402/202403/202405-202408 monthly keys verified present (KeyCount 1 each).
+202402-citibike-tripdata.zip  sha256 f0209d02b862ec7422ea251f55626c007c8289adb62230e870ed7da24ef77f05  -> results/station_day_202402.json (2138 stations, 2,119,635 rides, 1866 skipped, 0 dupes)
+202403-citibike-tripdata.zip  sha256 d1a58caa37a66bbe6477680f3fba283f6f638475855591a4a2e8b73dc4cf8470  -> results/station_day_202403.json (2143 stations, 2,660,499 rides, 2796 skipped, 0 dupes)
