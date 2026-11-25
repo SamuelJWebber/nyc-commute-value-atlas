@@ -1,0 +1,110 @@
+{
+ "source": "MTA GTFS static subway feed (rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip), fetched 2026-11-25, feed dated 2026-07-31",
+ "stops": {
+  "A42": {
+   "name": "Hoyt-Schermerhorn Sts",
+   "lat": 40.688484,
+   "lon": -73.985001
+  },
+  "F20": {
+   "name": "Bergen St",
+   "lat": 40.686145,
+   "lon": -73.990862
+  },
+  "F21": {
+   "name": "Carroll St",
+   "lat": 40.680303,
+   "lon": -73.995048
+  },
+  "F22": {
+   "name": "Smith-9 Sts",
+   "lat": 40.67358,
+   "lon": -73.995959
+  },
+  "F23": {
+   "name": "4 Av-9 St",
+   "lat": 40.670272,
+   "lon": -73.989779
+  },
+  "F24": {
+   "name": "7 Av",
+   "lat": 40.666271,
+   "lon": -73.980305
+  },
+  "F25": {
+   "name": "15 St-Prospect Park",
+   "lat": 40.660365,
+   "lon": -73.979493
+  },
+  "F26": {
+   "name": "Fort Hamilton Pkwy",
+   "lat": 40.650782,
+   "lon": -73.975776
+  },
+  "F27": {
+   "name": "Church Av",
+   "lat": 40.644041,
+   "lon": -73.979678
+  },
+  "G22": {
+   "name": "Court Sq",
+   "lat": 40.746554,
+   "lon": -73.943832
+  },
+  "G24": {
+   "name": "21 St",
+   "lat": 40.744065,
+   "lon": -73.949724
+  },
+  "G26": {
+   "name": "Greenpoint Av",
+   "lat": 40.731352,
+   "lon": -73.954449
+  },
+  "G28": {
+   "name": "Nassau Av",
+   "lat": 40.724635,
+   "lon": -73.951277
+  },
+  "G29": {
+   "name": "Metropolitan Av",
+   "lat": 40.712792,
+   "lon": -73.951418
+  },
+  "G30": {
+   "name": "Broadway",
+   "lat": 40.706092,
+   "lon": -73.950308
+  },
+  "G31": {
+   "name": "Flushing Av",
+   "lat": 40.700377,
+   "lon": -73.950234
+  },
+  "G32": {
+   "name": "Myrtle-Willoughby Avs",
+   "lat": 40.694568,
+   "lon": -73.949046
+  },
+  "G33": {
+   "name": "Bedford-Nostrand Avs",
+   "lat": 40.689627,
+   "lon": -73.953522
+  },
+  "G34": {
+   "name": "Classon Av",
+   "lat": 40.688873,
+   "lon": -73.96007
+  },
+  "G35": {
+   "name": "Clinton-Washington Avs",
+   "lat": 40.688089,
+   "lon": -73.966839
+  },
+  "G36": {
+   "name": "Fulton St",
+   "lat": 40.687119,
+   "lon": -73.975375
+  }
+ }
+}
