@@ -127,3 +127,13 @@ plus a sha256 sidecar.
 
 Earlier versions (v26-v28) exist in Drive; ids in the audit trail. Restore is
 always: clone bundle, checkout branch, verify HEAD matches this manifest.
+
+### v43 - HEAD b32afb1 (bundle 42,439,424 bytes, 3 parts)
+- `repo-v43.bundle.part.00`, Drive id `1DiXJqvurQz5QUOl4Do5Ut-UHFJKUPsxT`
+- `repo-v43.bundle.part.01`, Drive id `1Hran3ab7zg3Dbp0AywGG-2PrHgrAD7MO`
+- `repo-v43.bundle.part.02`, Drive id `1HsTHOwDQv6vim8qZH6w-oQ1YdIunO6fs`
+- sidecar: `repo-v43.sha256.txt`, Drive id `1cuoHisGL_VT_dsuFOZDtYGD9xVnTrjJX`
+- Assembled bundle sha256 `90a321f5c18328b070d435e5391c251f002f2538f03135bf274ff3775ddf2344`
+- Transport validation 2026-11-25: parts re-downloaded from Drive, per-part
+  hashes matched, concatenation hash matched, fresh clone from the
+  re-downloaded bytes showed HEAD b32afb1, `git fsck --strict` clean.

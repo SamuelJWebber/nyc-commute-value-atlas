@@ -7,3 +7,14 @@ NOTE: no 202312 monthly key exists (NoSuchKey verified 2026-11-25); Dec 2023 com
 202406-citibike-tripdata.zip  sha256 d54f8cb6c953801265448b6835b1aff17ae7cb687caf47fd784b1ff8047df808  -> results/station_day_202406.json (2173 stations, 4,781,821 rides, 1755 skipped, 0 dupes)
 202407-citibike-tripdata.zip  sha256 fd5dccd7bd69c499f6d0f78e8b10e91316ff5bfabdf25b7fc0efc3007c27d414  -> results/station_day_202407.json (2149 stations, 4,720,256 rides, 2640 skipped, 0 dupes; hash captured on re-download of the same S3 object after the first terminal output was lost mid-run)
 202408-citibike-tripdata.zip  sha256 9d28e1c00036b880ba42a57acecc529427efd95a272221c3e47f9065a3f63a36  -> results/station_day_202408.json (2139 stations, 4,600,613 rides, 2962 skipped, 0 dupes)
+
+A13/A14 tripdata aggregate input hashes (results/tripdata_YYYYMM_aggregate.json; fresh official S3 pulls 2026-11-25, sha256 of the downloaded object):
+202312: nested monthly member extracted from 2023-citibike-tripdata.zip  sha256 c6bdf5edaf5ff562afd8308972b4cbfa1e43894a0a7afb3f5825e74f860553af (annual zip sha256 f5ac8d2b9556a4f18925569681d60e960eae44ce7e2999c74726c8e1ff706c07)
+202401-citibike-tripdata.zip  sha256 0a2e81eacd7bf3890712de8f2a1b56bda985c17d9e61b08acf5e7c7ec9f20eb0
+202402-citibike-tripdata.zip  sha256 f0209d02b862ec7422ea251f55626c007c8289adb62230e870ed7da24ef77f05
+202403-citibike-tripdata.zip  sha256 d1a58caa37a66bbe6477680f3fba283f6f638475855591a4a2e8b73dc4cf8470
+202404-citibike-tripdata.zip  sha256 32b8c4f3677402b8e5981070b288bb88f38fd82c3264d934c1a39c597dc4bed7 (aggregate input; the station-day 202404 panel predates this session)
+202405-citibike-tripdata.zip  sha256 7c557c96b10b12de4391b97963cda166c46dc75a6a2293714c4ba740af740866
+202406-citibike-tripdata.zip  sha256 d54f8cb6c953801265448b6835b1aff17ae7cb687caf47fd784b1ff8047df808
+202407-citibike-tripdata.zip  sha256 fd5dccd7bd69c499f6d0f78e8b10e91316ff5bfabdf25b7fc0efc3007c27d414
+202408-citibike-tripdata.zip  sha256 9d28e1c00036b880ba42a57acecc529427efd95a272221c3e47f9065a3f63a36
