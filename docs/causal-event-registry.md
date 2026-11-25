@@ -189,9 +189,13 @@ Status taxonomy (kept separate, never merged into one number):
 - BLOCKED: real event, execution blocked on a named gap.
 - UNRESEARCHED: queue slot, no verified date yet.
 
-DEDUP LEDGER (current unique count: 50/50 as of 2026-11-25 17:05; rejected candidates retained
+DEDUP LEDGER (unique candidate IDs; corrected 2026-11-25 18:10 - phases are NOT
+summed as entries: E1 is ONE candidate. The earlier 50 counted E1's three phases
+as three atomic children; the true-50 is restored by two new distinct sourced
+candidates A51 and A52 below, not by phase counting. Rejected candidates retained
 in the count - a documented rejection is completed research, not a deletion):
-- E1 phases P1/P2/P3 (2024-06-28, 07-05, 08-12): 3, TESTED-REJECTED.
+- E1 phases P1/P2/P3 (2024-06-28, 07-05, 08-12): 1, TESTED-REJECTED (three dated
+  phase windows under one candidate ID).
 - A1 G-2026 Apr 17-20: 1, CANDIDATE-OFFICIAL (MTA Weekender content
   verified) + proxy-detected.
 - A2, A3, A5, A6, A7, A9 G-2026 weekends: 6, CANDIDATE-PROXY (press
@@ -392,7 +396,19 @@ verified in classification and weekend-study loaders; only the new pause
 script had the overwrite bug, fixed before results - no earlier outputs
 change.
 
-### Slots 48-50 (added 2026-11-25 17:05, grounding verified)
+### Slots 48-50 (A48-A50 added 2026-11-25 17:05; A51-A52 added 18:10, grounding verified)
+
+- A51 (Q-TRANSIT) F/M route swap effective 2025-12-08 - CANDIDATE-CORROBORATED
+  (mta.info/article/f-m-swap + MTA press releases; permanent routing change
+  between Manhattan and Queens, not a closure). Design: stations near the
+  affected Queens Blvd stops whose one-seat Manhattan service changed vs
+  stations with unchanged service; treatment windows from MTA service info
+  only. Panels available (station_day_202511/202512). QUEUED (design + run).
+- A52 (Q-POLICY) Member e-bike fare cap announced 2026-11-23 - CANDIDATE-
+  CORROBORATED, PROSPECTIVE (nyc.gov press release + transcript: member e-bike
+  per-minute fares capped at $3.65, prices frozen through 2029, cap effective
+  2027). Future-effective: NOT testable now; blocked on post-effective tripdata.
+  Counts as a sourced candidate; must never be reported as a completed study.
 
 - A48 (Q-POLICY) Congestion-pricing PAUSE announced 2024-06-05 -
   CANDIDATE-CORROBORATED (governor.ny.gov transcript dated June 5, 2024).
@@ -467,10 +483,12 @@ non-counted: placebo, not a treatment; also future-window time-blocked);
 station-opening cohort (would double-count E3's blocked install dating;
 first_active is first observed ride, not a verified install date).
 
-### Ledger status matrix (2026-11-25 17:20; counts are REGISTRY ENTRIES, model runs counted separately)
+### Ledger status matrix (corrected 2026-11-25 18:10; counts are UNIQUE CANDIDATE IDs,
+E1 counted once, not as three phases; model runs counted separately)
 
-- EXECUTED - 35 entries: E1 phases P1/P2/P3 (3, TESTED-REJECTED,
-  comparison invalid); A22+A23 (run 3, results/g_weekend_clintonhill_febmar2025_did.json);
+- TESTED-REJECTED - 1 entry: E1 (three dated phase windows under one
+  candidate ID; comparison invalid on all three).
+- EXECUTED - 32 entries: A22+A23 (run 3, results/g_weekend_clintonhill_febmar2025_did.json);
   A24 (run 7, results/g_weekend_north_jun2025_partial_did.json); A25-A28
   (run 1, results/g_weekend_north_julaug2025_did.json); A29 (run 2,
   results/g_weekend_north_oct2025_did.json); A30+A31 (run 4,
@@ -490,13 +508,17 @@ first_active is first observed ride, not a verified install date).
   no alternative historical source - Kaggle GBFS archive ends 2026-09-27);
   E3 (per-station install dating unavailable; first_active is first
   observed ride, not install date).
-- QUEUED, FEASIBLE, UNEXECUTED - 7 entries: A13, A14, A15, A16, A17
-  (Citi Bike price dates, differential-exposure designs only); E2
-  (congestion pricing launch); E5 (subway fare hike, weak standalone).
-- Total: 35 + 5 + 3 + 7 = 50 (as of runs 8-18). "50/50" means
-  researched/adjudicated, NOT executed; 7 feasible executions remain
-  (price dates A13-A17 need differential-exposure designs; E2/E5 citywide
-  events need design choices).
+- QUEUED, FEASIBLE, UNEXECUTED - 8 entries: A13-A17 (Citi Bike price
+  dates, differential-exposure designs only); A51 (F/M swap 2025-12-08);
+  E2 (congestion pricing launch); E5 (subway fare hike, weak standalone).
+- PROSPECTIVE - 1 entry: A52 (member e-bike fare cap announced 2026-11-23,
+  effective 2027; blocked on post-effective tripdata - never report as a
+  completed study).
+- Total: 1 + 32 + 5 + 3 + 8 + 1 = 50 unique candidate IDs. Explored =
+  TESTED-REJECTED + EXECUTED = 33. "50" means researched/adjudicated
+  candidates, NOT executed; 8 feasible executions remain (price dates
+  A13-A17 need differential-exposure designs; A51 needs its routing
+  design; E2/E5 citywide events need design choices).
 
 ### Remaining research queues (reference; 50/50 reached)
 
