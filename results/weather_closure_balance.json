@@ -1,0 +1,44 @@
+[
+ {
+  "label": "E1 full-closed days vs non-closure days Jun-Sep 2024 (season-restricted)",
+  "closure_days": {
+   "n_days": 63,
+   "rain_day_share_ge1mm": 0.365,
+   "precip_median_mm": 0.0,
+   "precip_max_mm": 52.3,
+   "temp_mean_c_avg": 24.8,
+   "snow_days": 0,
+   "partial_precip_days": 2
+  },
+  "other_days": {
+   "n_days": 59,
+   "rain_day_share_ge1mm": 0.203,
+   "precip_median_mm": 0.0,
+   "precip_max_mm": 19.5,
+   "temp_mean_c_avg": 21.9,
+   "snow_days": 0,
+   "partial_precip_days": 2
+  }
+ },
+ {
+  "label": "detected 2026 closure weekend days vs other 2026 Sat/Sun (day-type matched)",
+  "closure_days": {
+   "n_days": 34,
+   "rain_day_share_ge1mm": 0.324,
+   "precip_median_mm": 0.0,
+   "precip_max_mm": 42.92,
+   "temp_mean_c_avg": 13.3,
+   "snow_days": 3,
+   "partial_precip_days": 0
+  },
+  "other_days": {
+   "n_days": 60,
+   "rain_day_share_ge1mm": 0.333,
+   "precip_median_mm": 0.0,
+   "precip_max_mm": 46.22,
+   "temp_mean_c_avg": 13.3,
+   "snow_days": 4,
+   "partial_precip_days": 0
+  }
+ }
+]
