@@ -302,7 +302,7 @@ def pool_report(name, events):
     subset = non_overlapping_subset(events)
     fe_sub = fe_pool([e["contrast"] for e in subset],
                      [e["contrast_se"] for e in subset]) if len(subset) >= 2 else None
-    comparable = fe["q_p"] is not None and fe["q_p"] >= 0.05
+    het_not_rejected = fe["q_p"] is not None and fe["q_p"] >= 0.05
     out = {
         "events": [e["cohort"] for e in events],
         "k": len(events),
@@ -320,11 +320,14 @@ def pool_report(name, events):
             "events": [e["cohort"] for e in subset],
             "fixed_effect": fe_sub,
         },
-        "common_effect_supported": comparable,
+        "heterogeneity_not_rejected_05": het_not_rejected,
         "interpretation": (
-            "Heterogeneity does not reject a common effect; fixed-effect "
-            "pool is interpretable as one effect."
-            if comparable else
+            "Cochran's Q does not reject homogeneity at 0.05; that is NOT "
+            "proof of a common causal effect or of comparability. The "
+            "fixed-effect pool below is a precision-weighted average of "
+            "per-event design-corrected ASSOCIATIONS under the cross-event "
+            "independence assumption stated in dependence_caveat."
+            if het_not_rejected else
             "Cochran's Q rejects a common effect: these events are NOT "
             "comparable as one number. Report the random-effects mean and "
             "prediction interval (between-event spread), the "
@@ -383,13 +386,16 @@ def main():
         "title": "Cross-event synthesis: G weekend closure DiD runs (N3)",
         "date": "2026-11-26",
         "labels": ["proxy-treatment", "exploratory", "synthesis"],
-        "estimand": "Per-event design-corrected contrast: closure-day "
-                    "increment in log1p(rides) at treated stations relative "
-                    "to ordinary weekends at the same stations (b_closure - "
-                    "b_other_weekend), SE from each run's joint "
-                    "station-clustered covariance. Contrast choice was made "
-                    "after initial model review and is NOT pre-declared "
-                    "(disclosed in each run's design block).",
+        "estimand": "Per-event design-corrected ASSOCIATION contrast: "
+                    "closure-day difference in log1p(rides) at treated "
+                    "stations relative to ordinary weekends at the same "
+                    "stations (b_closure - b_other_weekend), SE from each "
+                    "run's joint within-run station-clustered covariance. "
+                    "Contrast choice was made after initial model review "
+                    "and is NOT pre-declared (disclosed in each run's "
+                    "design block). With proxy exposures and a post-hoc "
+                    "contrast, these are associations, not established "
+                    "closure causal effects.",
         "inputs": {
             "primary_events": len(events),
             "duplicates_excluded": [
@@ -418,13 +424,19 @@ def main():
         },
         "pools": pools,
         "artifact_notes": artifact_notes,
-        "dependence_caveat": "Per-run SEs are station-clustered, but runs "
-                             "with overlapping calendar windows share "
-                             "station-level effects and no cross-run "
-                             "covariance is saved. Each pool therefore "
-                             "reports a maximal non-overlapping-window "
-                             "subset as the dependence robustness check; "
-                             "Holm adjustment is dependence-robust.",
+        "dependence_caveat": "SE unit: each per-run SE is clustered by "
+                             "station WITHIN that run (computed in the run). "
+                             "Pooled SEs are inverse-variance combinations "
+                             "of those per-run SEs under a cross-event "
+                             "INDEPENDENCE assumption - no cross-run "
+                             "covariance is saved, so pooled SEs are NOT "
+                             "cluster-robust across events and are not "
+                             "labeled as such. The non-overlapping-window "
+                             "subset removes calendar-window overlap only; "
+                             "it does not by itself cluster station-level "
+                             "or serial dependence. The sign test and Holm "
+                             "adjustment are valid under arbitrary "
+                             "dependence.",
         "input_hashes": {e["cohort"]: e["source_sha256"] for e in events},
     }
     with open(OUT_PATH, "w") as fh:
@@ -438,7 +450,7 @@ def main():
                   "common_effect=%s sign %d/%d p=%.4g" % (
                       name, p["k"], fe["pooled"], fe["se"],
                       fe["q_p"], fe["i_squared"],
-                      p["common_effect_supported"],
+                      p["heterogeneity_not_rejected_05"],
                       p["sign_consistency"]["n_positive"],
                       p["sign_consistency"]["n"],
                       p["sign_consistency"]["exact_two_sided_p"]))

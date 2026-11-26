@@ -386,10 +386,17 @@ variants (excluded from primary pools). Comparability tiers fixed BEFORE
 pooling: geography (north/south/clintonhill) x intensity (full/partial).
 
 - north full-closure pool (k=12): fixed-effect +0.113 log1p (se 0.020,
-  ~+12.0%), Cochran's Q p=0.33 (I2=0.12, common effect NOT rejected);
-  random-effects DL +0.112, 95% prediction interval [+0.042, +0.183];
-  non-overlapping-window subset (k=6, dependence check) +0.140
-  (se 0.026), consistent. Sign 10/12 positive, exact p=0.039.
+  ~+12.0%), Cochran's Q p=0.33 (I2=0.12 - homogeneity not rejected,
+  which is NOT proof of a common causal effect); random-effects DL
+  +0.112, 95% prediction interval [+0.042, +0.183];
+  non-overlapping-window subset (k=6) +0.140 (se 0.026), consistent.
+  Sign 10/12 positive, exact p=0.039. Pooled SEs combine per-run
+  within-run station-clustered SEs by inverse variance under a
+  cross-event independence assumption - NOT cluster-robust across
+  events; the subset check removes window overlap only, not station or
+  serial dependence. All pooled reads are ASSOCIATIONS with
+  proxy-treatment exposures and a post-hoc contrast, not established
+  closure causal effects.
 - JOINT PLACEBO (pretrend) finding: pooled ordinary-weekend coefficient
   north +0.069 (se 0.022, CI excludes zero) - treated stations carry a
   modest GENERAL weekend elevation; the design-corrected contrast
@@ -404,18 +411,23 @@ pooling: geography (north/south/clintonhill) x intensity (full/partial).
 - Multiplicity: Holm across all 16 primary contrasts; survivors at
   0.05: south_jan2026, north_jul2026, north_jun2025_partial.
 - ARTIFACT DEFECT DISCLOSED (not silently fixed; artifacts frozen):
-  11 of 17 primary run files carry a stale prose `design` block copied
+  11 of the 19 result files carry a stale prose `design` block copied
   from the julaug2025 run (describes 2025 weekends while numeric
-  window/closure_days are 2024/2026). Numeric fields verified per-file
-  correct; prose is wrong. Flagged per-file in the synthesis output's
-  artifact_notes.
+  window/closure_days are 2024/2026): 10 of the 16 primary events plus
+  1 of the 2 sensitivity variants (north_febmar2026_snsens). Numeric
+  fields verified per-file correct; the prose is wrong. Flagged
+  per-file in the synthesis output's artifact_notes; anyone reading a
+  run JSON must rely on its numeric fields, not the prose design
+  block. This flag stays visible in the final report.
 
-What the collection establishes: a consistent positive closure-weekend
-increment at north-segment stations (~+11 to +12% rides, robust across
-12 events and the dependence subset), AFTER removing a general weekend
-elevation at the same stations. What it does NOT establish: anything
-about the south segment as a class (two events disagree in sign);
-anything pre-declared (contrast chosen after model review); official
+What the collection shows: a consistent positive closure-weekend
+ASSOCIATION at north-segment stations (~+11 to +12% rides, stable
+across 12 events and the window-overlap subset), AFTER removing a
+general weekend elevation at the same stations. What it does NOT
+establish: a causal closure effect (proxy exposures, post-hoc
+contrast, cross-event dependence not fully modeled); anything about
+the south segment as a class (two events disagree in sign); anything
+pre-declared (contrast chosen after model review); official
 confirmation of the proxy exposures (N2 pending).
 
 18 model runs + 1 descriptive execution cover 32 registry entries (runs 8-18 added 2026-11-25 17:23): run 1 north_julaug2025 (A25-A28

@@ -132,7 +132,7 @@ def test_comparability_rules_enforced():
     assert out["pools"]["north_partial"]["k"] == 1
     assert out["pools"]["clintonhill_full"]["k"] == 1
     # south heterogeneity must be flagged non-poolable, never forced
-    assert out["pools"]["south"]["common_effect_supported"] is False
+    assert out["pools"]["south"]["heterogeneity_not_rejected_05"] is False
     assert "NOT" in out["pools"]["south"]["interpretation"]
     # family covers exactly the 16 primary events
     assert len(out["event_table"]) == 16
