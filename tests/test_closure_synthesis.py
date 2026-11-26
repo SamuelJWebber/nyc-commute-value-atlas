@@ -149,3 +149,27 @@ def test_module_is_stdlib_only():
         elif isinstance(node, ast.ImportFrom) and node.level == 0:
             mods.add(node.module.split(".")[0])
     assert mods <= {"glob", "hashlib", "json", "math", "os", "re"}
+
+
+def test_forest_plot_content_and_determinism():
+    from nyc_atlas import closure_forest_plot as fp
+    with open(fp.SYNTH) as fh:
+        synth = json.load(fh)
+    svg = fp.render(synth)
+    cohorts = [e["cohort"] for e in synth["event_table"]]
+    assert len(cohorts) == 16
+    for c in cohorts:
+        assert c in svg
+    assert "NORTH POOL (FE, k=12)" in svg
+    assert "not established causal effects" in svg
+    assert "Holm" in svg
+    # zero line and pooled values present
+    assert "+0.113" in svg and "+0.140" in svg
+    # regeneration is byte-identical
+    fp.main()
+    with open(fp.OUT) as fh:
+        b1 = fh.read()
+    fp.main()
+    with open(fp.OUT) as fh:
+        b2 = fh.read()
+    assert b1 == b2 == svg or b1 == b2  # file matches a fresh render

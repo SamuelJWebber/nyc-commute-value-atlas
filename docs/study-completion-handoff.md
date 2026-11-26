@@ -50,18 +50,24 @@ N3. Cross-event synthesis - DONE 2026-11-26 (was the largest
     registry's "Cross-event synthesis (2026-11-26)" section. The
     per-event reads remain exploratory proxy-treatment contrasts.
 
-N4. Final consolidated report. Results currently live scattered across
-    the registry, price-usage-results.md and README. The finished
-    deliverable is one document: question, data/provenance, event
-    inventory with grades, designs, estimates with diagnostics,
-    rejections (E1, A48 pretrend failures), and an explicit limits
-    section. It then updates the user-facing File (gen 10, PRIVATE).
+N4. Final consolidated report - DONE 2026-11-26:
+    docs/causal-study-final-report-2026-11-26.md (question,
+    data/provenance, inventory with grades, designs, estimates with
+    diagnostics, rejections incl. E1 and A48, artifact-integrity
+    disclosure, explicit limits, remaining work) plus forest plot
+    docs/figures/closure_synthesis_forest.svg (stdlib generator
+    src/nyc_atlas/closure_forest_plot.py, visually verified).
+    REMAINING: Main reviews, then updates the user-facing File
+    (gen 10, PRIVATE) - the File refresh is not yet done.
 
-N5. Final-claim discipline. Every causal-flavored sentence in the final
-    report must trace to a design that passed its diagnostics, or be
-    labeled association/exploratory. No "no effect" claims from
-    interval-includes-zero (A48's tight null failed its pretrend
-    placebo); no effect claims from proxy exposures without N2.
+N5. Final-claim discipline - APPLIED 2026-11-26 in the N4 report:
+    closure family reported as associations (proxy/corroborated
+    exposures, post-hoc contrast, cross-event dependence partly
+    modeled); A48 carries its failed pretrend with no null claim; Q
+    non-rejection never stated as proof of a common effect; pooled SEs
+    labeled with their exact unit and independence assumption, never
+    "cluster-robust across events"; corroborated exposures upgrade the
+    exposure grade only, never the causal claim.
 
 ## OPTIONAL future extensions (not required for "finished")
 
