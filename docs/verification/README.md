@@ -31,5 +31,5 @@ What "verified" means per study, exactly. Three levels, narrowest claims only:
 
 - E2 (202411, 202412): input zip sha256 recorded inside
   results/e2_congestion_2025_did.json (input_sha256 field).
-- A13/A14 extension (202401-202403 + planned 202312, 202405-202408):
+- A13/A14 panel (202311-202410 incl. 202312, 202401-202408, all built):
   results/a13a14_input_provenance.txt.

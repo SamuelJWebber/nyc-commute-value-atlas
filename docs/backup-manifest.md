@@ -26,11 +26,6 @@ plus a sha256 sidecar.
   concatenation hash matched the assembled-bundle sha256, fresh clone from
   the re-downloaded bytes showed HEAD a2e55f6 with results/fm_swap_2025_did.json
   and results/e5_fare_2026_did.json present.
-- Code archive (same tree, working-copy form): `nyc-atlas-code-a2e55f6.tgz.part00/01/02`,
-  Drive ids `1qGtKbggEdvTKg20qfKuBt1VksUHDRwUy`, `1gfso_hzZSIbBtraWFje8_AL74y_mJBfc`,
-  `11eycg5LoQaiRInp6Lx6D737Zo2oRNvCc`; sidecar `nyc-atlas-code-a2e55f6.sha256`,
-  Drive id `11l2dfk_3EXJqlwWi5jZ0vzLujf2sXcQI`; assembled tgz sha256
-  e9b1042d80c2fe6afaa261770abe0d9148aa5b7627396a78aa5d1c679a183d7c.
 
 ### v41 - HEAD 1fbaa3f (2026-11-25) - runs 8-18 corrections, 202404 panel, full-sample primaries
 - sha256 (assembled bundle): fba6caf17783683f979e020f98534de8309f67693c53a714d956c77358e02b4f
@@ -148,12 +143,16 @@ always: clone bundle, checkout branch, verify HEAD matches this manifest.
   hashes matched, concatenation hash matched, fresh clone from the
   re-downloaded bytes showed HEAD ecb3f31, `git fsck --strict` clean.
 
-### Usable code archive 2026-11-25 - HEAD ecb3f31 (tgz 34,403,272 bytes, 3 parts)
-- `citibike-causal-archive-20261125.tgz.part.00`, Drive id `1l1-WsQ4PVXG8FBvntK_ZvKQYhjTZn5Wn`
-- `citibike-causal-archive-20261125.tgz.part.01`, Drive id `1S7WCnol60XwuMvdQG1F0JmdpKtq9KxYz`
-- `citibike-causal-archive-20261125.tgz.part.02`, Drive id `1u7-0FYghJ5JwMHkbNOOeaNEcxrF0Ur09`
-- sidecar: `citibike-causal-archive-20261125.sha256.txt`, Drive id `1OUNZ235fiKR-254LWXMEKqemtpNUKL4C`
-- Assembled tgz sha256 `a1c5d2f9ecc24796395e1dc16b37d57164eb9e93d8f8cd543652d155f544ec00`
-- Contents: src/ tests/ docs/ results/ tools/ README.md (HANDOFF.md and
-  data/ excluded). docs/coverage-manifest.md carries the exact month sets
-  and gaps. Transport validation 2026-11-25: re-downloaded parts matched.
+### Usable code archive 2026-11-25 v2 - HEAD 5a429d3 (single-download ZIPs)
+- `citibike-causal-code-20261125.zip` (2,649,558 bytes, 156 entries: README.md,
+  src/, tests/, docs/, tools/, results/ except station_day panels),
+  Drive id `1goiVvoTQtpEJPg0wQqUmmnjVfqcdXAPn`, sha256
+  c842e51b8b282eb2c324fe1da08e072efaed9f1b205528067f685fd135efed6a.
+- Station-day panel outputs ship as two standalone ZIPs (no reassembly):
+  `citibike-causal-outputs-stationday-20261125-parta.zip` (14,501,244 bytes, 18 files),
+  Drive id `1UnFXrTuxqZtnFFXKReJ8zg4H_id_Xc7C`; `...-partb.zip`
+  (14,343,846 bytes, 21 files), Drive id `13-_UVHoI5qDKZTcOS84ynkW0l0FdVkJB`.
+- Contents: working tree minus raw multi-GB tripdata inputs (data/kaggle and
+  downloaded zips excluded). docs/coverage-manifest.md carries the exact month
+  sets and gaps. Transport validation 2026-11-25: all three re-downloaded from
+  Drive, sha256 matched, zip integrity test clean.
