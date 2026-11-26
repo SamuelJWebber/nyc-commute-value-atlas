@@ -137,3 +137,23 @@ always: clone bundle, checkout branch, verify HEAD matches this manifest.
 - Transport validation 2026-11-25: parts re-downloaded from Drive, per-part
   hashes matched, concatenation hash matched, fresh clone from the
   re-downloaded bytes showed HEAD b32afb1, `git fsck --strict` clean.
+
+### v44 - HEAD ecb3f31 (bundle 43,944,994 bytes, 3 parts)
+- `repo-v44.bundle.part.00`, Drive id `1BRfnLFGxBBFBgdyLLijoH6am2PbTRDkB`
+- `repo-v44.bundle.part.01`, Drive id `1QjuWlruxOfdji52FiOplOCSTWf_ieH3B`
+- `repo-v44.bundle.part.02`, Drive id `1yK5Uca2EhhR9kB3aQj0fFFcXKv4hQsec`
+- sidecar: `repo-v44.sha256.txt`, Drive id `1f5SAVu9K6eShPb7pCUuLzCFpZGAGwH5f`
+- Assembled bundle sha256 `247988ee1e8da041b20078fb028a23f37bdb9abed58f4f6cf2848c53e24ee64f`
+- Transport validation 2026-11-25: parts re-downloaded from Drive, per-part
+  hashes matched, concatenation hash matched, fresh clone from the
+  re-downloaded bytes showed HEAD ecb3f31, `git fsck --strict` clean.
+
+### Usable code archive 2026-11-25 - HEAD ecb3f31 (tgz 34,403,272 bytes, 3 parts)
+- `citibike-causal-archive-20261125.tgz.part.00`, Drive id `1l1-WsQ4PVXG8FBvntK_ZvKQYhjTZn5Wn`
+- `citibike-causal-archive-20261125.tgz.part.01`, Drive id `1S7WCnol60XwuMvdQG1F0JmdpKtq9KxYz`
+- `citibike-causal-archive-20261125.tgz.part.02`, Drive id `1u7-0FYghJ5JwMHkbNOOeaNEcxrF0Ur09`
+- sidecar: `citibike-causal-archive-20261125.sha256.txt`, Drive id `1OUNZ235fiKR-254LWXMEKqemtpNUKL4C`
+- Assembled tgz sha256 `a1c5d2f9ecc24796395e1dc16b37d57164eb9e93d8f8cd543652d155f544ec00`
+- Contents: src/ tests/ docs/ results/ tools/ README.md (HANDOFF.md and
+  data/ excluded). docs/coverage-manifest.md carries the exact month sets
+  and gaps. Transport validation 2026-11-25: re-downloaded parts matched.
