@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="740" font-family="Helvetica, Arial, sans-serif">
+<rect width="520" height="740" fill="white"/>
+<text x="10" y="26" font-size="14" font-weight="bold">Closure weekends: 16 events + north pools</text>
+<text x="10" y="44" font-size="11" fill="#555">Associations, not causal effects. * = Holm p &lt; 0.05 (16).</text>
+<line x1="193.5" y1="40" x2="193.5" y2="650" stroke="#dddddd" stroke-width="1"/>
+<text x="193.5" y="668" font-size="11" fill="#666" text-anchor="middle">-1.0</text>
+<line x1="247.8" y1="40" x2="247.8" y2="650" stroke="#dddddd" stroke-width="1"/>
+<text x="247.8" y="668" font-size="11" fill="#666" text-anchor="middle">-0.5</text>
+<line x1="302.2" y1="40" x2="302.2" y2="650" stroke="#333333" stroke-width="1"/>
+<text x="302.2" y="668" font-size="11" fill="#666" text-anchor="middle">+0.0</text>
+<line x1="356.5" y1="40" x2="356.5" y2="650" stroke="#dddddd" stroke-width="1"/>
+<text x="356.5" y="668" font-size="11" fill="#666" text-anchor="middle">+0.5</text>
+<text x="140" y="69.5" font-size="12" fill="#777777" text-anchor="end">clintonhill_febmar2025</text>
+<line x1="300.1" y1="65.5" x2="319.0" y2="65.5" stroke="#777777" stroke-width="2"/>
+<circle cx="309.6" cy="65.5" r="11.9" fill="#777777"/>
+<text x="420" y="69.5" font-size="11" fill="#333">+0.07</text>
+<text x="140" y="100.6" font-size="12" fill="#1f5fa8" text-anchor="end">north_apr2026</text>
+<line x1="299.8" y1="96.6" x2="344.2" y2="96.6" stroke="#1f5fa8" stroke-width="2"/>
+<circle cx="322.0" cy="96.6" r="10.5" fill="#1f5fa8"/>
+<text x="420" y="100.6" font-size="11" fill="#333">+0.18</text>
+<text x="140" y="131.6" font-size="12" fill="#1f5fa8" text-anchor="end">north_aug2026</text>
+<line x1="299.3" y1="127.6" x2="316.7" y2="127.6" stroke="#1f5fa8" stroke-width="2"/>
+<circle cx="308.0" cy="127.6" r="12.0" fill="#1f5fa8"/>
+<text x="420" y="131.6" font-size="11" fill="#333">+0.05</text>
+<text x="140" y="162.7" font-size="12" fill="#1f5fa8" text-anchor="end">north_dec2025</text>
+<line x1="228.3" y1="158.7" x2="355.4" y2="158.7" stroke="#1f5fa8" stroke-width="2"/>
+<circle cx="291.9" cy="158.7" r="5.7" fill="#1f5fa8"/>
+<text x="420" y="162.7" font-size="11" fill="#333">-0.09</text>
+<text x="140" y="193.7" font-size="12" fill="#1f5fa8" text-anchor="end">north_febmar2026</text>
+<line x1="307.4" y1="189.7" x2="348.1" y2="189.7" stroke="#1f5fa8" stroke-width="2"/>
+<circle cx="327.8" cy="189.7" r="10.7" fill="#1f5fa8"/>
+<text x="420" y="193.7" font-size="11" fill="#333">+0.24</text>
+<text x="140" y="224.8" font-size="12" fill="#1f5fa8" text-anchor="end">north_jul2026 *</text>
+<line x1="314.3" y1="220.8" x2="331.0" y2="220.8" stroke="#1f5fa8" stroke-width="2"/>
+<circle cx="322.6" cy="220.8" r="12.0" fill="#1f5fa8"/>
+<text x="420" y="224.8" font-size="11" fill="#333">+0.19</text>
+<text x="140" y="255.8" font-size="12" fill="#1f5fa8" text-anchor="end">north_julaug2025</text>
+<line x1="243.5" y1="251.8" x2="320.5" y2="251.8" stroke="#1f5fa8" stroke-width="2"/>
+<circle cx="282.0" cy="251.8" r="8.6" fill="#1f5fa8"/>
+<text x="420" y="255.8" font-size="11" fill="#333">-0.19</text>
+<text x="140" y="286.9" font-size="12" fill="#1f5fa8" text-anchor="end">north_jun2025_partial *</text>
+<line x1="310.9" y1="282.9" x2="337.2" y2="282.9" stroke="#1f5fa8" stroke-width="2" stroke-dasharray="4,3"/>
+<circle cx="324.0" cy="282.9" r="11.5" fill="#1f5fa8" stroke-dasharray="4,3"/>
+<text x="420" y="286.9" font-size="11" fill="#333">+0.20</text>
+<text x="140" y="317.9" font-size="12" fill="#1f5fa8" text-anchor="end">north_jun20_2026</text>
+<line x1="281.7" y1="313.9" x2="382.5" y2="313.9" stroke="#1f5fa8" stroke-width="2"/>
+<circle cx="332.1" cy="313.9" r="7.2" fill="#1f5fa8"/>
+<text x="420" y="317.9" font-size="11" fill="#333">+0.28</text>
+<text x="140" y="349.0" font-size="12" fill="#1f5fa8" text-anchor="end">north_jun6_2026</text>
+<line x1="278.0" y1="345.0" x2="343.0" y2="345.0" stroke="#1f5fa8" stroke-width="2"/>
+<circle cx="310.5" cy="345.0" r="9.3" fill="#1f5fa8"/>
+<text x="420" y="349.0" font-size="11" fill="#333">+0.08</text>
+<text x="140" y="380.1" font-size="12" fill="#1f5fa8" text-anchor="end">north_mayjun2024</text>
+<line x1="270.3" y1="376.1" x2="347.1" y2="376.1" stroke="#1f5fa8" stroke-width="2"/>
+<circle cx="308.7" cy="376.1" r="8.6" fill="#1f5fa8"/>
+<text x="420" y="380.1" font-size="11" fill="#333">+0.06</text>
+<text x="140" y="411.1" font-size="12" fill="#1f5fa8" text-anchor="end">north_oct2025</text>
+<line x1="299.2" y1="407.1" x2="320.3" y2="407.1" stroke="#1f5fa8" stroke-width="2"/>
+<circle cx="309.8" cy="407.1" r="11.8" fill="#1f5fa8"/>
+<text x="420" y="411.1" font-size="11" fill="#333">+0.07</text>
+<text x="140" y="442.2" font-size="12" fill="#1f5fa8" text-anchor="end">north_sep12_2026</text>
+<line x1="299.8" y1="438.2" x2="327.5" y2="438.2" stroke="#1f5fa8" stroke-width="2"/>
+<circle cx="313.7" cy="438.2" r="11.4" fill="#1f5fa8"/>
+<text x="420" y="442.2" font-size="11" fill="#333">+0.11</text>
+<text x="140" y="473.2" font-size="12" fill="#1f5fa8" text-anchor="end">north_sep26_2026</text>
+<line x1="298.7" y1="469.2" x2="327.9" y2="469.2" stroke="#1f5fa8" stroke-width="2"/>
+<circle cx="313.3" cy="469.2" r="11.3" fill="#1f5fa8"/>
+<text x="420" y="473.2" font-size="11" fill="#333">+0.10</text>
+<text x="140" y="504.3" font-size="12" fill="#c85a17" text-anchor="end">south_jan2026 *</text>
+<line x1="332.2" y1="500.3" x2="376.7" y2="500.3" stroke="#c85a17" stroke-width="2"/>
+<circle cx="354.4" cy="500.3" r="10.5" fill="#c85a17"/>
+<text x="420" y="504.3" font-size="11" fill="#333">+0.48</text>
+<text x="140" y="535.3" font-size="12" fill="#c85a17" text-anchor="end">south_may2026</text>
+<line x1="165.6" y1="531.3" x2="322.8" y2="531.3" stroke="#c85a17" stroke-width="2"/>
+<circle cx="244.2" cy="531.3" r="4.0" fill="#c85a17"/>
+<text x="420" y="535.3" font-size="11" fill="#333">-0.53</text>
+<text x="140" y="566.4" font-size="12" fill="#1f5fa8" font-weight="bold" text-anchor="end">NORTH POOL (k=12)</text>
+<line x1="310.2" y1="562.4" x2="318.8" y2="562.4" stroke="#1f5fa8" stroke-width="3"/>
+<polygon points="314.5,553.4 318.8,562.4 314.5,571.4 310.2,562.4" fill="#1f5fa8"/>
+<text x="420" y="566.4" font-size="11" fill="#333">+0.11</text>
+<text x="140" y="597.4" font-size="12" fill="#1f5fa8" font-weight="bold" text-anchor="end">north non-overlap (k=6)</text>
+<line x1="311.9" y1="593.4" x2="322.9" y2="593.4" stroke="#1f5fa8" stroke-width="3"/>
+<polygon points="317.4,584.4 322.9,593.4 317.4,602.4 311.9,593.4" fill="#1f5fa8"/>
+<text x="420" y="597.4" font-size="11" fill="#333">+0.14</text>
+<text x="10" y="694" font-size="11" fill="#555">South events not pooled (Q p=0.008).</text>
+<text x="10" y="706" font-size="11" fill="#555">clintonhill and the partial closure are standalone.</text>
+<text x="10" y="718" font-size="11" fill="#555">Pooled SEs assume cross-event independence;</text>
+<text x="10" y="730" font-size="11" fill="#555">not cluster-robust across events.</text>
+</svg>

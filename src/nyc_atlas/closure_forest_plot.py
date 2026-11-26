@@ -60,7 +60,28 @@ def esc(t):
 
 
 def render(synth):
+    return _render(synth)
+
+
+def render_compact(synth):
+    """Narrow layout for phone-width pages (readable at ~390px)."""
+    global W, H, M_L, M_R, M_T, M_B, X_LO, X_HI
+    old = (W, H, M_L, M_R, M_T, M_B, X_LO, X_HI)
+    W, H, M_L, M_R, M_T, M_B = 520, 740, 150, 120, 50, 100
+    try:
+        return _render(synth, compact=True)
+    finally:
+        W, H, M_L, M_R, M_T, M_B, X_LO, X_HI = old
+
+
+def _render(synth, compact=False):
     rows = build_rows(synth)
+    if compact:
+        for r in rows:
+            if r['label'].startswith('NORTH POOL'):
+                r['label'] = 'NORTH POOL (k=12)'
+            elif r['label'].startswith('north non-overlapping'):
+                r['label'] = 'north non-overlap (k=6)'
     n = len(rows)
     row_h = (H - M_T - M_B) / (n + 1)
     parts = []
@@ -68,13 +89,18 @@ def render(synth):
                  'height="%d" font-family="Helvetica, Arial, sans-serif">'
                  % (W, H))
     parts.append('<rect width="%d" height="%d" fill="white"/>' % (W, H))
-    parts.append('<text x="%d" y="26" font-size="17" font-weight="bold">'
-                 'G weekend closures: design-corrected associations '
-                 '(log1p rides), 16 events + north pools</text>' % M_L)
-    parts.append('<text x="%d" y="46" font-size="12" fill="#555">'
-                 'Associations (proxy/corroborated exposures, post-hoc '
-                 'contrast) - not established causal effects. '
-                 '* = Holm p &lt; 0.05, family of 16.</text>' % M_L)
+    title = ('Closure weekends: 16 events + north pools' if compact else
+             'G weekend closures: design-corrected associations '
+             '(log1p rides), 16 events + north pools')
+    parts.append('<text x="%d" y="26" font-size="%d" font-weight="bold">'
+                 '%s</text>' % (10 if compact else M_L, 14 if compact else 17, title))
+    sub = ('Associations, not causal effects. * = Holm p &lt; 0.05 (16).'
+           if compact else
+           'Associations (proxy/corroborated exposures, post-hoc '
+           'contrast) - not established causal effects. '
+           '* = Holm p &lt; 0.05, family of 16.')
+    parts.append('<text x="%d" y="44" font-size="%d" fill="#555">%s</text>'
+                 % (10 if compact else M_L, 11 if compact else 12, sub))
     # zero line + gridlines
     for v in [-1.0, -0.5, 0.0, 0.5]:
         x = xpix(v)
@@ -112,17 +138,27 @@ def render(synth):
                          '%.1f,%.1f" fill="%s"/>' % (
                              cx, y - half, xpix(r["hi"]), y, cx, y + half,
                              xpix(r["lo"]), y, color))
-        parts.append('<text x="%d" y="%.1f" font-size="11" fill="#333">'
-                     '%+.3f [%+.3f, %+.3f]</text>' % (
-                         W - M_R + 12, y + 4, r["est"], r["lo"],
-                         r["hi"]))
+        if compact:
+            parts.append('<text x="%d" y="%.1f" font-size="11" fill="#333">'
+                         '%+.2f</text>' % (W - M_R + 20, y + 4, r["est"]))
+        else:
+            parts.append('<text x="%d" y="%.1f" font-size="11" fill="#333">'
+                         '%+.3f [%+.3f, %+.3f]</text>' % (
+                             W - M_R + 12, y + 4, r["est"], r["lo"],
+                             r["hi"]))
         y += row_h
-    parts.append('<text x="%d" y="%d" font-size="11" fill="#555">'
-                 'South events not pooled (Q p=0.008). clintonhill and the '
-                 'partial closure are standalone.</text>' % (M_L, H - 30))
-    parts.append('<text x="%d" y="%d" font-size="11" fill="#555">'
-                 'Pooled SEs assume cross-event independence; they are not '
-                 'cluster-robust across events.</text>' % (M_L, H - 12))
+    notes = ['South events not pooled (Q p=0.008).',
+             'clintonhill and the partial closure are standalone.',
+             'Pooled SEs assume cross-event independence;',
+             'not cluster-robust across events.'] if compact else [
+             'South events not pooled (Q p=0.008). clintonhill and the '
+             'partial closure are standalone.',
+             'Pooled SEs assume cross-event independence; they are not '
+             'cluster-robust across events.']
+    ny = H - 12 * len(notes) + 2
+    for k, t in enumerate(notes):
+        parts.append('<text x="%d" y="%d" font-size="11" fill="#555">%s'
+                     '</text>' % (10 if compact else M_L, ny + 12 * k, t))
     parts.append('</svg>')
     return "\n".join(parts)
 
@@ -131,6 +167,8 @@ def main():
     with open(SYNTH) as fh:
         synth = json.load(fh)
     svg = render(synth)
+    with open(OUT.replace(".svg", "_compact.svg"), "w") as fh:
+        fh.write(render_compact(synth))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as fh:
         fh.write(svg)
