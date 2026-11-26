@@ -48,9 +48,11 @@ What "verified" means per study, exactly. Three levels, narrowest claims only:
   seed 7): committed null_mean=0.0343 null_sd=0.1072, check 0.0235/0.1080;
   both give an extreme tail (p <= 0.0025). Conclusion unchanged.
 - Weekly-gap figure: all 14 bar heights match committed weekly_gap_path to
-  visual precision (~0.01). Red coloring is hardcoded to W05-W08 (weeks with
-  >=3 closure days); W09 contains 1 closure day (2025-02-24) and is navy.
-  W14 bar is a single day (2025-03-31) with no partial-week marker. Cosmetic.
+  visual precision (~0.01). Relabeled 2026-11-25 after review: red is now
+  derived from the official closure window (weeks with >=3 closure days:
+  W05-W08) instead of hardcoded indices, and every bar is annotated with its
+  day count and closure-day count (W09: 6d with 1 closure day; W14: 1d).
+  Values unchanged; labels regenerated and pixel-inspected.
 - Daily-means figure: treated/control log1p spot values at 2025-01-15,
   2025-02-10, 2025-03-15 match recomputation to ~0.01; shaded band spans the
   official closure window 2025-01-31..2025-02-24; legend n=2 treated / n=67

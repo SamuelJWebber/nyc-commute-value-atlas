@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 MONTHS = ["jc202501", "jc202502", "jc202503"]
 W0, W1 = date(2025, 1, 1), date(2025, 3, 31)
 CLOSE0, CLOSE1 = date(2025, 1, 31), date(2025, 2, 24)
+PARTIAL = {date(2025, 2, 25)}
 TERMINAL = (40.73497, -74.02916)
 RADIUS = 250
 
@@ -76,12 +77,30 @@ inf = json.load(open(ROOT / "results/path_hoboken_2025_inference_r250.json"))
 path = inf["weekly_gap_path"]
 labels = [r["iso_week"] for r in path]
 gaps = [r["gap"] for r in path]
-fig, ax = plt.subplots(figsize=(9, 4), dpi=150)
-colors = ["#c0392b" if i in (4, 5, 6, 7) else "#2c3e50" for i in range(len(gaps))]
-ax.bar(labels, gaps, color=colors)
+ndays = [r["n_days"] for r in path]
+# Closure days per ISO week, derived from the official window (not hardcoded).
+from datetime import timedelta
+week_days = {}
+d = W0
+while d <= W1:
+    if d not in PARTIAL:
+        iso = d.isocalendar()
+        week_days.setdefault(f"{iso[0]}-W{iso[1]:02d}", []).append(d)
+    d += timedelta(days=1)
+closure_days = [sum(1 for d in week_days.get(w, []) if CLOSE0 <= d <= CLOSE1) for w in labels]
+colors = ["#c0392b" if c >= 3 else "#2c3e50" for c in closure_days]
+fig, ax = plt.subplots(figsize=(9, 4.6), dpi=150)
+bars = ax.bar(labels, gaps, color=colors)
+for bar, n, c in zip(bars, ndays, closure_days):
+    note = f"{n}d" + (f", {c} cl" if c else "")
+    ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.03, note,
+            ha="center", va="bottom", fontsize=5.5, color="0.35")
 ax.axhline(0, color="black", lw=0.8)
+ax.set_ylim(0, max(gaps) * 1.18)
 ax.set_ylabel("weekly mean log1p gap (treated - controls)")
-ax.set_title("A49 (exploratory): weekly treated-minus-control gap; red = closure weeks")
+ax.set_title("A49 (exploratory): weekly treated-minus-control gap\n"
+             "red = weeks with 3+ closure days (2025-01-31 to 2025-02-24); "
+             "labels: days in week, closure days", fontsize=10)
 ax.tick_params(axis="x", labelsize=7, rotation=45)
 fig.tight_layout()
 fig.savefig(ROOT / "results/figures/a49_hoboken_weekly_gap.png")
