@@ -1,0 +1,77 @@
+# Citi Bike study: completion handoff (written 2026-11-26)
+
+Sequencing (Sam, 2026-11-26 03:17 EST): pingpong first, then "Citibike
+study must be finished as well". This note is the finish criteria and the
+durable state so the work resumes without rediscovery. "Finished" is not
+claimed anywhere below; the GitHub push is still pending Sam's approval
+(asked via Main 2026-11-25 20:56, no reply).
+
+## Durable state (as of HEAD af04811)
+
+- 50/50 unique candidate IDs adjudicated (docs/causal-event-registry.md
+  ledger): 40 EXECUTED, 1 TESTED-REJECTED (E1), 5 RESEARCHED-REJECTED,
+  3 BLOCKED (A18, A19, E3), 1 PROSPECTIVE (A52).
+- 137 result files under results/; tests 76/76 offline.
+- Backups: git bundle v46 (3 Drive parts, hash-verified, fsck clean) +
+  code archive v6 on stable Drive id 1F2Iszw8elaL6v2wGjYrEJ-j1E9qHsL5E.
+- Watch: daily wake checks s3.amazonaws.com/tripdata for
+  202611-citibike-tripdata.zip (or newer); on publication, run the
+  A18/A19 pipeline (below), then refresh October-based flow/cost
+  rollups if desired.
+
+## NECESSARY gaps before the study can be called finished
+
+N1. A18/A19 execution (blocked, watch armed). When 202611 tripdata
+    publishes: build the 202611 station-day panel, run the two
+    partial-stop-skip weekend designs (2026-11-13..16, 2026-11-20..23),
+    update registry ledger and this file. Design is pre-registered in
+    the registry; do not retune after seeing results.
+
+N2. Proxy-grade corroboration (registry M1b). 28 executed candidates
+    are CANDIDATE-PROXY (A2, A3, A5-A7, A9, A20-A41): exposures inferred
+    from MTA ridership, not official service evidence. A finished study
+    either confirms segment/window from official MTA sources
+    (press/Weekender pages; A1 already done, A2/A7/A9 press-supported)
+    or carries the proxy label permanently in every final table.
+
+N3. Cross-event synthesis (the largest substantive gap). The 18
+    weekend-closure runs are individual exploratory contrasts with
+    unadjusted CIs and an explicit multiplicity warning. The study needs
+    one consolidated analysis: a pooled/meta estimate across the
+    closure events with cluster-aware uncertainty, a joint pretrend
+    assessment, and a plain statement of what the collection does and
+    does not establish. Until then the positive pooled reads
+    (south_jan2026 +0.48, north_febmar2026 +0.24, north_jul2026 +0.19)
+    are exploratory contrasts, not findings.
+
+N4. Final consolidated report. Results currently live scattered across
+    the registry, price-usage-results.md and README. The finished
+    deliverable is one document: question, data/provenance, event
+    inventory with grades, designs, estimates with diagnostics,
+    rejections (E1, A48 pretrend failures), and an explicit limits
+    section. It then updates the user-facing File (gen 10, PRIVATE).
+
+N5. Final-claim discipline. Every causal-flavored sentence in the final
+    report must trace to a design that passed its diagnostics, or be
+    labeled association/exploratory. No "no effect" claims from
+    interval-includes-zero (A48's tight null failed its pretrend
+    placebo); no effect claims from proxy exposures without N2.
+
+## OPTIONAL future extensions (not required for "finished")
+
+- A13/A14 YoY reference panels (2022-12, 2023-02..04, 2023-05..09 from
+  the annual zips) to de-noise the two oldest price differentials.
+- A52 member-ebike-cap study after its 2027 effective date.
+- E3 expansion analysis if per-station install dating ever surfaces.
+- Q-TRANSIT/Q-ROAD/Q-WEATHER/Q-POLICY/Q-SYSTEM queues beyond the 50.
+- Refresh flow/cost/price-usage rollups with 202611+ tripdata.
+- NJ per-minute fares, day-pass grouping refinements in bike_cost.
+
+## What NOT to do
+
+- Do not rerun the 18 weekend studies unchanged to look busy; results
+  are deterministic from saved panels.
+- Do not treat the 202611 watch as blocking N2-N5; those proceed from
+  already-downloaded data.
+- Do not push to GitHub without Sam's explicit approval.
+- Do not publish or share the File/dashboard externally.
