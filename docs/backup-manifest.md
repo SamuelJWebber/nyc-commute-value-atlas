@@ -144,7 +144,7 @@ always: clone bundle, checkout branch, verify HEAD matches this manifest.
   re-downloaded bytes showed HEAD ecb3f31, `git fsck --strict` clean.
 
 ### Usable code archive 2026-11-25 v2 (single-download ZIPs)
-- `citibike-causal-code-20261125-v2.zip` (168 entries: README.md, LICENSE,
+- `citibike-causal-code-20261125-v4.zip` (178 entries: README.md, LICENSE,
   pyproject.toml, uv.lock, src/, tests/, docs/, tools/, results/ except
   station_day panels, data/ small bundled inputs), Drive id
   `1F2Iszw8elaL6v2wGjYrEJ-j1E9qHsL5E`. Its sha256 is recorded in the backup
