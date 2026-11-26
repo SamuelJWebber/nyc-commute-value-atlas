@@ -175,3 +175,18 @@ always: clone bundle, checkout branch, verify HEAD matches this manifest.
   round-trip download hash matched; 76/76 tests pass from the re-downloaded
   unpack. Adds vs v4: A49 check script, 6 figure PNGs, .gitignore, CI workflow
   (v4 selection had excluded dotfiles and results/figures; none removed).
+
+### Backup v46 2026-11-25 (HEAD 34c5980, A49 weekly-gap figure relabel)
+- git bundle sha256 `5bf110a2b94d14138f29df94afd696591eea2ae821ac656573fa4b84b7ba804b`,
+  split into 3 parts (15,728,640 / 15,728,640 / 12,420,558).
+- Drive parts: `1lMlgx8k14U-kniyHtqJaYlNeVpSlSJb_` (part.00),
+  `1lBlLMJAibjYpB4MhTz49KW9eXIg-YmqQ` (part.01),
+  `1PwmeugR-YKxceeWigbkG-8huC06eKq8q` (part.02);
+  sha256 sidecar `1OEWc_j6Dk8y_3ImsNrEiLUdzEca6eSHp`.
+- Transport validation 2026-11-25: parts re-downloaded, per-part hashes
+  matched, concatenation hash matched, fresh clone showed HEAD 34c5980,
+  `git fsck --strict` clean.
+- Code archive v6 `citibike-causal-code-20261125-v6.zip` (188 entries,
+  5,509,885 bytes, sha256 659167c95edfa369edd2485b0e70835811406ff43d1082b15e8d7d21c974823e)
+  updated in place on stable Drive id `1F2Iszw8elaL6v2wGjYrEJ-j1E9qHsL5E`;
+  round-trip download hash matched; 76/76 tests pass from the unpack.
