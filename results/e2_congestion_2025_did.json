@@ -12,6 +12,18 @@
   "results/station_day_202501.json",
   "results/station_day_202502.json"
  ],
+ "panels_yoy": [
+  "results/station_day_202311.json",
+  "results/station_day_202312.json",
+  "results/station_day_202401.json",
+  "results/station_day_202402.json"
+ ],
+ "input_sha256_yoy": {
+  "2023-citibike-tripdata.zip nested 202311": "b8b6e1ab58aa3e19ec44231a6ffe3f09f3beab5443b9dc5fc98dc0fa439f0334",
+  "2023-citibike-tripdata.zip nested 202312": "c6bdf5edaf5ff562afd8308972b4cbfa1e43894a0a7afb3f5825e74f860553af",
+  "202401-citibike-tripdata.zip": "0a2e81eacd7bf3890712de8f2a1b56bda985c17d9e61b08acf5e7c7ec9f20eb0",
+  "202402-citibike-tripdata.zip": "f0209d02b862ec7422ea251f55626c007c8289adb62230e870ed7da24ef77f05"
+ },
  "params": {
   "cbd_box": {
    "lat": [
@@ -163,9 +175,89 @@
    "ratio_cbd_vs_manhattan_north": 1.787
   }
  },
+ "yoy_reference": {
+  "pre": [
+   "2023-11-04",
+   "2024-01-03"
+  ],
+  "post": [
+   "2024-01-06",
+   "2024-02-14"
+  ],
+  "holidays_excluded": [
+   [
+    "2023-11-23",
+    "2023-11-24"
+   ],
+   [
+    "2023-12-22",
+    "2024-01-01"
+   ]
+  ],
+  "n_days": {
+   "pre": 48,
+   "post": 40,
+   "pre_weekdays": 34,
+   "post_weekdays": 28
+  },
+  "headline_all_days": {
+   "TREATED_CBD": {
+    "n_stations": 511,
+    "pre": 95.675,
+    "post": 71.817,
+    "change": -23.858,
+    "pct_change": -24.94
+   },
+   "CONTROL_ALL_OUTSIDE": {
+    "n_stations": 1668,
+    "pre": 23.214,
+    "post": 17.286,
+    "change": -5.928,
+    "pct_change": -25.54
+   },
+   "CONTROL_MANHATTAN_NORTH": {
+    "n_stations": 281,
+    "pre": 57.575,
+    "post": 42.918,
+    "change": -14.658,
+    "pct_change": -25.46
+   },
+   "did_vs_all_outside": -17.93,
+   "did_vs_manhattan_north": -9.2,
+   "pct_did_vs_all_outside": 0.6,
+   "pct_did_vs_manhattan_north": 0.52
+  },
+  "sensitivity_weekdays": {
+   "TREATED_CBD": {
+    "n_stations": 510,
+    "pre": 100.352,
+    "post": 77.125,
+    "change": -23.227,
+    "pct_change": -23.15
+   },
+   "CONTROL_ALL_OUTSIDE": {
+    "n_stations": 1665,
+    "pre": 23.725,
+    "post": 17.905,
+    "change": -5.82,
+    "pct_change": -24.53
+   },
+   "CONTROL_MANHATTAN_NORTH": {
+    "n_stations": 281,
+    "pre": 59.705,
+    "post": 45.277,
+    "change": -14.428,
+    "pct_change": -24.17
+   },
+   "did_vs_all_outside": -17.407,
+   "did_vs_manhattan_north": -8.799,
+   "pct_did_vs_all_outside": 1.38,
+   "pct_did_vs_manhattan_north": 1.02
+  }
+ },
  "limits": [
   "A15 price increase (2025-01-06) lands the same week: system-wide common shock in levels, possible interaction with the toll response - entanglement documented, not resolved.",
-  "No YoY baseline (Jan 2024 panels not built); raw pre/post + control differential only.",
+  "YoY reference window (2023-11-04..2024-02-14) also contains a Citi Bike price increase in its first week (A13, 2024-01-04). Presence of price increases in both years does not establish equal effects or equal spatial exposure; the YoY window is a reference, not a resolution of the A15 entanglement. YoY years also differ in weather and supply.",
   "Descriptive association; no inference intervals; weather is a common shock.",
   "Treatment is station location inside the CBD, a proxy for zone-related demand, not individual tolled trips.",
   "Levels fall steeply into winter, so level DiD overstates a treated decline; read the pct_change differential as the primary contrast.",
