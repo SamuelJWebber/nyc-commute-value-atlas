@@ -376,6 +376,48 @@ a different treated geography. Choose per design, do not pool blindly.
 
 ### Model-run accounting (2026-11-25)
 
+### Cross-event synthesis (2026-11-26, handoff N3 - COMPLETE)
+
+src/nyc_atlas/closure_synthesis.py (offline, reads saved run JSONs only,
+no reruns) -> results/closure_synthesis_2026-11-26.json; 12 new tests,
+suite 88/88. 19 result files = 16 unique primary events + 1 duplicate
+(g_weekend_2025_north_did.json = julaug2025, excluded) + 2 snsens
+variants (excluded from primary pools). Comparability tiers fixed BEFORE
+pooling: geography (north/south/clintonhill) x intensity (full/partial).
+
+- north full-closure pool (k=12): fixed-effect +0.113 log1p (se 0.020,
+  ~+12.0%), Cochran's Q p=0.33 (I2=0.12, common effect NOT rejected);
+  random-effects DL +0.112, 95% prediction interval [+0.042, +0.183];
+  non-overlapping-window subset (k=6, dependence check) +0.140
+  (se 0.026), consistent. Sign 10/12 positive, exact p=0.039.
+- JOINT PLACEBO (pretrend) finding: pooled ordinary-weekend coefficient
+  north +0.069 (se 0.022, CI excludes zero) - treated stations carry a
+  modest GENERAL weekend elevation; the design-corrected contrast
+  subtracts exactly this. The raw closure-vs-weekday read would
+  overstate the closure increment. No single event's placebo CI
+  excluded zero; the pooled one does.
+- south (k=2): comparability FAILS (Q p=0.008, I2=0.86): south_jan2026
+  +0.481 vs south_may2026 -0.534. NOT pooled; reported as two distinct
+  events. Both south placebos individually nonzero (opposite signs).
+- clintonhill (k=1) and north_jun2025_partial (k=1, partial intensity):
+  standalone, no pooling.
+- Multiplicity: Holm across all 16 primary contrasts; survivors at
+  0.05: south_jan2026, north_jul2026, north_jun2025_partial.
+- ARTIFACT DEFECT DISCLOSED (not silently fixed; artifacts frozen):
+  11 of 17 primary run files carry a stale prose `design` block copied
+  from the julaug2025 run (describes 2025 weekends while numeric
+  window/closure_days are 2024/2026). Numeric fields verified per-file
+  correct; prose is wrong. Flagged per-file in the synthesis output's
+  artifact_notes.
+
+What the collection establishes: a consistent positive closure-weekend
+increment at north-segment stations (~+11 to +12% rides, robust across
+12 events and the dependence subset), AFTER removing a general weekend
+elevation at the same stations. What it does NOT establish: anything
+about the south segment as a class (two events disagree in sign);
+anything pre-declared (contrast chosen after model review); official
+confirmation of the proxy exposures (N2 pending).
+
 18 model runs + 1 descriptive execution cover 32 registry entries (runs 8-18 added 2026-11-25 17:23): run 1 north_julaug2025 (A25-A28
 pooled), run 2 north_oct2025 (A29), run 3 clintonhill_febmar2025 (A22+A23
 pooled), run 4 north_dec2025 (A30+A31 pooled; contrast -0.095, SE 0.298,

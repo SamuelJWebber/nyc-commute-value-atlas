@@ -1,0 +1,682 @@
+{
+  "title": "Cross-event synthesis: G weekend closure DiD runs (N3)",
+  "date": "2026-11-26",
+  "labels": [
+    "proxy-treatment",
+    "exploratory",
+    "synthesis"
+  ],
+  "estimand": "Per-event design-corrected contrast: closure-day increment in log1p(rides) at treated stations relative to ordinary weekends at the same stations (b_closure - b_other_weekend), SE from each run's joint station-clustered covariance. Contrast choice was made after initial model review and is NOT pre-declared (disclosed in each run's design block).",
+  "inputs": {
+    "primary_events": 16,
+    "duplicates_excluded": [
+      {
+        "file": "g_weekend_2025_north_did.json",
+        "duplicate_of": "north_julaug2025"
+      }
+    ],
+    "sensitivity_variants_excluded": [
+      "north_febmar2026_snsens",
+      "south_jan2026_snsens"
+    ]
+  },
+  "event_table": [
+    {
+      "cohort": "clintonhill_febmar2025",
+      "segment": "clintonhill",
+      "intensity": "full",
+      "contrast": 0.068,
+      "contrast_se": 0.0444,
+      "ci95": [
+        -0.019,
+        0.155
+      ],
+      "approx_pct": 7.036530847877431,
+      "p_raw": 0.12563807965383797,
+      "p_holm": 1.0,
+      "holm_significant_05": false
+    },
+    {
+      "cohort": "north_apr2026",
+      "segment": "north",
+      "intensity": "full",
+      "contrast": 0.1822,
+      "contrast_se": 0.1042,
+      "ci95": [
+        -0.0221,
+        0.3864
+      ],
+      "approx_pct": 19.985414071252784,
+      "p_raw": 0.08036702597792013,
+      "p_holm": 0.9644043117350416,
+      "holm_significant_05": false
+    },
+    {
+      "cohort": "north_aug2026",
+      "segment": "north",
+      "intensity": "full",
+      "contrast": 0.0537,
+      "contrast_se": 0.0409,
+      "ci95": [
+        -0.0266,
+        0.1339
+      ],
+      "approx_pct": 5.516800426649127,
+      "p_raw": 0.18919695444073634,
+      "p_holm": 1.0,
+      "holm_significant_05": false
+    },
+    {
+      "cohort": "north_dec2025",
+      "segment": "north",
+      "intensity": "full",
+      "contrast": -0.0947,
+      "contrast_se": 0.2982,
+      "ci95": [
+        -0.6792,
+        0.4897
+      ],
+      "approx_pct": -9.035421272555356,
+      "p_raw": 0.7508095408845047,
+      "p_holm": 1.0,
+      "holm_significant_05": false
+    },
+    {
+      "cohort": "north_febmar2026",
+      "segment": "north",
+      "intensity": "full",
+      "contrast": 0.2354,
+      "contrast_se": 0.0956,
+      "ci95": [
+        0.048,
+        0.4228
+      ],
+      "approx_pct": 26.541483344658,
+      "p_raw": 0.013803255339116527,
+      "p_holm": 0.17944231940851485,
+      "holm_significant_05": false
+    },
+    {
+      "cohort": "north_jul2026",
+      "segment": "north",
+      "intensity": "full",
+      "contrast": 0.1882,
+      "contrast_se": 0.0391,
+      "ci95": [
+        0.1115,
+        0.2649
+      ],
+      "approx_pct": 20.70749061909547,
+      "p_raw": 1.4845873941085845e-06,
+      "p_holm": 2.3753398305737352e-05,
+      "holm_significant_05": true
+    },
+    {
+      "cohort": "north_julaug2025",
+      "segment": "north",
+      "intensity": "full",
+      "contrast": -0.1856,
+      "contrast_se": 0.1806,
+      "ci95": [
+        -0.5395,
+        0.1684
+      ],
+      "approx_pct": -16.939422914932976,
+      "p_raw": 0.30409779409560755,
+      "p_holm": 1.0,
+      "holm_significant_05": false
+    },
+    {
+      "cohort": "north_jun2025_partial",
+      "segment": "north",
+      "intensity": "partial",
+      "contrast": 0.2012,
+      "contrast_se": 0.0616,
+      "ci95": [
+        0.0806,
+        0.3219
+      ],
+      "approx_pct": 22.286932123181735,
+      "p_raw": 0.001089882376273742,
+      "p_holm": 0.015258353267832387,
+      "holm_significant_05": true
+    },
+    {
+      "cohort": "north_jun20_2026",
+      "segment": "north",
+      "intensity": "full",
+      "contrast": 0.275,
+      "contrast_se": 0.2366,
+      "ci95": [
+        -0.1887,
+        0.7388
+      ],
+      "approx_pct": 31.653067486762154,
+      "p_raw": 0.24511393554493205,
+      "p_holm": 1.0,
+      "holm_significant_05": false
+    },
+    {
+      "cohort": "north_jun6_2026",
+      "segment": "north",
+      "intensity": "full",
+      "contrast": 0.0766,
+      "contrast_se": 0.1524,
+      "ci95": [
+        -0.2221,
+        0.3754
+      ],
+      "approx_pct": 7.961014595389004,
+      "p_raw": 0.6152281797618567,
+      "p_holm": 1.0,
+      "holm_significant_05": false
+    },
+    {
+      "cohort": "north_mayjun2024",
+      "segment": "north",
+      "intensity": "full",
+      "contrast": 0.0601,
+      "contrast_se": 0.1801,
+      "ci95": [
+        -0.2929,
+        0.4131
+      ],
+      "approx_pct": 6.194273550937379,
+      "p_raw": 0.7386033096896745,
+      "p_holm": 1.0,
+      "holm_significant_05": false
+    },
+    {
+      "cohort": "north_oct2025",
+      "segment": "north",
+      "intensity": "full",
+      "contrast": 0.0697,
+      "contrast_se": 0.0494,
+      "ci95": [
+        -0.0272,
+        0.1666
+      ],
+      "approx_pct": 7.218647705788239,
+      "p_raw": 0.15826490906982105,
+      "p_holm": 1.0,
+      "holm_significant_05": false
+    },
+    {
+      "cohort": "north_sep12_2026",
+      "segment": "north",
+      "intensity": "full",
+      "contrast": 0.1059,
+      "contrast_se": 0.0651,
+      "ci95": [
+        -0.0216,
+        0.2334
+      ],
+      "approx_pct": 11.171069987780434,
+      "p_raw": 0.10379485572269984,
+      "p_holm": 1.0,
+      "holm_significant_05": false
+    },
+    {
+      "cohort": "north_sep26_2026",
+      "segment": "north",
+      "intensity": "full",
+      "contrast": 0.1027,
+      "contrast_se": 0.0685,
+      "ci95": [
+        -0.0316,
+        0.237
+      ],
+      "approx_pct": 10.815891153041001,
+      "p_raw": 0.13380358284988125,
+      "p_holm": 1.0,
+      "holm_significant_05": false
+    },
+    {
+      "cohort": "south_jan2026",
+      "segment": "south",
+      "intensity": "full",
+      "contrast": 0.4807,
+      "contrast_se": 0.1044,
+      "ci95": [
+        0.2762,
+        0.6852
+      ],
+      "approx_pct": 61.72060503050587,
+      "p_raw": 4.13644539372921e-06,
+      "p_holm": 6.204668090593815e-05,
+      "holm_significant_05": true
+    },
+    {
+      "cohort": "south_may2026",
+      "segment": "south",
+      "intensity": "full",
+      "contrast": -0.5336,
+      "contrast_se": 0.3688,
+      "ci95": [
+        -1.2565,
+        0.1894
+      ],
+      "approx_pct": -41.351019862515926,
+      "p_raw": 0.14793763297433574,
+      "p_holm": 1.0,
+      "holm_significant_05": false
+    }
+  ],
+  "multiplicity": {
+    "family_size": 16,
+    "method": "Holm step-down across all primary contrasts; valid under arbitrary cross-event dependence.",
+    "holm_significant_05": [
+      "north_jul2026",
+      "north_jun2025_partial",
+      "south_jan2026"
+    ],
+    "prior_warning": "docs/causal-event-registry.md model-run accounting already carries the multiplicity warning for these runs."
+  },
+  "comparability_tiers": {
+    "rule": "Pool only within (geography segment, treatment intensity). Partial closures and single-event geographies are reported standalone. The julaug2025 duplicate file and snsens variants never enter pools.",
+    "tiers": {
+      "clintonhill/full": [
+        "clintonhill_febmar2025"
+      ],
+      "north/full": [
+        "north_apr2026",
+        "north_aug2026",
+        "north_dec2025",
+        "north_febmar2026",
+        "north_jul2026",
+        "north_julaug2025",
+        "north_jun20_2026",
+        "north_jun6_2026",
+        "north_mayjun2024",
+        "north_oct2025",
+        "north_sep12_2026",
+        "north_sep26_2026"
+      ],
+      "north/partial": [
+        "north_jun2025_partial"
+      ],
+      "south/full": [
+        "south_jan2026",
+        "south_may2026"
+      ]
+    }
+  },
+  "pools": {
+    "clintonhill_full": {
+      "events": [
+        "clintonhill_febmar2025"
+      ],
+      "k": 1,
+      "single_event": {
+        "contrast": 0.068,
+        "se": 0.0444,
+        "ci95": [
+          -0.019,
+          0.155
+        ],
+        "approx_pct": 7.036530847877431
+      },
+      "interpretation": "Single event in this comparability tier; no pooling possible."
+    },
+    "north": {
+      "events": [
+        "north_apr2026",
+        "north_aug2026",
+        "north_dec2025",
+        "north_febmar2026",
+        "north_jul2026",
+        "north_julaug2025",
+        "north_jun20_2026",
+        "north_jun6_2026",
+        "north_mayjun2024",
+        "north_oct2025",
+        "north_sep12_2026",
+        "north_sep26_2026"
+      ],
+      "k": 12,
+      "fixed_effect": {
+        "k": 12,
+        "pooled": 0.1130395375702844,
+        "se": 0.020219873092893186,
+        "ci95": [
+          0.07340858630821376,
+          0.15267048883235504
+        ],
+        "approx_pct": 11.967620134995439,
+        "z": 5.590516668970349,
+        "p_two_sided": 2.2639494966084315e-08,
+        "cochran_q": 12.515130431417768,
+        "q_df": 11,
+        "q_p": 0.326192614064734,
+        "i_squared": 0.12106389459707195,
+        "weights": [
+          0.03765489258187836,
+          0.24440508359748314,
+          0.004597709978771643,
+          0.04473434331208156,
+          0.26742582001210463,
+          0.01253491400918759,
+          0.007303438395955698,
+          0.017603009240287754,
+          0.012604610366463253,
+          0.16753399821858486,
+          0.09647057649526682,
+          0.08713160379193471
+        ]
+      },
+      "random_effects_dl": {
+        "k": 12,
+        "pooled": 0.11216696383041896,
+        "se": 0.023162584106750685,
+        "ci95": [
+          0.06676829898118762,
+          0.1575656286796503
+        ],
+        "approx_pct": 11.869962742784622,
+        "z": 4.84259283478341,
+        "p_two_sided": 1.281557266743533e-06,
+        "tau2_dl": 0.0007557375122261202,
+        "prediction_interval_95": [
+          0.041709316998718035,
+          0.18262461066211988
+        ]
+      },
+      "joint_placebo_fixed_effect": {
+        "k": 12,
+        "pooled": 0.06942604838022491,
+        "se": 0.021495396935660663,
+        "ci95": [
+          0.027295070386330014,
+          0.11155702637411981
+        ],
+        "approx_pct": 7.1892790065641865,
+        "z": 3.2298100187695415,
+        "p_two_sided": 0.0012387250078262485,
+        "cochran_q": 3.1887713857152837,
+        "q_df": 11,
+        "q_p": 0.98798843709716,
+        "i_squared": 0.0,
+        "weights": [
+          0.09963151050252393,
+          0.07978506899622186,
+          0.049412632318593205,
+          0.06305846709068615,
+          0.08694325229359606,
+          0.09875946646438434,
+          0.049412632318593205,
+          0.0883922815496385,
+          0.10639472816485408,
+          0.10769817363128253,
+          0.09456634133405578,
+          0.07594544533557034
+        ]
+      },
+      "placebo_ci_excludes_zero": [],
+      "sign_consistency": {
+        "n_positive": 10,
+        "n": 12,
+        "exact_two_sided_p": 0.03857421875
+      },
+      "non_overlapping_subset": {
+        "events": [
+          "north_febmar2026",
+          "north_jul2026",
+          "north_jun6_2026",
+          "north_mayjun2024",
+          "north_oct2025",
+          "north_sep12_2026"
+        ],
+        "fixed_effect": {
+          "k": 6,
+          "pooled": 0.13994583359482063,
+          "se": 0.02596621973417005,
+          "ci95": [
+            0.08905204291584734,
+            0.19083962427379392
+          ],
+          "approx_pct": 15.021149434799197,
+          "z": 5.3895343653223415,
+          "p_two_sided": 7.064047147820014e-08,
+          "cochran_q": 5.184863061708263,
+          "q_df": 5,
+          "q_p": 0.3937385556111511,
+          "i_squared": 0.0356543768867362,
+          "weights": [
+            0.07377371799373282,
+            0.44102574373741793,
+            0.02903003248475839,
+            0.02078691452133607,
+            0.2762889767424487,
+            0.159094614520306
+          ]
+        }
+      },
+      "common_effect_supported": true,
+      "interpretation": "Heterogeneity does not reject a common effect; fixed-effect pool is interpretable as one effect."
+    },
+    "north_partial": {
+      "events": [
+        "north_jun2025_partial"
+      ],
+      "k": 1,
+      "single_event": {
+        "contrast": 0.2012,
+        "se": 0.0616,
+        "ci95": [
+          0.0806,
+          0.3219
+        ],
+        "approx_pct": 22.286932123181735
+      },
+      "interpretation": "Single event in this comparability tier; no pooling possible."
+    },
+    "south": {
+      "events": [
+        "south_jan2026",
+        "south_may2026"
+      ],
+      "k": 2,
+      "fixed_effect": {
+        "k": 2,
+        "pooled": 0.40544977777293745,
+        "se": 0.10045269507295038,
+        "ci95": [
+          0.20856249542995473,
+          0.6023370601159201
+        ],
+        "approx_pct": 49.99770046734231,
+        "z": 4.03622598157763,
+        "p_two_sided": 5.431789923593524e-05,
+        "cochran_q": 7.002824056174819,
+        "q_df": 1,
+        "q_p": 0.00813812306705431,
+        "i_squared": 0.8572004677001361,
+        "weights": [
+          0.9258106849777555,
+          0.0741893150222445
+        ]
+      },
+      "random_effects_dl": {
+        "k": 2,
+        "note": "random-effects not identified for k<3"
+      },
+      "joint_placebo_fixed_effect": {
+        "k": 2,
+        "pooled": 0.06225413913694826,
+        "se": 0.03752916917718796,
+        "ci95": [
+          -0.011303032450340145,
+          0.13581131072423666
+        ],
+        "approx_pct": 6.423277356188795,
+        "z": 1.6588200725421156,
+        "p_two_sided": 0.09715205433126639,
+        "cochran_q": 13.9206859660462,
+        "q_df": 1,
+        "q_p": 0.00019068825379376704,
+        "i_squared": 0.9281644595360394,
+        "weights": [
+          0.33438632366257326,
+          0.6656136763374267
+        ]
+      },
+      "placebo_ci_excludes_zero": [
+        "south_jan2026",
+        "south_may2026"
+      ],
+      "sign_consistency": {
+        "n_positive": 1,
+        "n": 2,
+        "exact_two_sided_p": 1.0
+      },
+      "non_overlapping_subset": {
+        "events": [
+          "south_jan2026",
+          "south_may2026"
+        ],
+        "fixed_effect": {
+          "k": 2,
+          "pooled": 0.40544977777293745,
+          "se": 0.10045269507295038,
+          "ci95": [
+            0.20856249542995473,
+            0.6023370601159201
+          ],
+          "approx_pct": 49.99770046734231,
+          "z": 4.03622598157763,
+          "p_two_sided": 5.431789923593524e-05,
+          "cochran_q": 7.002824056174819,
+          "q_df": 1,
+          "q_p": 0.00813812306705431,
+          "i_squared": 0.8572004677001361,
+          "weights": [
+            0.9258106849777555,
+            0.0741893150222445
+          ]
+        }
+      },
+      "common_effect_supported": false,
+      "interpretation": "Cochran's Q rejects a common effect: these events are NOT comparable as one number. Report the random-effects mean and prediction interval (between-event spread), the non-overlapping subset pool, and the sign distribution; do not quote the fixed-effect pool as 'the' effect."
+    }
+  },
+  "artifact_notes": [
+    {
+      "source_file": "g_weekend_north_apr2026_did.json",
+      "issue": "design prose describes a different cohort (stale copy from the julaug2025 run); numeric fields (window, closure_days, estimates) are per-file correct",
+      "design_cohort_line": "Jul 26, Aug 2, Aug 9, Aug 16 2025 weekends - the 4 detected weekends in",
+      "actual_window": [
+        "2026-03-29",
+        "2026-05-24"
+      ]
+    },
+    {
+      "source_file": "g_weekend_north_aug2026_did.json",
+      "issue": "design prose describes a different cohort (stale copy from the julaug2025 run); numeric fields (window, closure_days, estimates) are per-file correct",
+      "design_cohort_line": "Jul 26, Aug 2, Aug 9, Aug 16 2025 weekends - the 4 detected weekends in",
+      "actual_window": [
+        "2026-07-13",
+        "2026-09-07"
+      ]
+    },
+    {
+      "source_file": "g_weekend_north_febmar2026_did.json",
+      "issue": "design prose describes a different cohort (stale copy from the julaug2025 run); numeric fields (window, closure_days, estimates) are per-file correct",
+      "design_cohort_line": "Jul 26, Aug 2, Aug 9, Aug 16 2025 weekends - the 4 detected weekends in",
+      "actual_window": [
+        "2026-02-02",
+        "2026-04-12"
+      ]
+    },
+    {
+      "source_file": "g_weekend_north_febmar2026_snsens_did.json",
+      "issue": "design prose describes a different cohort (stale copy from the julaug2025 run); numeric fields (window, closure_days, estimates) are per-file correct",
+      "design_cohort_line": "Jul 26, Aug 2, Aug 9, Aug 16 2025 weekends - the 4 detected weekends in",
+      "actual_window": [
+        "2026-02-02",
+        "2026-04-12"
+      ]
+    },
+    {
+      "source_file": "g_weekend_north_jul2026_did.json",
+      "issue": "design prose describes a different cohort (stale copy from the julaug2025 run); numeric fields (window, closure_days, estimates) are per-file correct",
+      "design_cohort_line": "Jul 26, Aug 2, Aug 9, Aug 16 2025 weekends - the 4 detected weekends in",
+      "actual_window": [
+        "2026-06-22",
+        "2026-08-01"
+      ]
+    },
+    {
+      "source_file": "g_weekend_north_jun20_2026_did.json",
+      "issue": "design prose describes a different cohort (stale copy from the julaug2025 run); numeric fields (window, closure_days, estimates) are per-file correct",
+      "design_cohort_line": "Jul 26, Aug 2, Aug 9, Aug 16 2025 weekends - the 4 detected weekends in",
+      "actual_window": [
+        "2026-06-08",
+        "2026-07-06"
+      ]
+    },
+    {
+      "source_file": "g_weekend_north_jun6_2026_did.json",
+      "issue": "design prose describes a different cohort (stale copy from the julaug2025 run); numeric fields (window, closure_days, estimates) are per-file correct",
+      "design_cohort_line": "Jul 26, Aug 2, Aug 9, Aug 16 2025 weekends - the 4 detected weekends in",
+      "actual_window": [
+        "2026-05-04",
+        "2026-06-18"
+      ]
+    },
+    {
+      "source_file": "g_weekend_north_mayjun2024_did.json",
+      "issue": "design prose describes a different cohort (stale copy from the julaug2025 run); numeric fields (window, closure_days, estimates) are per-file correct",
+      "design_cohort_line": "Jul 26, Aug 2, Aug 9, Aug 16 2025 weekends - the 4 detected weekends in",
+      "actual_window": [
+        "2024-04-01",
+        "2024-06-27"
+      ]
+    },
+    {
+      "source_file": "g_weekend_north_sep12_2026_did.json",
+      "issue": "design prose describes a different cohort (stale copy from the julaug2025 run); numeric fields (window, closure_days, estimates) are per-file correct",
+      "design_cohort_line": "Jul 26, Aug 2, Aug 9, Aug 16 2025 weekends - the 4 detected weekends in",
+      "actual_window": [
+        "2026-08-24",
+        "2026-09-24"
+      ]
+    },
+    {
+      "source_file": "g_weekend_north_sep26_2026_did.json",
+      "issue": "design prose describes a different cohort (stale copy from the julaug2025 run); numeric fields (window, closure_days, estimates) are per-file correct",
+      "design_cohort_line": "Jul 26, Aug 2, Aug 9, Aug 16 2025 weekends - the 4 detected weekends in",
+      "actual_window": [
+        "2026-09-14",
+        "2026-10-31"
+      ]
+    },
+    {
+      "source_file": "g_weekend_south_may2026_did.json",
+      "issue": "design prose describes a different cohort (stale copy from the julaug2025 run); numeric fields (window, closure_days, estimates) are per-file correct",
+      "design_cohort_line": "Jul 26, Aug 2, Aug 9, Aug 16 2025 weekends - the 4 detected weekends in",
+      "actual_window": [
+        "2026-04-25",
+        "2026-06-04"
+      ]
+    }
+  ],
+  "dependence_caveat": "Per-run SEs are station-clustered, but runs with overlapping calendar windows share station-level effects and no cross-run covariance is saved. Each pool therefore reports a maximal non-overlapping-window subset as the dependence robustness check; Holm adjustment is dependence-robust.",
+  "input_hashes": {
+    "clintonhill_febmar2025": "24b98539449723df8f16e4b8e875562b5d2f97371d01f1931fe79f1496e26023",
+    "north_apr2026": "d63db61c96fa2abfe85a9ca3e5d90052e3c37f58d3cf49fcaac5d2e8da36b88d",
+    "north_aug2026": "c2bffacc43d7b447e12e45feaf392bb10f31268fa11111a0ce234dae6837b5fb",
+    "north_dec2025": "a8b21cd923755b5507418345e9b624c0de87e2bae713f558aa73d34170efc8d7",
+    "north_febmar2026": "75805fe5eecb2816f0e955a9ad14c439b8477f1bf49908eba64db310dccd7408",
+    "north_jul2026": "154cb6ad941d2b830607e3d6be4f0bfb3227de4060ef3a8bd219d3712bdfc882",
+    "north_julaug2025": "1fb2d6675d36cc58dac593c39e3701262f33d8bcd189bc3aa33537770c83e3f9",
+    "north_jun2025_partial": "2fbba357f7d36a3c4ca715c79cdd1a6ce57c43e96c7d9ee8991d0eb331ea6c26",
+    "north_jun20_2026": "1eb96de845b264acf9d3072732234d4d3679e923d28bc34fc800f4fcf7b219c2",
+    "north_jun6_2026": "20db36b9b91e82d89387c7546021593921eaf43c6ff319e52543e91bb4c2d91a",
+    "north_mayjun2024": "8f9b9151ab143acba68394d77a6ef3a38f80dbfb25873fe449af583fde7232b3",
+    "north_oct2025": "363b005f8a1974eaa0788b8a12066be4899f77c1ef4513226cc97abc3cbccfee",
+    "north_sep12_2026": "1ba53dccdc97aeb1ecca5c006b4d57cb3f781c7979e8fdbc6808412570588652",
+    "north_sep26_2026": "b0e87aae038c281eb9a017c00c42cb44da011e9a7eb7704717775187683f449e",
+    "south_jan2026": "926de4995275e75d81bcbba448beb71978295aa507ca10f97a24e4fc489b08c8",
+    "south_may2026": "975b4cc615be8a41241ee5f9ac320e96f4183462926ec377c48385416198abe7"
+  }
+}
