@@ -173,3 +173,24 @@ def test_forest_plot_content_and_determinism():
     with open(fp.OUT) as fh:
         b2 = fh.read()
     assert b1 == b2 == svg or b1 == b2  # file matches a fresh render
+
+
+def test_plain_chart_content_and_determinism():
+    """User-facing plain chart: percents, no stars/p-values/log units."""
+    from nyc_atlas import closure_plain_chart as pc
+    with open(pc.SYNTH) as fh:
+        synth = json.load(fh)
+    svg = pc.render(synth)
+    # every event appears under its plain label
+    assert len(synth["event_table"]) == 16
+    for label in pc.PLAIN.values():
+        assert label in svg
+    # plain-language framing, no technical markers
+    assert "Associations, not proof" in svg
+    assert "Average, 12 events" in svg
+    for banned in ("p &lt;", "Holm", "log1p", "pooled", "*"):
+        assert banned not in svg
+    # no raw log coefficients leak: percent signs present, e.g. +12%
+    assert "+12%" in svg and "+62%" in svg and "-41%" in svg
+    # regeneration is deterministic
+    assert pc.render(synth) == svg

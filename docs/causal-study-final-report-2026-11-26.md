@@ -198,9 +198,15 @@ made from this run.
   winter, fleet shrinkage e.g. Feb -23% total fleet YoY). Price effects
   are NOT isolated anywhere in this program - system-wide changes have
   no untreated group.
-- A51 F/M swap (Dec 2025) and A50 Feb 2026 blizzard (e.g. 2026-02-06:
-  45,024 rides vs 67,457 weekday baseline, ratio 0.667): descriptive
-  only, limits recorded in the result JSONs.
+- A51 F/M swap (Dec 2025) and A50 Feb 2026 blizzard: descriptive
+  only, limits recorded in the result JSONs. The saved A50 series
+  covers nine SN-flag days 2026-02-01..03-15; two distinct episodes
+  appear in it and are cited separately in the user-facing File:
+  2026-02-06 (45,024 rides vs 67,457 weekday baseline, ratio 0.667,
+  outside the official storm window) and the official storm window
+  itself (2026-02-22 Sun: 19,029 rides, ratio 0.356; 2026-02-23 Mon:
+  zero rides recorded systemwide, consistent with the travel ban
+  9pm Feb 22 - noon Feb 23, not independently verified).
 
 ## 6. Rejections and failures (kept visible)
 
