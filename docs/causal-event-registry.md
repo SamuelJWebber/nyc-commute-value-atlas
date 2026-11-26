@@ -271,7 +271,7 @@ positive actual evidence; Kaggle dock-availability covers only through
 - A5 2026-06-19 to 06-22, Court Sq to Bedford-Nostrand Avs. Status: EXECUTED (run 14, results/g_weekend_north_jun20_2026_did.json).
   planned. Feasible: 202606 panel + Kaggle.
   Detection: EXPOSURE PROXY (ridership-inferred, official service evidence still pending except where a verified official page is named) (2026-06-20, all 6 north stations dark; MTA Weekender Jun 19-22 official).
-- A6 2026-07-10 to 07-13, Court Sq to Bedford-Nostrand Avs. Status: EXECUTED (run 15, results/g_weekend_north_jul2026_did.json).
+- A6 2026-07-10 to 07-13, Court Sq to Bedford-Nostrand Avs. Status: EXECUTED (run 15, results/g_weekend_north_jul2026_did.json). Exposure OFFICIAL-CORROBORATED (N2, 2026-11-26).
   planned. Feasible: 202607 panel (done) + Kaggle.
   Detection: EXPOSURE PROXY (ridership-inferred, official service evidence still pending except where a verified official page is named) (2026-07-11, all 6 north stations dark).
 - A7 2026-09-11 to 09-14, Court Sq to Bedford-Nostrand Avs (per snapshot). EXECUTED (run 17, results/g_weekend_north_sep12_2026_did.json).
@@ -358,14 +358,14 @@ exist, compute only).
 2026 (8 weekends NOT in the MTA planned list we had enumerated - the
 Jan-Mar closures were never in our registry, and Aug 8/22 fall in the
 Wayback snapshot gap):
-- A32 2026-01-03 (south, 3). EXECUTED (run 9, results/g_weekend_south_jan2026_did.json).
-- A33 2026-01-10 (south, 3). EXECUTED (run 9, results/g_weekend_south_jan2026_did.json).
-- A34 2026-01-17 (south, 3). EXECUTED (run 9, results/g_weekend_south_jan2026_did.json).
-- A35 2026-02-28 (north, 6). EXECUTED (run 10, results/g_weekend_north_febmar2026_did.json).
-- A36 2026-03-07 (north, 6). EXECUTED (run 10, results/g_weekend_north_febmar2026_did.json).
-- A37 2026-03-14 (north, 6). EXECUTED (run 10, results/g_weekend_north_febmar2026_did.json).
-- A38 2026-03-21 (north, 6). EXECUTED (run 10, results/g_weekend_north_febmar2026_did.json).
-- A39 2026-03-28 (north, 6). (A35-A39 = the five consecutive March EXECUTED (run 10, results/g_weekend_north_febmar2026_did.json).
+- A32 2026-01-03 (south, 3). EXECUTED (run 9, results/g_weekend_south_jan2026_did.json). Exposure OFFICIAL-CORROBORATED (N2).
+- A33 2026-01-10 (south, 3). EXECUTED (run 9, results/g_weekend_south_jan2026_did.json). Exposure OFFICIAL-CORROBORATED (N2).
+- A34 2026-01-17 (south, 3). EXECUTED (run 9, results/g_weekend_south_jan2026_did.json). Exposure OFFICIAL-CORROBORATED (N2).
+- A35 2026-02-28 (north, 6). EXECUTED (run 10, results/g_weekend_north_febmar2026_did.json). Exposure OFFICIAL-CORROBORATED (N2).
+- A36 2026-03-07 (north, 6). EXECUTED (run 10, results/g_weekend_north_febmar2026_did.json). Exposure OFFICIAL-CORROBORATED (N2).
+- A37 2026-03-14 (north, 6). EXECUTED (run 10, results/g_weekend_north_febmar2026_did.json). Exposure OFFICIAL-CORROBORATED (N2).
+- A38 2026-03-21 (north, 6). EXECUTED (run 10, results/g_weekend_north_febmar2026_did.json). Exposure OFFICIAL-CORROBORATED (N2).
+- A39 2026-03-28 (north, 6). EXECUTED (run 10, results/g_weekend_north_febmar2026_did.json). (A35-A39 = the five consecutive Feb/Mar weekends.) Exposure OFFICIAL-CORROBORATED (N2).
   weekends NYCuriosity reported.)
 - A40 2026-08-08 (north, 6). EXECUTED (run 16, results/g_weekend_north_aug2026_did.json).
 - A41 2026-08-22 (north, 6). EXECUTED (run 16, results/g_weekend_north_aug2026_did.json).
@@ -375,6 +375,43 @@ exposures; south-segment closures (Classon/Clinton-Washington/Fulton) are
 a different treated geography. Choose per design, do not pool blindly.
 
 ### Model-run accounting (2026-11-25)
+
+### Proxy-exposure corroboration (2026-11-26, handoff N2 - headline exposures DONE)
+
+Official contemporaneous MTA Weekender notices corroborate the three
+headline exposures weekend-by-weekend (fetched 2026-11-26):
+
+- A32/A33/A34 (run 9, south_jan2026; detector days 2026-01-03/04,
+  01-10/11, 01-17/18): G "trains aren't running between Bedford-Nostrand
+  Avs and Church Av" (signal modernization) in
+  mta.info/article/mta-weekender-january-2-5-2026,
+  mta-weekender-january-9-12-2026, and
+  mta-weekender-martin-luther-king-jr-day-weekend-2026. All 3 detector
+  weekends match official notices on the south segment.
+- A35-A39 (run 10, north_febmar2026; detector days 2026-02-28/03-01,
+  03-07/08, 03-14/15, 03-21/22, 03-28/29): G "trains aren't running
+  between Court Sq and Bedford-Nostrand Avs" in
+  mta-weekender-february-27-march-2-2026, mta-weekender-march-6-9-2026,
+  mta-weekender-march-13-16-2026, mta-weekender-march-20-23-2026,
+  mta-weekender-march-27-30-2026. All 5 detector weekends match, exact
+  north segment; reasons given: signal modernization (Mar 27-30 says
+  track maintenance).
+- A6 (run 15, north_jul2026; detector days 2026-07-11/12):
+  mta-weekender-july-10-13-2026 lists G Court Sq to Bedford-Nostrand
+  Avs, 9:45pm Fri-5am Mon, signal modernization, T403 shuttle buses.
+  ABC7 2026-05-31 reported the MTA rescheduled this work from the
+  June 12 weekend to the July 10 weekend (per Assemblymember
+  Gallagher), consistent with the enumeration snapshot 20260710061108.
+
+Grade change: A6, A32-A39 exposures are now OFFICIAL-CORROBORATED
+(contemporaneous official notices per detector weekend). This upgrades
+the EXPOSURE only. The estimates remain associations: the contrast was
+chosen after model review and cross-event dependence is not fully
+modeled; no causal claim is added by corroboration.
+
+Scope decision (per Main 2026-11-26): all remaining CANDIDATE-PROXY
+exposures (A2, A3, A5, A7, A9, A20-A31, A40, A41) keep the proxy label
+PERMANENTLY in every final table rather than expanding source passes.
 
 ### Cross-event synthesis (2026-11-26, handoff N3 - COMPLETE)
 

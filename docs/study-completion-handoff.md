@@ -27,12 +27,14 @@ N1. A18/A19 execution (blocked, watch armed). When 202611 tripdata
     update registry ledger and this file. Design is pre-registered in
     the registry; do not retune after seeing results.
 
-N2. Proxy-grade corroboration (registry M1b). 28 executed candidates
-    are CANDIDATE-PROXY (A2, A3, A5-A7, A9, A20-A41): exposures inferred
-    from MTA ridership, not official service evidence. A finished study
-    either confirms segment/window from official MTA sources
-    (press/Weekender pages; A1 already done, A2/A7/A9 press-supported)
-    or carries the proxy label permanently in every final table.
+N2. Proxy-grade corroboration (registry M1b) - DONE 2026-11-26 for the
+    headline exposures; the rest carry the proxy label permanently by
+    decision (Main 2026-11-26). A6 and A32-A39 are now
+    OFFICIAL-CORROBORATED with contemporaneous MTA Weekender notices
+    per detector weekend (registry "Proxy-exposure corroboration"
+    section, URLs recorded). A1 already done; A2/A7/A9 press-supported.
+    Remaining CANDIDATE-PROXY exposures (A2, A3, A5, A7, A9, A20-A31,
+    A40, A41) keep the proxy label permanently in every final table.
 
 N3. Cross-event synthesis - DONE 2026-11-26 (was the largest
     substantive gap). src/nyc_atlas/closure_synthesis.py ->
