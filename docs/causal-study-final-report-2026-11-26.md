@@ -55,11 +55,20 @@ February 2026 blizzard.
   fare-cap change, never to be reported as a completed study).
 
 Exposure grades after N2 (2026-11-26):
-- OFFICIAL-CORROBORATED: A1, A6, A32-A39 (contemporaneous MTA Weekender
-  notices per detector weekend) plus A2/A7/A9 press-supported.
-- CANDIDATE-PROXY (permanent, by scope decision): all other detected
-  closure weekends (A3, A5, A20-A31, A40, A41) - exposures inferred
-  from MTA ridership patterns only.
+- OFFICIAL-CORROBORATED (contemporaneous MTA notices checked per
+  detector weekend): A1 (MTA Weekender content verified earlier) and
+  A6, A32-A39 (N2, 2026-11-26).
+- MEDIA-SUPPORTED, NOT official-confirmed: A2, A7, A9 (press
+  announcements only; official segment/window confirmation not done).
+  They keep the proxy label.
+- RIDERSHIP-ONLY PROXY (permanent, by scope decision): A3, A5,
+  A20-A31, A40, A41 - exposures inferred from MTA ridership patterns
+  only.
+- Ledger consistency: the registry's CANDIDATE-PROXY set is A2, A3,
+  A5, A7, A9, A20-A31, A40, A41 (A6, A32-A39 moved to
+  official-corroborated; A1 was already official). Everything outside
+  the official-corroborated set carries the proxy label in every final
+  table.
 - Grades describe the EXPOSURE, never the estimate's causality.
 
 ## 4. Designs
@@ -108,14 +117,18 @@ full-closure events 2024-2026:
   calendar-window overlap only; it does not cluster station-level or
   serial dependence.
 - Sign consistency: 10 of 12 positive, exact two-sided p=0.039.
-- JOINT PLACEBO (pretrend) FINDING: the pooled ordinary-weekend
-  coefficient is +0.069 (se 0.022, CI excludes zero; Q p=0.99). Treated
-  north-segment stations have a modest GENERAL weekend elevation. The
-  design-corrected contrast subtracts exactly this; the raw
-  closure-vs-weekday reads overstate the closure increment (e.g.
-  febmar2026 raw +0.244 vs corrected +0.235; jul2026 raw +0.298 vs
-  corrected +0.188). No single event's placebo CI excluded zero; the pooled one
-  does - the correction matters at the pooled level.
+- ORDINARY-WEEKEND BASELINE ADJUSTMENT (not a pretrend test): the
+  pooled ordinary-weekend coefficient is +0.069 (se 0.022, CI excludes
+  zero; Q p=0.99). In the observed comparison windows, treated
+  north-segment stations show higher ordinary-weekend rides relative to
+  their weekdays than the controls do. The design-corrected contrast
+  subtracts exactly this, so raw closure-vs-weekday reads run higher
+  (febmar2026 raw +0.244 vs corrected +0.235; jul2026 raw +0.298 vs
+  corrected +0.188). This coefficient is a baseline adjustment, not a
+  parallel-trends check: no event-study leads or pre-period test was
+  run on these closure runs, so no parallel-trends claim is made. No
+  single event's ordinary-weekend CI excluded zero; the pooled one
+  does.
 - Multiplicity: Holm across all 16 primary contrasts. Survivors at
   0.05: south_jan2026, north_jul2026, north_jun2025_partial.
 
@@ -137,9 +150,11 @@ Standalone (never pooled):
   +0.201 (se 0.062).
 
 Reading of 5.1 as a whole: a consistent positive closure-weekend
-ASSOCIATION at north-segment stations (~+11-12% rides) that survives
-placebo correction, heterogeneity checks, a window-overlap subset, and
-the sign distribution. Because exposures are proxy or (now)
+ASSOCIATION at north-segment stations (~+11-12% rides) that persists
+after the ordinary-weekend baseline adjustment, and is stable across
+the heterogeneity check, a window-overlap subset, and the sign
+distribution. Parallel trends are untested here (no leads/pre-period
+test), which is a further reason this is not a causal claim. Because exposures are proxy or (now)
 official-corroborated but the contrast is post-hoc and cross-event
 dependence is only partly modeled, this is an association, not an
 established causal effect of the closures.
@@ -148,7 +163,9 @@ established causal effect of the closures.
 
 Closure coefficient -1.029 log1p (se 0.030, CI [-1.087, -0.971],
 ~-64% rides) at the 2 terminal bike stations during the corroborated
-closure window; pretrend placebo +0.013 (se 0.070, clean); 400-draw
+closure window; fake-closure pretrend placebo +0.013 (se 0.070: no
+significant pre-difference detected, which is not proof of parallel
+trends); 400-draw
 pseudo-treatment randomization p=0.0025 (interpretation on file:
 empirical placebo rank, exchangeability not guaranteed); reopening
 coefficient -0.094 (se 0.053). Labels: exploratory,
@@ -234,15 +251,18 @@ made from this run.
 ## 9. Bottom line
 
 - Strongest study finding, with its design limits: the PATH Hoboken
-  closure association (-64% at the 2 terminal bike stations, clean
-  pretrends, randomization check p=0.0025). Its limits are explicit:
+  closure association (-64% at the 2 terminal bike stations; no
+  significant pre-difference detected in the fake-closure placebo,
+  which is not proof of parallel trends; randomization check
+  p=0.0025). Its limits are explicit:
   2 treated stations, few-treated-cluster inference, exploratory label;
   it is the study's best-identified association, not an unqualified
   established causal effect.
 - Consistent association, honestly bounded: north-segment G weekend
   closures coincide with ~+11-12% higher weekend rides at nearby
-  stations after removing a general weekend elevation those stations
-  always had; stable across 12 events; not a proven causal effect.
+  stations after adjusting for the higher ordinary-weekend level those
+  stations had in the observed comparison windows; stable across 12
+  events; parallel trends untested; not a proven causal effect.
 - Not established: anything segment-level for the south G segment
   (two events disagree); any price or fare effect (no untreated
   group); anything from A48 (failed diagnostic); the summer 2024

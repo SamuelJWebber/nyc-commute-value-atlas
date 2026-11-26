@@ -20,10 +20,11 @@ What this does:
      windows share station effects; no cross-run covariance is saved,
      so the primary pool assumes cross-event independence and the
      non-overlapping subset is the check).
-  4. Joint placebo (pretrend) assessment: the same pooling machinery
-     applied to b_other_weekend, the ordinary-weekend coefficient,
-     which is each run's in-window placebo for "treated stations
-     differ on weekends generally".
+  4. Ordinary-weekend baseline check (key joint_placebo_fixed_effect):
+     the same pooling machinery applied to b_other_weekend, each run's
+     ordinary-weekend coefficient. This is a baseline adjustment
+     diagnostic, NOT a pretrend or parallel-trends test (no leads or
+     pre-period test exists in these runs).
   5. Multiplicity: Holm-adjusted p-values across the full family of
      17 primary contrasts (valid under arbitrary cross-event
      dependence), plus an exact two-sided sign test per pool.

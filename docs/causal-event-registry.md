@@ -434,12 +434,13 @@ pooling: geography (north/south/clintonhill) x intensity (full/partial).
   serial dependence. All pooled reads are ASSOCIATIONS with
   proxy-treatment exposures and a post-hoc contrast, not established
   closure causal effects.
-- JOINT PLACEBO (pretrend) finding: pooled ordinary-weekend coefficient
-  north +0.069 (se 0.022, CI excludes zero) - treated stations carry a
-  modest GENERAL weekend elevation; the design-corrected contrast
-  subtracts exactly this. The raw closure-vs-weekday read would
-  overstate the closure increment. No single event's placebo CI
-  excluded zero; the pooled one does.
+- ORDINARY-WEEKEND BASELINE ADJUSTMENT (not a pretrend test): pooled
+  ordinary-weekend coefficient north +0.069 (se 0.022, CI excludes
+  zero) - in the observed comparison windows treated stations show a
+  higher ordinary-weekend level; the design-corrected contrast
+  subtracts it. No leads/pre-period test was run, so no
+  parallel-trends claim. No single event's CI excluded zero; the
+  pooled one does.
 - south (k=2): comparability FAILS (Q p=0.008, I2=0.86): south_jan2026
   +0.481 vs south_may2026 -0.534. NOT pooled; reported as two distinct
   events. Both south placebos individually nonzero (opposite signs).
@@ -460,7 +461,7 @@ pooling: geography (north/south/clintonhill) x intensity (full/partial).
 What the collection shows: a consistent positive closure-weekend
 ASSOCIATION at north-segment stations (~+11 to +12% rides, stable
 across 12 events and the window-overlap subset), AFTER removing a
-general weekend elevation at the same stations. What it does NOT
+higher ordinary-weekend level observed at the same stations (a baseline adjustment, not a pretrend test). What it does NOT
 establish: a causal closure effect (proxy exposures, post-hoc
 contrast, cross-event dependence not fully modeled); anything about
 the south segment as a class (two events disagree in sign); anything
