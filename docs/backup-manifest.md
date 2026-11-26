@@ -143,11 +143,12 @@ always: clone bundle, checkout branch, verify HEAD matches this manifest.
   hashes matched, concatenation hash matched, fresh clone from the
   re-downloaded bytes showed HEAD ecb3f31, `git fsck --strict` clean.
 
-### Usable code archive 2026-11-25 v2 - HEAD 5a429d3 (single-download ZIPs)
-- `citibike-causal-code-20261125.zip` (2,649,558 bytes, 156 entries: README.md,
-  src/, tests/, docs/, tools/, results/ except station_day panels),
-  Drive id `1goiVvoTQtpEJPg0wQqUmmnjVfqcdXAPn`, sha256
-  c842e51b8b282eb2c324fe1da08e072efaed9f1b205528067f685fd135efed6a.
+### Usable code archive 2026-11-25 v2 (single-download ZIPs)
+- `citibike-causal-code-20261125-v2.zip` (168 entries: README.md, LICENSE,
+  pyproject.toml, uv.lock, src/, tests/, docs/, tools/, results/ except
+  station_day panels, data/ small bundled inputs), Drive id
+  `1F2Iszw8elaL6v2wGjYrEJ-j1E9qHsL5E`. Its sha256 is recorded in the backup
+  report, not embedded here (a package cannot contain its own hash).
 - Station-day panel outputs ship as two standalone ZIPs (no reassembly):
   `citibike-causal-outputs-stationday-20261125-parta.zip` (14,501,244 bytes, 18 files),
   Drive id `1UnFXrTuxqZtnFFXKReJ8zg4H_id_Xc7C`; `...-partb.zip`
@@ -155,4 +156,5 @@ always: clone bundle, checkout branch, verify HEAD matches this manifest.
 - Contents: working tree minus raw multi-GB tripdata inputs (data/kaggle and
   downloaded zips excluded). docs/coverage-manifest.md carries the exact month
   sets and gaps. Transport validation 2026-11-25: all three re-downloaded from
-  Drive, sha256 matched, zip integrity test clean.
+  Drive, sha256 matched, zip integrity test clean; 76/76 tests pass from the
+  extracted code ZIP.
