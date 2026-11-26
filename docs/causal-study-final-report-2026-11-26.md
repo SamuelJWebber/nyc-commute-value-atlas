@@ -144,7 +144,7 @@ official-corroborated but the contrast is post-hoc and cross-event
 dependence is only partly modeled, this is an association, not an
 established causal effect of the closures.
 
-### 5.2 PATH Hoboken Terminal closure (A49) - the cleanest design
+### 5.2 PATH Hoboken Terminal closure (A49) - the study's best-identified design
 
 Closure coefficient -1.029 log1p (se 0.030, CI [-1.087, -0.971],
 ~-64% rides) at the 2 terminal bike stations during the corroborated
@@ -233,8 +233,12 @@ made from this run.
 
 ## 9. Bottom line
 
-- Established with diagnostics: the PATH Hoboken closure association
-  (-64% at terminal stations, clean pretrends, randomization check).
+- Strongest study finding, with its design limits: the PATH Hoboken
+  closure association (-64% at the 2 terminal bike stations, clean
+  pretrends, randomization check p=0.0025). Its limits are explicit:
+  2 treated stations, few-treated-cluster inference, exploratory label;
+  it is the study's best-identified association, not an unqualified
+  established causal effect.
 - Consistent association, honestly bounded: north-segment G weekend
   closures coincide with ~+11-12% higher weekend rides at nearby
   stations after removing a general weekend elevation those stations
