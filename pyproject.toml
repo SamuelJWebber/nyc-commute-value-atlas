@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nyc-commute-value-atlas"
-version = "0.1.0"
+version = "0.2.0"
 description = "Interactive NYC neighborhood commute, street quality, bike access, and rent fair-value atlas built from public datasets."
 readme = "README.md"
 requires-python = ">=3.12"

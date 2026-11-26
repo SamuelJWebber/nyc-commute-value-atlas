@@ -1,8 +1,8 @@
 {
-  "schema_version": "0.1.0",
-  "provenance": "fixture-proven-v0.1-benchmark-snapshot",
-  "provenance_badge": "Fixture-proven v0.1 benchmark snapshot",
-  "snapshot_date": "2026-11-22",
+  "schema_version": "0.2.0",
+  "provenance": "fixture-proven-v0.2-benchmark-snapshot",
+  "provenance_badge": "Fixture-proven v0.2 benchmark snapshot",
+  "snapshot_date": "2026-11-23",
   "description": "Curated 24-neighborhood NYC cross-sectional benchmark snapshot spanning Manhattan, Brooklyn, Queens, and the Bronx. Values are illustrative benchmark fixtures calibrated to public MTA Open Data, NYC Open Data 311, Citi Bike GBFS, and public 1BR asking-rent schemas. Use src/nyc_atlas/fetch.py to pull dated live snapshots from public endpoints.",
   "sources": [
     {
@@ -51,7 +51,17 @@
       "id": "chelsea",
       "name": "Chelsea",
       "borough": "Manhattan",
-      "subway_lines": ["A", "C", "E", "1", "2", "3", "F", "M", "L"],
+      "subway_lines": [
+        "A",
+        "C",
+        "E",
+        "1",
+        "2",
+        "3",
+        "F",
+        "M",
+        "L"
+      ],
       "midtown_commute_min": 12,
       "mta_wait_assessment_pct": 82.8,
       "mta_incidents_per_10k": 4.9,
@@ -62,13 +72,37 @@
       "citibike_dock_avail_pct": 92.4,
       "citibike_stations_per_sqkm": 38.5,
       "median_asking_rent_usd": 4850,
-      "notes": "Dense multi-line subway hub and top-tier bike density paired with Manhattan core construction and rent premium."
+      "notes": "Dense multi-line subway hub and top-tier bike density paired with Manhattan core construction and rent premium.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 12,
+          "transfers": 1
+        },
+        "hudson_yards_penn": {
+          "minutes": 8,
+          "transfers": 0
+        },
+        "fidi_fulton": {
+          "minutes": 14,
+          "transfers": 0
+        },
+        "downtown_brooklyn": {
+          "minutes": 22,
+          "transfers": 0
+        }
+      }
     },
     {
       "id": "upper-west-side",
       "name": "Upper West Side",
       "borough": "Manhattan",
-      "subway_lines": ["1", "2", "3", "B", "C"],
+      "subway_lines": [
+        "1",
+        "2",
+        "3",
+        "B",
+        "C"
+      ],
       "midtown_commute_min": 18,
       "mta_wait_assessment_pct": 83.6,
       "mta_incidents_per_10k": 4.4,
@@ -79,13 +113,36 @@
       "citibike_dock_avail_pct": 91.2,
       "citibike_stations_per_sqkm": 27.4,
       "median_asking_rent_usd": 4450,
-      "notes": "Strong Broadway/CPW transit reliability and calm residential side streets at a high asking-rent baseline."
+      "notes": "Strong Broadway/CPW transit reliability and calm residential side streets at a high asking-rent baseline.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 18,
+          "transfers": 1
+        },
+        "hudson_yards_penn": {
+          "minutes": 14,
+          "transfers": 0
+        },
+        "fidi_fulton": {
+          "minutes": 23,
+          "transfers": 0
+        },
+        "downtown_brooklyn": {
+          "minutes": 31,
+          "transfers": 0
+        }
+      }
     },
     {
       "id": "upper-east-side",
       "name": "Upper East Side",
       "borough": "Manhattan",
-      "subway_lines": ["4", "5", "6", "Q"],
+      "subway_lines": [
+        "4",
+        "5",
+        "6",
+        "Q"
+      ],
       "midtown_commute_min": 17,
       "mta_wait_assessment_pct": 85.8,
       "mta_incidents_per_10k": 3.5,
@@ -96,13 +153,38 @@
       "citibike_dock_avail_pct": 91.4,
       "citibike_stations_per_sqkm": 29.2,
       "median_asking_rent_usd": 4150,
-      "notes": "Second Avenue Q relief and high Lexington Avenue frequency give top-quartile transit and quiet residential blocks."
+      "notes": "Second Avenue Q relief and high Lexington Avenue frequency give top-quartile transit and quiet residential blocks.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 17,
+          "transfers": 0
+        },
+        "hudson_yards_penn": {
+          "minutes": 22,
+          "transfers": 1
+        },
+        "fidi_fulton": {
+          "minutes": 22,
+          "transfers": 0
+        },
+        "downtown_brooklyn": {
+          "minutes": 30,
+          "transfers": 0
+        }
+      }
     },
     {
       "id": "east-village",
       "name": "East Village",
       "borough": "Manhattan",
-      "subway_lines": ["L", "6", "N", "R", "W", "F"],
+      "subway_lines": [
+        "L",
+        "6",
+        "N",
+        "R",
+        "W",
+        "F"
+      ],
       "midtown_commute_min": 16,
       "mta_wait_assessment_pct": 83.1,
       "mta_incidents_per_10k": 4.6,
@@ -113,13 +195,38 @@
       "citibike_dock_avail_pct": 93.1,
       "citibike_stations_per_sqkm": 41.2,
       "median_asking_rent_usd": 4350,
-      "notes": "Highest Citi Bike station density in cohort; heavy nightlife noise complaints pull down street quietness."
+      "notes": "Highest Citi Bike station density in cohort; heavy nightlife noise complaints pull down street quietness.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 16,
+          "transfers": 0
+        },
+        "hudson_yards_penn": {
+          "minutes": 17,
+          "transfers": 1
+        },
+        "fidi_fulton": {
+          "minutes": 15,
+          "transfers": 1
+        },
+        "downtown_brooklyn": {
+          "minutes": 20,
+          "transfers": 0
+        }
+      }
     },
     {
       "id": "central-harlem",
       "name": "Central Harlem",
       "borough": "Manhattan",
-      "subway_lines": ["2", "3", "A", "B", "C", "D"],
+      "subway_lines": [
+        "2",
+        "3",
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
       "midtown_commute_min": 24,
       "mta_wait_assessment_pct": 79.4,
       "mta_incidents_per_10k": 6.1,
@@ -130,13 +237,35 @@
       "citibike_dock_avail_pct": 84.5,
       "citibike_stations_per_sqkm": 19.6,
       "median_asking_rent_usd": 2850,
-      "notes": "Multiple express trunks into Midtown with solid bike coverage, offset by elevated winter heat/hot-water filings."
+      "notes": "Multiple express trunks into Midtown with solid bike coverage, offset by elevated winter heat/hot-water filings.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 24,
+          "transfers": 1
+        },
+        "hudson_yards_penn": {
+          "minutes": 19,
+          "transfers": 0
+        },
+        "fidi_fulton": {
+          "minutes": 28,
+          "transfers": 0
+        },
+        "downtown_brooklyn": {
+          "minutes": 36,
+          "transfers": 0
+        }
+      }
     },
     {
       "id": "washington-heights",
       "name": "Washington Heights",
       "borough": "Manhattan",
-      "subway_lines": ["A", "1", "C"],
+      "subway_lines": [
+        "A",
+        "1",
+        "C"
+      ],
       "midtown_commute_min": 31,
       "mta_wait_assessment_pct": 80.6,
       "mta_incidents_per_10k": 5.6,
@@ -147,13 +276,39 @@
       "citibike_dock_avail_pct": 81.2,
       "citibike_stations_per_sqkm": 14.8,
       "median_asking_rent_usd": 2450,
-      "notes": "Express A-train access at upper-Manhattan rents; pre-war heating complaints dominate 311 totals."
+      "notes": "Express A-train access at upper-Manhattan rents; pre-war heating complaints dominate 311 totals.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 31,
+          "transfers": 1
+        },
+        "hudson_yards_penn": {
+          "minutes": 26,
+          "transfers": 0
+        },
+        "fidi_fulton": {
+          "minutes": 35,
+          "transfers": 0
+        },
+        "downtown_brooklyn": {
+          "minutes": 43,
+          "transfers": 0
+        }
+      }
     },
     {
       "id": "park-slope",
       "name": "Park Slope",
       "borough": "Brooklyn",
-      "subway_lines": ["F", "G", "2", "3", "B", "Q", "R"],
+      "subway_lines": [
+        "F",
+        "G",
+        "2",
+        "3",
+        "B",
+        "Q",
+        "R"
+      ],
       "midtown_commute_min": 27,
       "mta_wait_assessment_pct": 81.9,
       "mta_incidents_per_10k": 5.0,
@@ -164,13 +319,37 @@
       "citibike_dock_avail_pct": 89.8,
       "citibike_stations_per_sqkm": 25.2,
       "median_asking_rent_usd": 3950,
-      "notes": "Low 311 nuisance density and reliable bike network with strong brownstone-belt rent pricing."
+      "notes": "Low 311 nuisance density and reliable bike network with strong brownstone-belt rent pricing.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 27,
+          "transfers": 1
+        },
+        "hudson_yards_penn": {
+          "minutes": 26,
+          "transfers": 0
+        },
+        "fidi_fulton": {
+          "minutes": 20,
+          "transfers": 0
+        },
+        "downtown_brooklyn": {
+          "minutes": 11,
+          "transfers": 0
+        }
+      }
     },
     {
       "id": "williamsburg",
       "name": "Williamsburg",
       "borough": "Brooklyn",
-      "subway_lines": ["L", "G", "J", "M", "Z"],
+      "subway_lines": [
+        "L",
+        "G",
+        "J",
+        "M",
+        "Z"
+      ],
       "midtown_commute_min": 19,
       "mta_wait_assessment_pct": 85.4,
       "mta_incidents_per_10k": 3.6,
@@ -181,13 +360,41 @@
       "citibike_dock_avail_pct": 92.8,
       "citibike_stations_per_sqkm": 31.4,
       "median_asking_rent_usd": 4400,
-      "notes": "CBTC-equipped L line drives top transit metrics alongside dense Citi Bike docks, priced near core Manhattan."
+      "notes": "CBTC-equipped L line drives top transit metrics alongside dense Citi Bike docks, priced near core Manhattan.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 19,
+          "transfers": 1
+        },
+        "hudson_yards_penn": {
+          "minutes": 22,
+          "transfers": 1
+        },
+        "fidi_fulton": {
+          "minutes": 18,
+          "transfers": 0
+        },
+        "downtown_brooklyn": {
+          "minutes": 18,
+          "transfers": 0
+        }
+      }
     },
     {
       "id": "fort-greene",
       "name": "Fort Greene",
       "borough": "Brooklyn",
-      "subway_lines": ["C", "G", "B", "Q", "R", "2", "3", "4", "5"],
+      "subway_lines": [
+        "C",
+        "G",
+        "B",
+        "Q",
+        "R",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
       "midtown_commute_min": 22,
       "mta_wait_assessment_pct": 82.4,
       "mta_incidents_per_10k": 4.8,
@@ -198,13 +405,39 @@
       "citibike_dock_avail_pct": 90.4,
       "citibike_stations_per_sqkm": 28.1,
       "median_asking_rent_usd": 3850,
-      "notes": "Atlantic Terminal transfer redundancy and dense bike stations balanced against active infill construction."
+      "notes": "Atlantic Terminal transfer redundancy and dense bike stations balanced against active infill construction.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 22,
+          "transfers": 0
+        },
+        "hudson_yards_penn": {
+          "minutes": 23,
+          "transfers": 0
+        },
+        "fidi_fulton": {
+          "minutes": 14,
+          "transfers": 0
+        },
+        "downtown_brooklyn": {
+          "minutes": 7,
+          "transfers": 0
+        }
+      }
     },
     {
       "id": "crown-heights",
       "name": "Crown Heights",
       "borough": "Brooklyn",
-      "subway_lines": ["2", "3", "4", "5", "A", "C", "S"],
+      "subway_lines": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "A",
+        "C",
+        "S"
+      ],
       "midtown_commute_min": 31,
       "mta_wait_assessment_pct": 78.6,
       "mta_incidents_per_10k": 6.4,
@@ -215,13 +448,36 @@
       "citibike_dock_avail_pct": 83.4,
       "citibike_stations_per_sqkm": 17.9,
       "median_asking_rent_usd": 2950,
-      "notes": "Broad Eastern Parkway / Fulton express coverage with moderate rents and higher winter heating 311 load."
+      "notes": "Broad Eastern Parkway / Fulton express coverage with moderate rents and higher winter heating 311 load.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 31,
+          "transfers": 0
+        },
+        "hudson_yards_penn": {
+          "minutes": 32,
+          "transfers": 0
+        },
+        "fidi_fulton": {
+          "minutes": 23,
+          "transfers": 0
+        },
+        "downtown_brooklyn": {
+          "minutes": 15,
+          "transfers": 0
+        }
+      }
     },
     {
       "id": "bushwick",
       "name": "Bushwick",
       "borough": "Brooklyn",
-      "subway_lines": ["L", "M", "J", "Z"],
+      "subway_lines": [
+        "L",
+        "M",
+        "J",
+        "Z"
+      ],
       "midtown_commute_min": 28,
       "mta_wait_assessment_pct": 83.2,
       "mta_incidents_per_10k": 4.5,
@@ -232,13 +488,35 @@
       "citibike_dock_avail_pct": 86.2,
       "citibike_stations_per_sqkm": 21.5,
       "median_asking_rent_usd": 3150,
-      "notes": "Strong L-line spacing and solid Citi Bike coverage, offset by nightlife and renovation noise."
+      "notes": "Strong L-line spacing and solid Citi Bike coverage, offset by nightlife and renovation noise.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 28,
+          "transfers": 1
+        },
+        "hudson_yards_penn": {
+          "minutes": 31,
+          "transfers": 1
+        },
+        "fidi_fulton": {
+          "minutes": 26,
+          "transfers": 0
+        },
+        "downtown_brooklyn": {
+          "minutes": 25,
+          "transfers": 1
+        }
+      }
     },
     {
       "id": "sunset-park",
       "name": "Sunset Park",
       "borough": "Brooklyn",
-      "subway_lines": ["D", "N", "R"],
+      "subway_lines": [
+        "D",
+        "N",
+        "R"
+      ],
       "midtown_commute_min": 34,
       "mta_wait_assessment_pct": 79.8,
       "mta_incidents_per_10k": 5.7,
@@ -249,13 +527,33 @@
       "citibike_dock_avail_pct": 78.5,
       "citibike_stations_per_sqkm": 11.4,
       "median_asking_rent_usd": 2400,
-      "notes": "Fourth Avenue express trains and quieter residential avenues deliver strong value below $2,500/mo."
+      "notes": "Fourth Avenue express trains and quieter residential avenues deliver strong value below $2,500/mo.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 34,
+          "transfers": 1
+        },
+        "hudson_yards_penn": {
+          "minutes": 33,
+          "transfers": 1
+        },
+        "fidi_fulton": {
+          "minutes": 27,
+          "transfers": 1
+        },
+        "downtown_brooklyn": {
+          "minutes": 18,
+          "transfers": 0
+        }
+      }
     },
     {
       "id": "bay-ridge",
       "name": "Bay Ridge",
       "borough": "Brooklyn",
-      "subway_lines": ["R"],
+      "subway_lines": [
+        "R"
+      ],
       "midtown_commute_min": 44,
       "mta_wait_assessment_pct": 76.8,
       "mta_incidents_per_10k": 6.8,
@@ -266,13 +564,38 @@
       "citibike_dock_avail_pct": 42.0,
       "citibike_stations_per_sqkm": 3.2,
       "median_asking_rent_usd": 2300,
-      "notes": "Exceptionally quiet streets and low rent traded against single-line R local service and sparse bike docks."
+      "notes": "Exceptionally quiet streets and low rent traded against single-line R local service and sparse bike docks.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 44,
+          "transfers": 1
+        },
+        "hudson_yards_penn": {
+          "minutes": 44,
+          "transfers": 1
+        },
+        "fidi_fulton": {
+          "minutes": 36,
+          "transfers": 0
+        },
+        "downtown_brooklyn": {
+          "minutes": 28,
+          "transfers": 0
+        }
+      }
     },
     {
       "id": "long-island-city",
       "name": "Long Island City",
       "borough": "Queens",
-      "subway_lines": ["7", "E", "M", "G", "N", "W"],
+      "subway_lines": [
+        "7",
+        "E",
+        "M",
+        "G",
+        "N",
+        "W"
+      ],
       "midtown_commute_min": 13,
       "mta_wait_assessment_pct": 86.2,
       "mta_incidents_per_10k": 3.3,
@@ -283,13 +606,36 @@
       "citibike_dock_avail_pct": 92.2,
       "citibike_stations_per_sqkm": 26.4,
       "median_asking_rent_usd": 3900,
-      "notes": "One-stop CBTC 7-train access to Grand Central and modern building stock with minimal heat filings."
+      "notes": "One-stop CBTC 7-train access to Grand Central and modern building stock with minimal heat filings.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 13,
+          "transfers": 0
+        },
+        "hudson_yards_penn": {
+          "minutes": 17,
+          "transfers": 0
+        },
+        "fidi_fulton": {
+          "minutes": 24,
+          "transfers": 1
+        },
+        "downtown_brooklyn": {
+          "minutes": 24,
+          "transfers": 0
+        }
+      }
     },
     {
       "id": "astoria",
       "name": "Astoria",
       "borough": "Queens",
-      "subway_lines": ["N", "W", "M", "R"],
+      "subway_lines": [
+        "N",
+        "W",
+        "M",
+        "R"
+      ],
       "midtown_commute_min": 21,
       "mta_wait_assessment_pct": 81.2,
       "mta_incidents_per_10k": 5.1,
@@ -300,13 +646,33 @@
       "citibike_dock_avail_pct": 87.9,
       "citibike_stations_per_sqkm": 19.8,
       "median_asking_rent_usd": 2900,
-      "notes": "Balanced Queens all-rounder: fast Midtown ride, mature Citi Bike grid, and restrained asking rents."
+      "notes": "Balanced Queens all-rounder: fast Midtown ride, mature Citi Bike grid, and restrained asking rents.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 21,
+          "transfers": 1
+        },
+        "hudson_yards_penn": {
+          "minutes": 25,
+          "transfers": 1
+        },
+        "fidi_fulton": {
+          "minutes": 31,
+          "transfers": 0
+        },
+        "downtown_brooklyn": {
+          "minutes": 37,
+          "transfers": 1
+        }
+      }
     },
     {
       "id": "sunnyside",
       "name": "Sunnyside",
       "borough": "Queens",
-      "subway_lines": ["7"],
+      "subway_lines": [
+        "7"
+      ],
       "midtown_commute_min": 20,
       "mta_wait_assessment_pct": 84.6,
       "mta_incidents_per_10k": 3.9,
@@ -317,13 +683,37 @@
       "citibike_dock_avail_pct": 84.8,
       "citibike_stations_per_sqkm": 14.5,
       "median_asking_rent_usd": 2650,
-      "notes": "CBTC 7-line reliability, calm garden-apartment blocks, and Citi Bike access well below fair-value rent."
+      "notes": "CBTC 7-line reliability, calm garden-apartment blocks, and Citi Bike access well below fair-value rent.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 20,
+          "transfers": 0
+        },
+        "hudson_yards_penn": {
+          "minutes": 23,
+          "transfers": 0
+        },
+        "fidi_fulton": {
+          "minutes": 30,
+          "transfers": 1
+        },
+        "downtown_brooklyn": {
+          "minutes": 36,
+          "transfers": 1
+        }
+      }
     },
     {
       "id": "jackson-heights",
       "name": "Jackson Heights",
       "borough": "Queens",
-      "subway_lines": ["7", "E", "F", "M", "R"],
+      "subway_lines": [
+        "7",
+        "E",
+        "F",
+        "M",
+        "R"
+      ],
       "midtown_commute_min": 26,
       "mta_wait_assessment_pct": 83.9,
       "mta_incidents_per_10k": 4.3,
@@ -334,13 +724,36 @@
       "citibike_dock_avail_pct": 79.0,
       "citibike_stations_per_sqkm": 10.6,
       "median_asking_rent_usd": 2500,
-      "notes": "Five-line transit node at Roosevelt Ave/74th St with strong train reliability at moderate Queens rents."
+      "notes": "Five-line transit node at Roosevelt Ave/74th St with strong train reliability at moderate Queens rents.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 26,
+          "transfers": 0
+        },
+        "hudson_yards_penn": {
+          "minutes": 27,
+          "transfers": 0
+        },
+        "fidi_fulton": {
+          "minutes": 34,
+          "transfers": 1
+        },
+        "downtown_brooklyn": {
+          "minutes": 38,
+          "transfers": 0
+        }
+      }
     },
     {
       "id": "forest-hills",
       "name": "Forest Hills",
       "borough": "Queens",
-      "subway_lines": ["E", "F", "M", "R"],
+      "subway_lines": [
+        "E",
+        "F",
+        "M",
+        "R"
+      ],
       "midtown_commute_min": 30,
       "mta_wait_assessment_pct": 82.1,
       "mta_incidents_per_10k": 4.7,
@@ -351,13 +764,34 @@
       "citibike_dock_avail_pct": 54.0,
       "citibike_stations_per_sqkm": 4.8,
       "median_asking_rent_usd": 2750,
-      "notes": "Queens Boulevard express service and among the lowest 311 complaint rates citywide; lighter Citi Bike footprint."
+      "notes": "Queens Boulevard express service and among the lowest 311 complaint rates citywide; lighter Citi Bike footprint.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 30,
+          "transfers": 1
+        },
+        "hudson_yards_penn": {
+          "minutes": 31,
+          "transfers": 0
+        },
+        "fidi_fulton": {
+          "minutes": 39,
+          "transfers": 1
+        },
+        "downtown_brooklyn": {
+          "minutes": 43,
+          "transfers": 0
+        }
+      }
     },
     {
       "id": "ridgewood",
       "name": "Ridgewood",
       "borough": "Queens",
-      "subway_lines": ["M", "L"],
+      "subway_lines": [
+        "M",
+        "L"
+      ],
       "midtown_commute_min": 31,
       "mta_wait_assessment_pct": 84.1,
       "mta_incidents_per_10k": 4.0,
@@ -368,13 +802,36 @@
       "citibike_dock_avail_pct": 86.1,
       "citibike_stations_per_sqkm": 18.4,
       "median_asking_rent_usd": 2850,
-      "notes": "L/M reliability and expanding Queens-Brooklyn border Citi Bike docks with calmer blocks than Bushwick."
+      "notes": "L/M reliability and expanding Queens-Brooklyn border Citi Bike docks with calmer blocks than Bushwick.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 31,
+          "transfers": 1
+        },
+        "hudson_yards_penn": {
+          "minutes": 34,
+          "transfers": 1
+        },
+        "fidi_fulton": {
+          "minutes": 33,
+          "transfers": 1
+        },
+        "downtown_brooklyn": {
+          "minutes": 31,
+          "transfers": 1
+        }
+      }
     },
     {
       "id": "mott-haven",
       "name": "Mott Haven",
       "borough": "Bronx",
-      "subway_lines": ["2", "4", "5", "6"],
+      "subway_lines": [
+        "2",
+        "4",
+        "5",
+        "6"
+      ],
       "midtown_commute_min": 24,
       "mta_wait_assessment_pct": 79.1,
       "mta_incidents_per_10k": 6.2,
@@ -385,13 +842,35 @@
       "citibike_dock_avail_pct": 80.5,
       "citibike_stations_per_sqkm": 16.2,
       "median_asking_rent_usd": 2550,
-      "notes": "Fastest Bronx subway reach to Midtown and growing waterfront bike network alongside rapid construction."
+      "notes": "Fastest Bronx subway reach to Midtown and growing waterfront bike network alongside rapid construction.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 24,
+          "transfers": 0
+        },
+        "hudson_yards_penn": {
+          "minutes": 28,
+          "transfers": 0
+        },
+        "fidi_fulton": {
+          "minutes": 32,
+          "transfers": 0
+        },
+        "downtown_brooklyn": {
+          "minutes": 40,
+          "transfers": 0
+        }
+      }
     },
     {
       "id": "concourse",
       "name": "Concourse",
       "borough": "Bronx",
-      "subway_lines": ["B", "D", "4"],
+      "subway_lines": [
+        "B",
+        "D",
+        "4"
+      ],
       "midtown_commute_min": 29,
       "mta_wait_assessment_pct": 77.9,
       "mta_incidents_per_10k": 6.6,
@@ -402,13 +881,33 @@
       "citibike_dock_avail_pct": 76.2,
       "citibike_stations_per_sqkm": 12.1,
       "median_asking_rent_usd": 2150,
-      "notes": "Two direct Manhattan trunks (Grand Concourse and Jerome Ave) with low rent and elevated heating 311 volume."
+      "notes": "Two direct Manhattan trunks (Grand Concourse and Jerome Ave) with low rent and elevated heating 311 volume.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 29,
+          "transfers": 0
+        },
+        "hudson_yards_penn": {
+          "minutes": 32,
+          "transfers": 1
+        },
+        "fidi_fulton": {
+          "minutes": 37,
+          "transfers": 0
+        },
+        "downtown_brooklyn": {
+          "minutes": 44,
+          "transfers": 0
+        }
+      }
     },
     {
       "id": "riverdale",
       "name": "Riverdale",
       "borough": "Bronx",
-      "subway_lines": ["1"],
+      "subway_lines": [
+        "1"
+      ],
       "midtown_commute_min": 41,
       "mta_wait_assessment_pct": 80.4,
       "mta_incidents_per_10k": 5.3,
@@ -419,13 +918,33 @@
       "citibike_dock_avail_pct": 18.0,
       "citibike_stations_per_sqkm": 1.1,
       "median_asking_rent_usd": 2350,
-      "notes": "Tied for lowest 311 complaint density in the cohort; minimal Citi Bike station presence outside Broadway corridor."
+      "notes": "Tied for lowest 311 complaint density in the cohort; minimal Citi Bike station presence outside Broadway corridor.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 41,
+          "transfers": 1
+        },
+        "hudson_yards_penn": {
+          "minutes": 35,
+          "transfers": 0
+        },
+        "fidi_fulton": {
+          "minutes": 46,
+          "transfers": 1
+        },
+        "downtown_brooklyn": {
+          "minutes": 55,
+          "transfers": 1
+        }
+      }
     },
     {
       "id": "pelham-bay",
       "name": "Pelham Bay",
       "borough": "Bronx",
-      "subway_lines": ["6"],
+      "subway_lines": [
+        "6"
+      ],
       "midtown_commute_min": 43,
       "mta_wait_assessment_pct": 78.8,
       "mta_incidents_per_10k": 5.9,
@@ -436,13 +955,35 @@
       "citibike_dock_avail_pct": 12.0,
       "citibike_stations_per_sqkm": 0.8,
       "median_asking_rent_usd": 2050,
-      "notes": "Quiet residential eastern Bronx terminus on the 6 line with low rent and near-zero Citi Bike coverage."
+      "notes": "Quiet residential eastern Bronx terminus on the 6 line with low rent and near-zero Citi Bike coverage.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 43,
+          "transfers": 0
+        },
+        "hudson_yards_penn": {
+          "minutes": 48,
+          "transfers": 1
+        },
+        "fidi_fulton": {
+          "minutes": 50,
+          "transfers": 1
+        },
+        "downtown_brooklyn": {
+          "minutes": 57,
+          "transfers": 1
+        }
+      }
     },
     {
       "id": "fordham",
       "name": "Fordham",
       "borough": "Bronx",
-      "subway_lines": ["B", "D", "4"],
+      "subway_lines": [
+        "B",
+        "D",
+        "4"
+      ],
       "midtown_commute_min": 34,
       "mta_wait_assessment_pct": 76.2,
       "mta_incidents_per_10k": 7.2,
@@ -453,7 +994,44 @@
       "citibike_dock_avail_pct": 71.5,
       "citibike_stations_per_sqkm": 10.4,
       "median_asking_rent_usd": 1950,
-      "notes": "Lowest median 1BR asking rent in cohort; commercial corridor noise and winter heat filings weigh on 311 score."
+      "notes": "Lowest median 1BR asking rent in cohort; commercial corridor noise and winter heat filings weigh on 311 score.",
+      "hub_commutes": {
+        "midtown_grand_central": {
+          "minutes": 34,
+          "transfers": 0
+        },
+        "hudson_yards_penn": {
+          "minutes": 37,
+          "transfers": 1
+        },
+        "fidi_fulton": {
+          "minutes": 41,
+          "transfers": 0
+        },
+        "downtown_brooklyn": {
+          "minutes": 49,
+          "transfers": 0
+        }
+      }
     }
-  ]
+  ],
+  "work_hubs": [
+    {
+      "id": "midtown_grand_central",
+      "label": "Midtown / Grand Central"
+    },
+    {
+      "id": "hudson_yards_penn",
+      "label": "Hudson Yards / Penn"
+    },
+    {
+      "id": "fidi_fulton",
+      "label": "FiDi / Fulton St"
+    },
+    {
+      "id": "downtown_brooklyn",
+      "label": "Downtown Brooklyn"
+    }
+  ],
+  "transfer_penalty_min": 5
 }

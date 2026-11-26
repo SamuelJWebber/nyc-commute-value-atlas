@@ -3,11 +3,23 @@
 from __future__ import annotations
 
 import json
+import math
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
+import pytest
+
 from nyc_atlas.render import build_dashboard, render_dashboard_html
-from nyc_atlas.scoring import AtlasResult, NeighborhoodRecord, ScoreWeights, score_atlas, score_neighborhoods
+from nyc_atlas.scoring import (
+    WORK_HUBS,
+    AtlasResult,
+    NeighborhoodRecord,
+    ScoreWeights,
+    score_atlas,
+    score_neighborhoods,
+)
 
 REPO = Path(__file__).resolve().parents[1]
 FIXTURE_PATH = REPO / "data" / "fixtures" / "nyc_neighborhoods_benchmark.json"
@@ -19,13 +31,19 @@ def test_rendered_dashboard_contains_required_interactive_controls_and_svg() -> 
     html_text = render_dashboard_html(atlas)
 
     assert "<!doctype html>" in html_text.lower()
-    assert "Fixture-proven v0.1 benchmark snapshot" in html_text
+    assert "Fixture-proven v0.2 benchmark snapshot" in html_text
+    assert 'id="select-hub"' in html_text
+    for hub_id in WORK_HUBS:
+        assert f'value="{hub_id}"' in html_text
     assert 'id="slider-transit"' in html_text
     assert 'id="slider-street"' in html_text
     assert 'id="slider-bike"' in html_text
+    assert 'id="slider-commute"' in html_text
     assert 'id="slider-max-rent"' in html_text
+    assert 'id="slider-max-commute"' in html_text
     assert 'id="borough-filters"' in html_text
     assert 'id="preset-buttons"' in html_text
+    assert 'id="download-csv"' in html_text
 
     # Inline SVG scatter plot checks (scoped to the pre-rendered <svg> element)
     svg_match = re.search(r'<svg id="scatter-svg".*?</svg>', html_text, re.S)
@@ -36,8 +54,14 @@ def test_rendered_dashboard_contains_required_interactive_controls_and_svg() -> 
     assert svg_text.count('class="point-node') == len(atlas.scored)
     assert svg_text.count('class="pareto-ring"') == len(atlas.pareto_frontier)
 
-    # Sortable scorecard table checks
+    # Sortable 12-column scorecard table checks
     assert 'id="scorecard-table"' in html_text
+    thead_match = re.search(r'<table class="scorecard" id="scorecard-table">\s*<thead>(.*?)</thead>', html_text, re.S)
+    assert thead_match is not None
+    assert thead_match.group(1).count("<th ") == 12
+    assert 'data-sort="commute_score"' in thead_match.group(1)
+    assert 'data-sort="effective_commute_min"' in thead_match.group(1)
+
     tbody_match = re.search(r'<tbody id="scorecard-body">(.*?)</tbody>', html_text, re.S)
     assert tbody_match is not None
     tbody = tbody_match.group(1)
@@ -59,7 +83,10 @@ def test_rendered_dashboard_contains_required_interactive_controls_and_svg() -> 
     assert json_match is not None
     embedded = json.loads(json_match.group(1))
     assert len(embedded["records"]) == len(atlas.all_records)
-    assert embedded["provenance_badge"] == "Fixture-proven v0.1 benchmark snapshot"
+    assert embedded["provenance_badge"] == "Fixture-proven v0.2 benchmark snapshot"
+    assert [h["id"] for h in embedded["work_hubs"]] == list(WORK_HUBS)
+    assert embedded["constants"]["transfer_penalty_min"] == 5.0
+    assert embedded["defaults"]["commute"] == 25
 
 
 def test_html_escaping_prevents_script_and_markup_injection() -> None:
@@ -124,6 +151,189 @@ def test_committed_docs_index_html_matches_fresh_build(tmp_path: Path) -> None:
     assert COMMITTED_HTML.exists(), "docs/index.html must be generated and committed"
     fresh_path = build_dashboard(FIXTURE_PATH, tmp_path / "index.html")
     assert COMMITTED_HTML.read_text(encoding="utf-8") == fresh_path.read_text(encoding="utf-8")
+
+
+def test_client_js_scoring_parity_and_csv_export_via_node() -> None:
+    node_bin = shutil.which("node")
+    if node_bin is None:
+        pytest.skip("Node.js runtime not installed; skipping client JS parity test.")
+
+    html_text = COMMITTED_HTML.read_text(encoding="utf-8")
+    json_match = re.search(
+        r'<script id="atlas-data" type="application/json">(.*?)</script>', html_text, re.S
+    )
+    script_match = re.search(
+        r'<script id="atlas-data"[^>]*>.*?</script>\s*<script>(.*?)</script>',
+        html_text,
+        re.S,
+    )
+    assert json_match is not None
+    assert script_match is not None
+
+    atlas = score_atlas(FIXTURE_PATH)
+    scenarios = [
+        {
+            "label": "midtown_default",
+            "hub": "midtown_grand_central",
+            "weights": [30, 25, 20, 25],
+            "maxRent": None,
+            "maxCommute": None,
+            "boroughs": ["ALL"],
+        },
+        {
+            "label": "hudson_yards_filtered",
+            "hub": "hudson_yards_penn",
+            "weights": [45, 15, 10, 30],
+            "maxRent": 3800.0,
+            "maxCommute": 35.0,
+            "boroughs": ["Manhattan", "Queens"],
+        },
+        {
+            "label": "fidi_fulton_fast_commute",
+            "hub": "fidi_fulton",
+            "weights": [20, 15, 10, 55],
+            "maxRent": None,
+            "maxCommute": 40.0,
+            "boroughs": ["ALL"],
+        },
+        {
+            "label": "downtown_bk_zero_fallback",
+            "hub": "downtown_brooklyn",
+            "weights": [0, 0, 0, 0],
+            "maxRent": 4200.0,
+            "maxCommute": 45.0,
+            "boroughs": ["Brooklyn", "Manhattan", "Queens"],
+        },
+    ]
+
+    node_driver = """
+const vm = require("vm");
+const input = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const makeEl = () => ({
+  style: {},
+  value: "",
+  textContent: "",
+  innerHTML: "",
+  classList: { toggle() {}, add() {}, remove() {} },
+  addEventListener() {},
+  querySelectorAll: () => [],
+  getAttribute: () => null,
+  closest: () => null,
+  getBoundingClientRect: () => ({ left: 0, top: 0, width: 800, height: 460 }),
+});
+const els = new Map();
+const sandbox = {
+  document: {
+    documentElement: { getAttribute: () => null, setAttribute() {} },
+    getElementById(id) {
+      if (id === "atlas-data") return { textContent: input.dataJson };
+      if (!els.has(id)) els.set(id, makeEl());
+      return els.get(id);
+    },
+    querySelectorAll: () => [],
+  },
+  window: { matchMedia: () => ({ matches: false }) },
+  Math, Number, String, Boolean, Array, Object, Set, Map, JSON, Date,
+  setTimeout, clearTimeout,
+  globalThis: null,
+};
+sandbox.globalThis = sandbox;
+vm.runInNewContext(input.scriptSrc, sandbox);
+const eng = sandbox.__NYC_ATLAS_ENGINE__;
+const results = input.scenarios.map((sc) => {
+  const out = eng.computeAtlas(eng.DATA.records, eng.DATA.bounds, eng.DATA.constants, {
+    hub: sc.hub,
+    wTransit: sc.weights[0],
+    wStreet: sc.weights[1],
+    wBike: sc.weights[2],
+    wCommute: sc.weights[3],
+    maxRent: sc.maxRent,
+    maxCommute: sc.maxCommute,
+    boroughs: sc.boroughs,
+  });
+  return { label: sc.label, out };
+});
+const csvStandard = eng.buildCsv(results[0].out.items.slice(0, 3), "midtown_grand_central", "Midtown / Grand Central");
+const csvSpecial = eng.buildCsv([
+  {
+    ...results[0].out.items[0],
+    record: {
+      ...results[0].out.items[0].record,
+      name: 'SoHo, "North"',
+      subway_lines: ["A", "C", "E"],
+    },
+  },
+], "midtown_grand_central", "Midtown / Grand Central");
+process.stdout.write(JSON.stringify({ results, csvStandard, csvSpecial }));
+"""
+    payload_in = json.dumps(
+        {
+            "dataJson": json_match.group(1),
+            "scriptSrc": script_match.group(1),
+            "scenarios": scenarios,
+        }
+    )
+    proc = subprocess.run(
+        [node_bin, "-e", node_driver],
+        input=payload_in,
+        text=True,
+        capture_output=True,
+        check=True,
+    )
+    js_payload = json.loads(proc.stdout)
+
+    for sc, js_res in zip(scenarios, js_payload["results"]):
+        raw_w = sc["weights"]
+        py_w = ScoreWeights(1, 1, 1, 1) if sum(raw_w) <= 0 else ScoreWeights(*raw_w)
+        py_boroughs = None if sc["boroughs"] == ["ALL"] else sc["boroughs"]
+        py_scored, py_reg, _ = score_neighborhoods(
+            atlas.all_records,
+            py_w,
+            hub=sc["hub"],
+            max_rent_usd=sc["maxRent"],
+            max_commute_min=sc["maxCommute"],
+            boroughs=py_boroughs,
+        )
+        js_out = js_res["out"]
+        js_reg = js_out["reg"]
+        js_items = js_out["items"]
+
+        assert js_reg["n"] == py_reg.n
+        assert math.isclose(js_reg["intercept"], py_reg.intercept, abs_tol=1e-9)
+        assert math.isclose(js_reg["slope"], py_reg.slope, abs_tol=1e-9)
+        assert math.isclose(js_reg["r_squared"], py_reg.r_squared, abs_tol=1e-9)
+        assert math.isclose(js_reg["rmse"], py_reg.rmse, abs_tol=1e-9)
+        assert len(js_items) == len(py_scored)
+
+        for py_item, js_item in zip(py_scored, js_items):
+            assert js_item["record"]["id"] == py_item.record.id
+            assert js_item["rank"] == py_item.rank
+            assert js_item["value_rank"] == py_item.value_rank
+            assert js_item["is_pareto"] is py_item.is_pareto
+            assert js_item["commute_minutes"] == py_item.commute_minutes
+            assert js_item["commute_transfers"] == py_item.commute_transfers
+            for field in (
+                "transit_score",
+                "street_score",
+                "bike_score",
+                "commute_score",
+                "effective_commute_min",
+                "rent_index",
+                "composite_score",
+                "expected_rent_usd",
+                "rent_residual_usd",
+                "value_surplus_usd",
+                "value_surplus_pct",
+                "points_per_1k_rent",
+            ):
+                assert math.isclose(
+                    js_item[field], getattr(py_item, field), abs_tol=1e-9
+                ), f"{sc['label']} {py_item.record.id}.{field}"
+
+    csv_lines = js_payload["csvStandard"].split("\r\n")
+    assert csv_lines[0].startswith("rank,name,borough,work_hub,")
+    assert len(csv_lines) == 5  # header + 3 rows + trailing empty after CRLF
+    assert '"SoHo, ""North"""' in js_payload["csvSpecial"]
 
 
 def _tiny_bike_summary() -> dict:

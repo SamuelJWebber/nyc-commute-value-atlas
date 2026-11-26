@@ -3,10 +3,12 @@
 Generates a completely self-contained, zero-CDN `docs/index.html` with:
 - Pre-rendered inline SVG scatter plot (Composite Score vs Median 1BR Rent,
   OLS fair-value regression line, and Pareto frontier envelope).
-- Client-side live weight sliders (Transit Reliability, Street Quietness, Bike Access,
-  Max Median Rent filter) + borough toggles that recompute scores, OLS regression,
-  and Pareto dominance identically to `scoring.py`.
-- Sortable neighborhood scorecard table and full methodology & provenance notes.
+- Client-side Work Hub selector (4 major NYC hubs with +5 min/transfer penalty),
+  live weight sliders (Transit Reliability, Street Quietness, Bike Access,
+  Commute Speed), Max Median Rent and Max Effective Commute filters, plus borough
+  toggles that recompute scores, OLS regression, and Pareto dominance identically to `scoring.py`.
+- Sortable 12-column neighborhood scorecard table with client-side CSV export and
+  full methodology & provenance notes.
 """
 
 from __future__ import annotations
@@ -17,13 +19,17 @@ import json
 import math
 import statistics
 from pathlib import Path
-from typing import Sequence
+from typing import Any, Sequence
 
 from .scoring import (
     BIKE_DENSITY_WEIGHT,
     BIKE_DOCK_AVAIL_WEIGHT,
+    DEFAULT_HUB,
+    TRANSFER_PENALTY_MIN,
     TRANSIT_INCIDENTS_WEIGHT,
     TRANSIT_WAIT_WEIGHT,
+    WORK_HUB_LABELS,
+    WORK_HUBS,
     AtlasResult,
     ScoredNeighborhood,
     ScoreWeights,
@@ -283,6 +289,15 @@ def _render_table_rows(scored: Sequence[ScoredNeighborhood]) -> str:
             if s.is_pareto
             else '<span class="muted-dash">—</span>'
         )
+        commute_sub = (
+            f"{s.commute_minutes}m · direct"
+            if s.commute_transfers == 0
+            else f"{s.commute_minutes}m + {s.commute_transfers} xfer"
+        )
+        commute_title = (
+            f"{s.commute_minutes}m raw + {s.commute_transfers} transfer(s) "
+            f"({round(s.effective_commute_min)}m effective)"
+        )
         rows.append(
             f'<tr data-id="{_esc(rec.id)}" class="{"pareto-row" if s.is_pareto else ""}">'
             f'<td class="num rank-cell">{s.rank}</td>'
@@ -299,11 +314,15 @@ def _render_table_rows(scored: Sequence[ScoredNeighborhood]) -> str:
             f'<td class="num" title="Dock uptime {rec.citibike_dock_avail_pct:.1f}% · {rec.citibike_stations_per_sqkm:.1f} stations/km2">'
             f'<div class="bar-cell"><span>{s.bike_score:.1f}</span>'
             f'<span class="mini-bar"><i style="width:{s.bike_score:.1f}%"></i></span></div></td>'
+            f'<td class="num" title="{_esc(commute_title)}">'
+            f'<div class="bar-cell"><span>{s.commute_score:.1f}</span>'
+            f'<span class="mini-bar"><i style="width:{s.commute_score:.1f}%"></i></span></div></td>'
             f'<td class="num comp-cell">{s.composite_score:.1f}</td>'
             f'<td class="num rent-cell">{_fmt_currency(rec.median_asking_rent_usd)}</td>'
             f'<td class="num"><span class="res-pill {res_cls}">{_fmt_signed_currency(s.rent_residual_usd)}</span>'
             f'<span class="res-sub">({-s.value_surplus_pct:+.1f}%)</span></td>'
-            f'<td class="num">{rec.midtown_commute_min}m</td>'
+            f'<td class="num" title="{_esc(commute_title)}"><strong>{round(s.effective_commute_min)}m</strong>'
+            f'<span class="res-sub">{commute_sub}</span></td>'
             f'<td class="center">{pareto_html}</td>'
             "</tr>"
         )
@@ -478,7 +497,6 @@ def _render_bike_october_section(summary: dict[str, Any]) -> str:
 
 
 def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | None = None) -> str:
-
     """Build the complete self-contained interactive HTML page for `result`."""
     rents = [s.record.median_asking_rent_usd for s in result.scored]
     med_rent = statistics.median(rents) if rents else 0.0
@@ -502,10 +520,35 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
     bike_section = (_render_bike_october_section(bike_summary)
                     if bike_summary else "")
 
-    w_t, w_s, w_b = result.weights.normalized()
+    w_t, w_s, w_b, w_c = result.weights.normalized()
     w_t_pct = round(w_t * 100)
     w_s_pct = round(w_s * 100)
     w_b_pct = round(w_b * 100)
+    w_c_pct = round(w_c * 100)
+
+    all_eff = [
+        r.effective_commute_min(h, result.transfer_penalty_min)
+        for r in result.all_records
+        for h in WORK_HUBS
+    ]
+    min_eff = min(all_eff, default=10.0)
+    max_eff = max(all_eff, default=65.0)
+    slider_commute_min = max(5, int(math.floor(min_eff / 5.0) * 5))
+    slider_commute_max = max(slider_commute_min + 5, int(math.ceil(max_eff / 5.0) * 5))
+    if result.max_commute_min is not None:
+        slider_commute_min = min(slider_commute_min, int(math.floor(result.max_commute_min)))
+        slider_commute_max = max(slider_commute_max, int(math.ceil(result.max_commute_min)))
+    initial_max_commute = (
+        int(round(result.max_commute_min))
+        if result.max_commute_min is not None
+        else slider_commute_max
+    )
+
+    hub_options_html = "".join(
+        f'<option value="{_esc(hub_id)}"{" selected" if hub_id == result.hub else ""}>'
+        f"{_esc(WORK_HUB_LABELS[hub_id])}</option>"
+        for hub_id in WORK_HUBS
+    )
 
     embedded_payload = {
         "provenance": result.provenance,
@@ -513,17 +556,26 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
         "snapshot_date": result.snapshot_date,
         "bounds": result.bounds.to_dict(),
         "borough_colors": BOROUGH_COLORS,
+        "work_hubs": [
+            {"id": hub_id, "label": WORK_HUB_LABELS[hub_id]} for hub_id in WORK_HUBS
+        ],
         "constants": {
             "transit_wait_weight": TRANSIT_WAIT_WEIGHT,
             "transit_incidents_weight": TRANSIT_INCIDENTS_WEIGHT,
             "bike_dock_avail_weight": BIKE_DOCK_AVAIL_WEIGHT,
             "bike_density_weight": BIKE_DENSITY_WEIGHT,
+            "transfer_penalty_min": result.transfer_penalty_min,
         },
         "defaults": {
             "transit": w_t_pct,
             "street": w_s_pct,
             "bike": w_b_pct,
+            "commute": w_c_pct,
+            "hub": result.hub,
             "max_rent": slider_rent_max,
+            "max_commute": initial_max_commute,
+            "commute_min": slider_commute_min,
+            "commute_max": slider_commute_max,
         },
         "records": [r.to_dict() for r in result.all_records],
     }
@@ -541,8 +593,8 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Interactive NYC neighborhood commute reliability, 311 street quietness, Citi Bike dock access, and 1BR asking-rent fair-value atlas.">
-<title>NYC Commute &amp; Value Atlas · Transit, Street Quality, Bike Access vs Rent</title>
+<meta name="description" content="Interactive NYC neighborhood commute time & transfer penalties across 4 work hubs, transit reliability, 311 street quietness, Citi Bike access, and 1BR asking-rent fair-value atlas.">
+<title>NYC Commute &amp; Value Atlas · 4-Hub Commutes, Livability &amp; Rent Fair Value</title>
 <style>
   :root {{
     color-scheme: light;
@@ -776,6 +828,41 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
     cursor: pointer;
     margin: 2px 0;
   }}
+  select.hub-select {{
+    width: 100%;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 560;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    cursor: pointer;
+  }}
+  select.hub-select:hover, select.hub-select:focus {{
+    border-color: var(--accent);
+    outline: none;
+  }}
+  .table-actions {{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }}
+  .action-btn {{
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 5px 11px;
+    cursor: pointer;
+    transition: filter 0.12s;
+  }}
+  .action-btn:hover {{ filter: brightness(1.08); }}
   .preset-row, .borough-row {{
     display: flex;
     flex-wrap: wrap;
@@ -1080,7 +1167,7 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
     </div>
     <h1>NYC Commute &amp; Value Atlas</h1>
     <p class="lead">
-      Where does New York City asking rent track day-to-day transit reliability, street quietness, and bike-share access — and which neighborhoods sit on the Pareto best-value frontier? Drag the priority weights below to re-score, refit the OLS fair-value rent curve, and recompute the frontier live in your browser.
+      Where does New York City asking rent track day-to-day transit reliability, street quietness, bike-share access, and commute speed to your work hub — and which neighborhoods sit on the Pareto best-value frontier? Pick a work hub, drag weights or commute ceilings below to re-score, refit the OLS fair-value rent curve, and recompute the frontier live in your browser.
     </p>
   </header>
 
@@ -1088,7 +1175,7 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
     <div class="kpi">
       <div class="kpi-label">Active Cohort</div>
       <div class="kpi-val" id="kpi-count">{len(result.scored)} / {len(result.all_records)}</div>
-      <div class="kpi-sub" id="kpi-weights">Weights: {w_t_pct}% / {w_s_pct}% / {w_b_pct}%</div>
+      <div class="kpi-sub" id="kpi-weights">Weights: {w_t_pct}% / {w_s_pct}% / {w_b_pct}% / {w_c_pct}% · {_esc(result.hub_label)}</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Median 1BR Asking Rent</div>
@@ -1110,10 +1197,21 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
   <section class="workbench" aria-label="Interactive scoring workbench">
     <aside class="panel">
       <h2>Priority Weights &amp; Filters</h2>
-      <p class="panel-sub">Sub-scores stay anchored to the full 24-neighborhood cohort; OLS fair value and Pareto frontier refit live.</p>
+      <p class="panel-sub">Sub-scores stay anchored to the full 24-neighborhood cohort per work hub; OLS fair value and Pareto frontier refit live.</p>
 
       <div id="weight-warn" class="weight-warn" role="alert">
-        All weights are zero — falling back to equal 33% / 33% / 33% weighting.
+        All weights are zero — falling back to equal 25% / 25% / 25% / 25% weighting.
+      </div>
+
+      <div class="control-group">
+        <div class="control-head">
+          <label for="select-hub">Work Hub</label>
+          <span class="control-val" id="val-hub-penalty">+{int(round(result.transfer_penalty_min))}m / xfer</span>
+        </div>
+        <select id="select-hub" class="hub-select" aria-label="Target NYC work hub">
+          {hub_options_html}
+        </select>
+        <div class="control-hint">Recomputes transfer-adjusted commute speed (minutes + {int(round(result.transfer_penalty_min))}m per transfer)</div>
       </div>
 
       <div class="control-group">
@@ -1143,6 +1241,15 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
         <div class="control-hint">Citi Bike balanced-dock uptime (65%) + stations/km² (35%)</div>
       </div>
 
+      <div class="control-group">
+        <div class="control-head">
+          <label for="slider-commute">Commute Speed</label>
+          <span class="control-val" id="val-commute">{w_c_pct}%</span>
+        </div>
+        <input id="slider-commute" type="range" min="0" max="100" step="1" value="{w_c_pct}">
+        <div class="control-hint">Inverse effective commute (raw minutes + {int(round(result.transfer_penalty_min))}m/transfer) to active hub</div>
+      </div>
+
       <hr class="divider">
 
       <div class="control-group">
@@ -1152,6 +1259,15 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
         </div>
         <input id="slider-max-rent" type="range" min="{slider_rent_min}" max="{slider_rent_max}" step="50" value="{slider_rent_max}">
         <div class="control-hint">Filter cohort ceiling to find best value inside your budget</div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-head">
+          <label for="slider-max-commute">Max Effective Commute</label>
+          <span class="control-val" id="val-max-commute">{initial_max_commute}m eff.</span>
+        </div>
+        <input id="slider-max-commute" type="range" min="{slider_commute_min}" max="{slider_commute_max}" step="1" value="{initial_max_commute}">
+        <div class="control-hint">Caps transit minutes + {int(round(result.transfer_penalty_min))}m per transfer to selected hub</div>
       </div>
 
       <div class="control-group">
@@ -1171,6 +1287,7 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
         <div class="control-head"><span>Quick Presets</span></div>
         <div class="preset-row" id="preset-buttons">
           <button type="button" class="chip-btn" data-preset="balanced">Balanced</button>
+          <button type="button" class="chip-btn" data-preset="commute">Fast Commute</button>
           <button type="button" class="chip-btn" data-preset="subway">Subway First</button>
           <button type="button" class="chip-btn" data-preset="quiet">Quiet Streets</button>
           <button type="button" class="chip-btn" data-preset="bike">Bike Rider</button>
@@ -1198,7 +1315,7 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
         <div id="scatter-tooltip" class="tooltip" role="status" aria-live="polite"></div>
       </div>
       <div id="selected-detail" class="selected-detail">
-        <span><strong>Tip:</strong> Hover any dot for full metrics, or click a dot or table row to inspect its 311 complaint mix and subway lines.</span>
+        <span><strong>Tip:</strong> Hover any dot for full metrics, or click a dot or table row to inspect its commute transfers, 311 complaint mix, and subway lines.</span>
       </div>
     </div>
   </section>
@@ -1206,7 +1323,10 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
   <section aria-label="Sortable neighborhood scorecard">
     <div class="section-head">
       <h2>Neighborhood Scorecard</h2>
-      <span class="meta-pill" id="table-status">Click any column header to sort · Showing {len(result.scored)} neighborhoods</span>
+      <div class="table-actions">
+        <span class="meta-pill" id="table-status">Click any column header to sort · Showing {len(result.scored)} neighborhoods</span>
+        <button type="button" id="download-csv" class="action-btn">Download Filtered CSV</button>
+      </div>
     </div>
     <div class="table-wrap">
       <table class="scorecard" id="scorecard-table">
@@ -1218,10 +1338,11 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
             <th class="num sortable" data-sort="transit_score" tabindex="0">Transit</th>
             <th class="num sortable" data-sort="street_score" tabindex="0">Quietness</th>
             <th class="num sortable" data-sort="bike_score" tabindex="0">Bike</th>
+            <th class="num sortable" data-sort="commute_score" tabindex="0">Commute</th>
             <th class="num sortable" data-sort="composite_score" tabindex="0">Composite</th>
             <th class="num sortable" data-sort="median_asking_rent_usd" tabindex="0">1BR Rent</th>
             <th class="num sortable" data-sort="rent_residual_usd" tabindex="0">Fair-Value Residual</th>
-            <th class="num sortable" data-sort="midtown_commute_min" tabindex="0">Midtown</th>
+            <th class="num sortable" data-sort="effective_commute_min" tabindex="0">Eff. Commute</th>
             <th class="center sortable" data-sort="is_pareto" tabindex="0">Frontier</th>
           </tr>
         </thead>
@@ -1231,6 +1352,7 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
       </table>
     </div>
   </section>
+
 {bike_section}
   <section aria-label="Methodology and provenance">
     <div class="section-head">
@@ -1240,12 +1362,13 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
     <div class="method-grid">
       <div class="panel">
         <h2>1. Normalization &amp; Composite Score</h2>
-        <p class="panel-sub">Every sub-score scales 0–100 across the full 24-neighborhood benchmark cohort so filter changes never distort a neighborhood's standalone sub-scores.</p>
+        <p class="panel-sub">Every sub-score scales 0–100 across the full 24-neighborhood benchmark cohort per active work hub so filter changes never distort standalone sub-scores.</p>
         <div class="formula-box">
           transit = 0.60·scale(wait_pct) + 0.40·inv(incidents_10k)<br>
           street  = inv(311_complaints_per_1k)<br>
           bike    = 0.65·scale(dock_avail_pct) + 0.35·scale(stations_km2)<br>
-          score   = (w_t·transit + w_s·street + w_b·bike) / (w_t + w_s + w_b)
+          commute = inv(minutes + {int(round(result.transfer_penalty_min))}·transfers)  [per active work hub]<br>
+          score   = (w_t·transit + w_s·street + w_b·bike + w_c·commute) / (w_t + w_s + w_b + w_c)
         </div>
       </div>
       <div class="panel">
@@ -1263,7 +1386,7 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
     <div class="panel" style="margin-top:16px;">
       <h2>Public Data Sources &amp; Live Fetchers</h2>
       <p class="panel-sub">
-        This v0.1 page renders from <code>data/fixtures/nyc_neighborhoods_benchmark.json</code> ({_esc(result.provenance_badge)}). To pull dated live public snapshots directly from Socrata and Citi Bike GBFS without API keys, run <code>python -m nyc_atlas.fetch --out-dir data/snapshots</code> (or <code>--dry-run</code> to inspect queries).
+        This v0.2 page renders from <code>data/fixtures/nyc_neighborhoods_benchmark.json</code> ({_esc(result.provenance_badge)}). To pull dated live public snapshots directly from Socrata and Citi Bike GBFS without API keys, run <code>python -m nyc_atlas.fetch --out-dir data/snapshots</code> (or <code>--dry-run</code> to inspect queries).
       </p>
       <div style="overflow-x:auto;">
         <table class="sources-table">
@@ -1282,11 +1405,12 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
         </table>
       </div>
       <ul class="caveat-list">
-        <li><strong>Fixture vs live distinction:</strong> Current charts reflect a curated v0.1 benchmark fixture calibrated to public NYC schemas rather than an automated nightly scrape.</li>
+        <li><strong>Fixture vs live distinction:</strong> Current charts reflect a curated v0.2 benchmark fixture calibrated to public NYC schemas rather than an automated nightly scrape.</li>
+        <li><strong>Work-hub transfer penalty:</strong> Effective commute adds a heuristic +{int(round(result.transfer_penalty_min))} minutes per required subway transfer across four NYC job hubs (Midtown / Grand Central, Hudson Yards / Penn, FiDi / Fulton St, Downtown Brooklyn).</li>
         <li><strong>Asking rent ≠ effective renewal rent:</strong> Median 1BR asking rents reflect newly listed market-rate inventory and omit rent-stabilized renewals.</li>
         <li><strong>311 reporting propensity:</strong> Complaint density combines physical street/building nuisance with neighborhood reporting propensity.</li>
         <li><strong>Outer-borough Citi Bike coverage:</strong> Neighborhoods outside Citi Bike's core expansion grid (e.g., Riverdale, Pelham Bay, Bay Ridge) score near zero on bike access by design; lower the Bike Access slider if bike share is irrelevant to your commute.</li>
-        <li><strong>Unmeasured amenities:</strong> Fair-value OLS residuals capture rent deviations relative to transit, 311 quietness, and bike access only — not waterfront views, school zoning, or park proximity.</li>
+        <li><strong>Unmeasured amenities:</strong> Fair-value OLS residuals capture rent deviations relative to transit, 311 quietness, bike access, and hub commute speed — not waterfront views, school zoning, or park proximity.</li>
       </ul>
     </div>
   </section>
@@ -1304,12 +1428,19 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
   const C = DATA.constants;
   const BOUNDS = DATA.bounds;
   const COLORS = DATA.borough_colors;
+  const HUB_LABELS = {{}};
+  (DATA.work_hubs || []).forEach((h) => {{
+    HUB_LABELS[h.id] = h.label;
+  }});
 
   const state = {{
     wTransit: DATA.defaults.transit,
     wStreet: DATA.defaults.street,
     wBike: DATA.defaults.bike,
+    wCommute: DATA.defaults.commute,
+    hub: DATA.defaults.hub,
     maxRent: DATA.defaults.max_rent,
+    maxCommute: DATA.defaults.max_commute,
     boroughs: new Set(["ALL"]),
     sortKey: "rank",
     sortDir: "asc",
@@ -1317,10 +1448,13 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
   }};
 
   const el = (id) => document.getElementById(id);
+  const selHub = el("select-hub");
   const sTransit = el("slider-transit");
   const sStreet = el("slider-street");
   const sBike = el("slider-bike");
+  const sCommute = el("slider-commute");
   const sMaxRent = el("slider-max-rent");
+  const sMaxCommute = el("slider-max-commute");
   const tooltip = el("scatter-tooltip");
   const svgShell = el("svg-shell");
 
@@ -1349,6 +1483,18 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
     let ratio = Math.max(0, Math.min(1, (val - lo) / (hi - lo)));
     if (invert) ratio = 1 - ratio;
     return ratio * 100.0;
+  }}
+
+  function commuteFor(rec, hub) {{
+    if (rec.hub_commutes && Object.prototype.hasOwnProperty.call(rec.hub_commutes, hub)) {{
+      return rec.hub_commutes[hub];
+    }}
+    return {{ minutes: rec.midtown_commute_min, transfers: 0 }};
+  }}
+
+  function effectiveCommuteMin(rec, hub, transferPenalty) {{
+    const hc = commuteFor(rec, hub);
+    return Number(hc.minutes) + Number(transferPenalty) * Number(hc.transfers || 0);
   }}
 
   function fitOls(xs, ys) {{
@@ -1426,30 +1572,64 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
     return [uniq[0][0], uniq[0][1], uniq[uniq.length - 1][0], uniq[uniq.length - 1][1]];
   }}
 
-  function computeCohort() {{
-    const sumW = state.wTransit + state.wStreet + state.wBike;
-    const zeroWarn = sumW <= 0;
-    el("weight-warn").style.display = zeroWarn ? "block" : "none";
-    const wt = zeroWarn ? 1 / 3 : state.wTransit / sumW;
-    const ws = zeroWarn ? 1 / 3 : state.wStreet / sumW;
-    const wb = zeroWarn ? 1 / 3 : state.wBike / sumW;
+  function computeAtlas(records, bounds, constants, options) {{
+    const opts = options || {{}};
+    const wTransit = opts.wTransit ?? 30;
+    const wStreet = opts.wStreet ?? 25;
+    const wBike = opts.wBike ?? 20;
+    const wCommute = opts.wCommute ?? 25;
+    const hub = opts.hub || "midtown_grand_central";
+    const maxRent = opts.maxRent ?? null;
+    const maxCommute = opts.maxCommute ?? null;
+    const boroughs = opts.boroughs instanceof Set
+      ? opts.boroughs
+      : new Set(Array.isArray(opts.boroughs) ? opts.boroughs : ["ALL"]);
+    const transferPenalty = opts.transferPenalty ?? constants.transfer_penalty_min ?? 5;
 
-    const filtered = DATA.records.filter((r) => {{
-      if (r.median_asking_rent_usd > state.maxRent) return false;
-      if (!state.boroughs.has("ALL") && !state.boroughs.has(r.borough)) return false;
+    const sumW = wTransit + wStreet + wBike + wCommute;
+    const zeroWarn = sumW <= 0;
+    const wt = zeroWarn ? 0.25 : wTransit / sumW;
+    const ws = zeroWarn ? 0.25 : wStreet / sumW;
+    const wb = zeroWarn ? 0.25 : wBike / sumW;
+    const wc = zeroWarn ? 0.25 : wCommute / sumW;
+
+    const cBounds = (bounds.hub_commute_bounds && bounds.hub_commute_bounds[hub]) || [0, 0];
+    const filtered = records.filter((r) => {{
+      if (maxRent !== null && r.median_asking_rent_usd > maxRent) return false;
+      const eff = effectiveCommuteMin(r, hub, transferPenalty);
+      if (maxCommute !== null && eff > maxCommute) return false;
+      if (!boroughs.has("ALL") && !boroughs.has(r.borough)) return false;
       return true;
     }});
 
     const pre = filtered.map((r) => {{
-      const waitN = scale(r.mta_wait_assessment_pct, BOUNDS.wait_min, BOUNDS.wait_max, false);
-      const incN = scale(r.mta_incidents_per_10k, BOUNDS.incidents_min, BOUNDS.incidents_max, true);
-      const transit_score = C.transit_wait_weight * waitN + C.transit_incidents_weight * incN;
-      const street_score = scale(r.nyc311_per_1k_pop, BOUNDS.complaints_min, BOUNDS.complaints_max, true);
-      const availN = scale(r.citibike_dock_avail_pct, BOUNDS.bike_avail_min, BOUNDS.bike_avail_max, false);
-      const densN = scale(r.citibike_stations_per_sqkm, BOUNDS.bike_density_min, BOUNDS.bike_density_max, false);
-      const bike_score = C.bike_dock_avail_weight * availN + C.bike_density_weight * densN;
-      const composite_score = wt * transit_score + ws * street_score + wb * bike_score;
-      return {{ record: r, transit_score, street_score, bike_score, composite_score }};
+      const waitN = scale(r.mta_wait_assessment_pct, bounds.wait_min, bounds.wait_max, false);
+      const incN = scale(r.mta_incidents_per_10k, bounds.incidents_min, bounds.incidents_max, true);
+      const transit_score = constants.transit_wait_weight * waitN + constants.transit_incidents_weight * incN;
+      const street_score = scale(r.nyc311_per_1k_pop, bounds.complaints_min, bounds.complaints_max, true);
+      const availN = scale(r.citibike_dock_avail_pct, bounds.bike_avail_min, bounds.bike_avail_max, false);
+      const densN = scale(r.citibike_stations_per_sqkm, bounds.bike_density_min, bounds.bike_density_max, false);
+      const bike_score = constants.bike_dock_avail_weight * availN + constants.bike_density_weight * densN;
+      const hc = commuteFor(r, hub);
+      const commute_minutes = Number(hc.minutes);
+      const commute_transfers = Number(hc.transfers || 0);
+      const effective_commute_min = commute_minutes + Number(transferPenalty) * commute_transfers;
+      const commute_score = scale(effective_commute_min, cBounds[0], cBounds[1], true);
+      const rent_index = scale(r.median_asking_rent_usd, bounds.rent_min, bounds.rent_max, false);
+      const composite_score = wt * transit_score + ws * street_score + wb * bike_score + wc * commute_score;
+      return {{
+        record: r,
+        transit_score,
+        street_score,
+        bike_score,
+        commute_score,
+        commute_hub: hub,
+        commute_minutes,
+        commute_transfers,
+        effective_commute_min,
+        rent_index,
+        composite_score,
+      }};
     }});
 
     const xs = pre.map((p) => p.composite_score);
@@ -1462,35 +1642,58 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
       const rent_residual_usd = p.record.median_asking_rent_usd - expected_rent_usd;
       const value_surplus_usd = -rent_residual_usd;
       const value_surplus_pct = expected_rent_usd > 0 ? (value_surplus_usd / expected_rent_usd) * 100 : 0;
+      const points_per_1k_rent = p.record.median_asking_rent_usd > 0
+        ? p.composite_score / (p.record.median_asking_rent_usd / 1000.0)
+        : 0;
       return {{
         ...p,
         expected_rent_usd,
         rent_residual_usd,
         value_surplus_usd,
         value_surplus_pct,
+        points_per_1k_rent,
         is_pareto: pFlags[i],
         rank: 0,
         value_rank: 0,
       }};
     }});
 
+    const round9 = (v) => Math.round(v * 1e9);
+    const strCmp = (a, b) => (a < b ? -1 : (a > b ? 1 : 0));
+
     const compOrder = [...items].sort(
       (a, b) =>
-        (Math.round(b.composite_score * 1e6) - Math.round(a.composite_score * 1e6)) ||
+        (round9(b.composite_score) - round9(a.composite_score)) ||
         (a.record.median_asking_rent_usd - b.record.median_asking_rent_usd) ||
-        a.record.name.localeCompare(b.record.name)
+        strCmp(a.record.name, b.record.name)
     );
     compOrder.forEach((item, idx) => {{ item.rank = idx + 1; }});
 
     const valOrder = [...items].sort(
       (a, b) =>
-        (Math.round(b.value_surplus_usd * 1e6) - Math.round(a.value_surplus_usd * 1e6)) ||
-        (Math.round(b.composite_score * 1e6) - Math.round(a.composite_score * 1e6)) ||
-        a.record.name.localeCompare(b.record.name)
+        (round9(b.value_surplus_usd) - round9(a.value_surplus_usd)) ||
+        (round9(b.composite_score) - round9(a.composite_score)) ||
+        strCmp(a.record.name, b.record.name)
     );
     valOrder.forEach((item, idx) => {{ item.value_rank = idx + 1; }});
 
-    return {{ items: compOrder, reg, weights: [wt, ws, wb] }};
+    return {{ items: compOrder, reg, weights: [wt, ws, wb, wc], zeroWarn }};
+  }}
+
+  function computeCohort() {{
+    const out = computeAtlas(DATA.records, BOUNDS, C, {{
+      wTransit: state.wTransit,
+      wStreet: state.wStreet,
+      wBike: state.wBike,
+      wCommute: state.wCommute,
+      hub: state.hub,
+      maxRent: state.maxRent,
+      maxCommute: state.maxCommute,
+      boroughs: state.boroughs,
+      transferPenalty: C.transfer_penalty_min,
+    }});
+    el("weight-warn").style.display = out.zeroWarn ? "block" : "none";
+    return out;
   }}
 
   function renderSvg(items, reg) {{
@@ -1503,7 +1706,7 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
     if (!items.length) {{
       svg.innerHTML =
         '<text x="410" y="230" text-anchor="middle" class="empty-msg">' +
-        "No neighborhoods match the active rent and borough filters.</text>";
+        "No neighborhoods match the active rent, commute, and borough filters.</text>";
       return;
     }}
 
@@ -1615,13 +1818,14 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
 
   function tooltipHtml(item) {{
     const r = item.record;
+    const hubLabel = HUB_LABELS[item.commute_hub] || item.commute_hub;
     const resStr = fmtSignedCur(item.rent_residual_usd) + "/mo";
     return (
       `<div class="tt-title">${{escHtml(r.name)}} ${{item.is_pareto ? "· Best Value" : ""}}</div>` +
-      `<div class="tt-sub">${{escHtml(r.borough)}} · Lines: ${{escHtml(r.subway_lines.join(", "))}} · ${{r.midtown_commute_min}}m to Midtown</div>` +
+      `<div class="tt-sub">${{escHtml(r.borough)}} · Lines: ${{escHtml(r.subway_lines.join(", "))}} · ${{Math.round(item.effective_commute_min)}}m eff. (${{item.commute_minutes}}m, ${{item.commute_transfers}} xfer) to ${{escHtml(hubLabel)}}</div>` +
       `<div class="tt-grid">` +
       `<span>Composite score</span><strong>${{item.composite_score.toFixed(1)}} (#${{item.rank}})</strong>` +
-      `<span>Transit / Quiet / Bike</span><span>${{item.transit_score.toFixed(0)}} / ${{item.street_score.toFixed(0)}} / ${{item.bike_score.toFixed(0)}}</span>` +
+      `<span>Transit / Quiet / Bike / Commute</span><span>${{item.transit_score.toFixed(0)}} / ${{item.street_score.toFixed(0)}} / ${{item.bike_score.toFixed(0)}} / ${{item.commute_score.toFixed(0)}}</span>` +
       `<span>Actual 1BR rent</span><strong>${{fmtCur(r.median_asking_rent_usd)}}</strong>` +
       `<span>OLS fair-value rent</span><span>${{fmtCur(item.expected_rent_usd)}}</span>` +
       `<span>Fair-value residual</span><strong>${{resStr}} (${{(-item.value_surplus_pct).toFixed(1)}}%)</strong>` +
@@ -1668,12 +1872,13 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
   function sortItems(items) {{
     const key = state.sortKey;
     const mult = state.sortDir === "asc" ? 1 : -1;
+    const strCmp = (a, b) => (a < b ? -1 : (a > b ? 1 : 0));
     return [...items].sort((a, b) => {{
       const va = key in a ? a[key] : a.record[key];
       const vb = key in b ? b[key] : b.record[key];
       if (typeof va === "boolean") return (Number(va) - Number(vb)) * mult || (a.rank - b.rank);
-      if (typeof va === "string") return va.localeCompare(vb) * mult;
-      return (va - vb) * mult || a.record.name.localeCompare(b.record.name);
+      if (typeof va === "string") return strCmp(va, vb) * mult;
+      return (va - vb) * mult || strCmp(a.record.name, b.record.name);
     }});
   }}
 
@@ -1684,7 +1889,7 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
       `Click any column header to sort · Showing ${{sorted.length}} neighborhood${{sorted.length === 1 ? "" : "s"}}`;
 
     if (!sorted.length) {{
-      tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:24px;">No neighborhoods match the active rent and borough filters.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;color:var(--muted);padding:24px;">No neighborhoods match the active rent, commute, and borough filters.</td></tr>';
       return;
     }}
 
@@ -1696,6 +1901,10 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
       const resCls = s.rent_residual_usd <= -50 ? "res-good" : (s.rent_residual_usd >= 50 ? "res-bad" : "res-flat");
       const pareto = s.is_pareto ? '<span class="pareto-badge">Best Value</span>' : '<span class="muted-dash">—</span>';
       const rowCls = [s.is_pareto ? "pareto-row" : "", state.selectedId === r.id ? "selected-row" : ""].filter(Boolean).join(" ");
+      const commuteSub = s.commute_transfers === 0
+        ? `${{s.commute_minutes}}m · direct`
+        : `${{s.commute_minutes}}m + ${{s.commute_transfers}} xfer`;
+      const commuteTitle = `${{s.commute_minutes}}m raw + ${{s.commute_transfers}} transfer(s) (${{Math.round(s.effective_commute_min)}}m effective)`;
       return (
         `<tr data-id="${{escHtml(r.id)}}" class="${{rowCls}}">` +
         `<td class="num rank-cell">${{s.rank}}</td>` +
@@ -1704,10 +1913,11 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
         `<td class="num" title="Wait assessment ${{r.mta_wait_assessment_pct.toFixed(1)}}% · ${{r.mta_incidents_per_10k.toFixed(1)}} incidents/10k"><div class="bar-cell"><span>${{s.transit_score.toFixed(1)}}</span><span class="mini-bar"><i style="width:${{s.transit_score.toFixed(1)}}%"></i></span></div></td>` +
         `<td class="num" title="${{r.nyc311_per_1k_pop.toFixed(1)}} 311 complaints/1k (noise ${{r.nyc311_noise_per_1k.toFixed(1)}}, heat ${{r.nyc311_heat_per_1k.toFixed(1)}}, constr ${{r.nyc311_construction_per_1k.toFixed(1)}})"><div class="bar-cell"><span>${{s.street_score.toFixed(1)}}</span><span class="mini-bar"><i style="width:${{s.street_score.toFixed(1)}}%"></i></span></div></td>` +
         `<td class="num" title="Dock uptime ${{r.citibike_dock_avail_pct.toFixed(1)}}% · ${{r.citibike_stations_per_sqkm.toFixed(1)}} stations/km2"><div class="bar-cell"><span>${{s.bike_score.toFixed(1)}}</span><span class="mini-bar"><i style="width:${{s.bike_score.toFixed(1)}}%"></i></span></div></td>` +
+        `<td class="num" title="${{escHtml(commuteTitle)}}"><div class="bar-cell"><span>${{s.commute_score.toFixed(1)}}</span><span class="mini-bar"><i style="width:${{s.commute_score.toFixed(1)}}%"></i></span></div></td>` +
         `<td class="num comp-cell">${{s.composite_score.toFixed(1)}}</td>` +
         `<td class="num rent-cell">${{fmtCur(r.median_asking_rent_usd)}}</td>` +
         `<td class="num"><span class="res-pill ${{resCls}}">${{fmtSignedCur(s.rent_residual_usd)}}</span><span class="res-sub">(${{(-s.value_surplus_pct).toFixed(1)}}%)</span></td>` +
-        `<td class="num">${{r.midtown_commute_min}}m</td>` +
+        `<td class="num" title="${{escHtml(commuteTitle)}}"><strong>${{Math.round(s.effective_commute_min)}}m</strong><span class="res-sub">${{commuteSub}}</span></td>` +
         `<td class="center">${{pareto}}</td>` +
         `</tr>`
       );
@@ -1722,26 +1932,34 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
     const box = el("selected-detail");
     const found = items.find((s) => s.record.id === state.selectedId);
     if (!found) {{
-      box.innerHTML = "<span><strong>Tip:</strong> Hover any dot for full metrics, or click a dot or table row to inspect its 311 complaint mix and subway lines.</span>";
+      box.innerHTML = "<span><strong>Tip:</strong> Hover any dot for full metrics, or click a dot or table row to inspect its commute transfers, 311 complaint mix, and subway lines.</span>";
       return;
     }}
     const r = found.record;
+    const hubLabel = HUB_LABELS[found.commute_hub] || found.commute_hub;
     box.innerHTML =
-      `<span><strong>${{escHtml(r.name)}} (${{escHtml(r.borough)}})</strong> · Lines ${{escHtml(r.subway_lines.join(", "))}} · ${{r.midtown_commute_min}} min to Midtown</span>` +
+      `<span><strong>${{escHtml(r.name)}} (${{escHtml(r.borough)}})</strong> · Lines ${{escHtml(r.subway_lines.join(", "))}} · ${{Math.round(found.effective_commute_min)}}m eff. (${{found.commute_minutes}}m + ${{found.commute_transfers}} xfer) to ${{escHtml(hubLabel)}}</span>` +
       `<span>MTA wait ${{r.mta_wait_assessment_pct.toFixed(1)}}% · ${{r.mta_incidents_per_10k.toFixed(1)}} inc/10k · 311: ${{r.nyc311_per_1k_pop.toFixed(0)}}/1k (noise ${{r.nyc311_noise_per_1k.toFixed(0)}}, heat ${{r.nyc311_heat_per_1k.toFixed(0)}}, constr ${{r.nyc311_construction_per_1k.toFixed(0)}}) · Citi Bike ${{r.citibike_dock_avail_pct.toFixed(1)}}% uptime (${{r.citibike_stations_per_sqkm.toFixed(1)}}/km²)</span>` +
       `<span style="color:var(--ink-2);width:100%;">${{escHtml(r.notes)}}</span>`;
   }}
 
   function updateKpis(items, reg, weights) {{
-    const [wt, ws, wb] = weights;
-    const pT = Math.round(wt * 100), pS = Math.round(ws * 100), pB = Math.round(wb * 100);
+    const [wt, ws, wb, wc] = weights;
+    const pT = Math.round(wt * 100);
+    const pS = Math.round(ws * 100);
+    const pB = Math.round(wb * 100);
+    const pC = Math.round(wc * 100);
+    const hubLabel = HUB_LABELS[state.hub] || state.hub;
+
     el("val-transit").textContent = pT + "%";
     el("val-street").textContent = pS + "%";
     el("val-bike").textContent = pB + "%";
+    el("val-commute").textContent = pC + "%";
     el("val-max-rent").textContent = fmtCur(state.maxRent);
+    el("val-max-commute").textContent = `${{state.maxCommute}}m eff.`;
 
     el("kpi-count").textContent = `${{items.length}} / ${{DATA.records.length}}`;
-    el("kpi-weights").textContent = `Weights: ${{pT}}% / ${{pS}}% / ${{pB}}%`;
+    el("kpi-weights").textContent = `Weights: ${{pT}}% / ${{pS}}% / ${{pB}}% / ${{pC}}% · ${{hubLabel}}`;
 
     if (!items.length) {{
       el("kpi-med-rent").textContent = "—";
@@ -1750,7 +1968,7 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
       el("kpi-r2").textContent = "R² = —";
       el("kpi-pareto-count").textContent = "0 neighborhoods";
       el("kpi-bargain").textContent = "Top bargain: —";
-      el("ols-caption").textContent = "Adjust the rent ceiling or borough toggles to display neighborhoods.";
+      el("ols-caption").textContent = "Adjust the rent ceiling, commute cap, or borough toggles to display neighborhoods.";
       return;
     }}
 
@@ -1771,6 +1989,80 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
       `OLS fair-value line: ŷ = ${{fmtCur(reg.intercept)}} + ${{reg.slope.toFixed(1)}} × score (R² = ${{reg.r_squared.toFixed(2)}}). Points below the line trade at a discount to livability.`;
   }}
 
+  function csvEscape(val) {{
+    const s = String(val ?? "");
+    if (/[",\\r\\n]/.test(s)) {{
+      return '"' + s.replace(/"/g, '""') + '"';
+    }}
+    return s;
+  }}
+
+  function buildCsv(items, hub, hubLabel) {{
+    const headers = [
+      "rank",
+      "name",
+      "borough",
+      "work_hub",
+      "work_hub_label",
+      "commute_minutes",
+      "commute_transfers",
+      "effective_commute_min",
+      "commute_score",
+      "transit_score",
+      "street_score",
+      "bike_score",
+      "composite_score",
+      "median_asking_rent_usd",
+      "expected_rent_usd",
+      "rent_residual_usd",
+      "value_surplus_pct",
+      "is_pareto",
+      "subway_lines",
+    ];
+    const rows = [headers.join(",")];
+    for (const s of items) {{
+      const r = s.record;
+      rows.push([
+        s.rank,
+        r.name,
+        r.borough,
+        hub,
+        hubLabel,
+        s.commute_minutes,
+        s.commute_transfers,
+        Math.round(s.effective_commute_min * 100) / 100,
+        s.commute_score.toFixed(2),
+        s.transit_score.toFixed(2),
+        s.street_score.toFixed(2),
+        s.bike_score.toFixed(2),
+        s.composite_score.toFixed(2),
+        Math.round(r.median_asking_rent_usd),
+        Math.round(s.expected_rent_usd),
+        Math.round(s.rent_residual_usd),
+        s.value_surplus_pct.toFixed(2),
+        s.is_pareto ? "true" : "false",
+        (r.subway_lines || []).join(", "),
+      ].map(csvEscape).join(","));
+    }}
+    return rows.join("\\r\\n") + "\\r\\n";
+  }}
+
+  function downloadFilteredCsv() {{
+    const {{ items }} = computeCohort();
+    const sorted = sortItems(items);
+    const hubLabel = HUB_LABELS[state.hub] || state.hub;
+    const csv = buildCsv(sorted, state.hub, hubLabel);
+    const blob = new Blob([csv], {{ type: "text/csv;charset=utf-8;" }});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `nyc-atlas-${{state.hub}}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }}
+
   function selectNeighborhood(id) {{
     state.selectedId = state.selectedId === id ? null : id;
     renderAll();
@@ -1784,12 +2076,19 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
     renderSelectedDetail(items);
   }}
 
+  selHub.addEventListener("change", () => {{
+    state.hub = selHub.value;
+    renderAll();
+  }});
+
   // Slider bindings
   [
     [sTransit, "wTransit"],
     [sStreet, "wStreet"],
     [sBike, "wBike"],
+    [sCommute, "wCommute"],
     [sMaxRent, "maxRent"],
+    [sMaxCommute, "maxCommute"],
   ].forEach(([input, field]) => {{
     input.addEventListener("input", () => {{
       state[field] = Number(input.value);
@@ -1819,11 +2118,12 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
 
   // Quick presets
   const PRESETS = {{
-    balanced: {{ t: 40, s: 35, b: 25, maxRent: DATA.defaults.max_rent }},
-    subway: {{ t: 70, s: 20, b: 10, maxRent: DATA.defaults.max_rent }},
-    quiet: {{ t: 20, s: 70, b: 10, maxRent: DATA.defaults.max_rent }},
-    bike: {{ t: 20, s: 15, b: 65, maxRent: DATA.defaults.max_rent }},
-    budget: {{ t: 40, s: 35, b: 25, maxRent: Math.min(3000, DATA.defaults.max_rent) }},
+    balanced: {{ t: 30, s: 25, b: 20, c: 25, maxRent: DATA.defaults.max_rent, maxCommute: DATA.defaults.max_commute }},
+    commute: {{ t: 20, s: 15, b: 10, c: 55, maxRent: DATA.defaults.max_rent, maxCommute: DATA.defaults.max_commute }},
+    subway: {{ t: 55, s: 15, b: 10, c: 20, maxRent: DATA.defaults.max_rent, maxCommute: DATA.defaults.max_commute }},
+    quiet: {{ t: 15, s: 60, b: 10, c: 15, maxRent: DATA.defaults.max_rent, maxCommute: DATA.defaults.max_commute }},
+    bike: {{ t: 15, s: 15, b: 55, c: 15, maxRent: DATA.defaults.max_rent, maxCommute: DATA.defaults.max_commute }},
+    budget: {{ t: 30, s: 25, b: 20, c: 25, maxRent: Math.min(3000, DATA.defaults.max_rent), maxCommute: DATA.defaults.max_commute }},
   }};
   el("preset-buttons").addEventListener("click", (ev) => {{
     const btn = ev.target.closest("button[data-preset]");
@@ -1833,13 +2133,20 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
     state.wTransit = p.t;
     state.wStreet = p.s;
     state.wBike = p.b;
+    state.wCommute = p.c;
     state.maxRent = p.maxRent;
+    state.maxCommute = p.maxCommute;
     sTransit.value = String(p.t);
     sStreet.value = String(p.s);
     sBike.value = String(p.b);
+    sCommute.value = String(p.c);
     sMaxRent.value = String(p.maxRent);
+    sMaxCommute.value = String(p.maxCommute);
     renderAll();
   }});
+
+  // CSV export button
+  el("download-csv").addEventListener("click", downloadFilteredCsv);
 
   // Table header sorting
   document.querySelectorAll("#scorecard-table th.sortable").forEach((th) => {{
@@ -1849,7 +2156,15 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
         state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
       }} else {{
         state.sortKey = key;
-        state.sortDir = (key === "rank" || key === "name" || key === "borough" || key === "median_asking_rent_usd" || key === "rent_residual_usd" || key === "midtown_commute_min") ? "asc" : "desc";
+        state.sortDir = (
+          key === "rank" ||
+          key === "name" ||
+          key === "borough" ||
+          key === "median_asking_rent_usd" ||
+          key === "rent_residual_usd" ||
+          key === "effective_commute_min" ||
+          key === "midtown_commute_min"
+        ) ? "asc" : "desc";
       }}
       document.querySelectorAll("#scorecard-table th.sortable").forEach((h) => {{
         h.classList.remove("sort-asc", "sort-desc");
@@ -1875,6 +2190,18 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
     root.setAttribute("data-theme", next);
   }});
 
+  // Expose deterministic pure engine for parity testing
+  globalThis.__NYC_ATLAS_ENGINE__ = {{
+    scale,
+    fitOls,
+    paretoFlags,
+    commuteFor,
+    effectiveCommuteMin,
+    computeAtlas,
+    buildCsv,
+    DATA,
+  }};
+
   // Wire initial interactive listeners without losing static SSR parity
   renderAll();
 }})();
@@ -1888,9 +2215,19 @@ def build_dashboard(
     fixture_path: Path | str = DEFAULT_FIXTURE_PATH,
     output_path: Path | str = DEFAULT_OUTPUT_PATH,
     weights: ScoreWeights | None = None,
+    *,
+    hub: str = DEFAULT_HUB,
+    max_rent_usd: float | None = None,
+    max_commute_min: float | None = None,
 ) -> Path:
     """Score `fixture_path` and write the rendered static dashboard to `output_path`."""
-    result = score_atlas(fixture_path, weights=weights)
+    result = score_atlas(
+        fixture_path,
+        weights=weights,
+        hub=hub,
+        max_rent_usd=max_rent_usd,
+        max_commute_min=max_commute_min,
+    )
     html_text = render_dashboard_html(result, load_bike_october_summary())
     out = Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -1914,17 +2251,29 @@ def main(argv: Sequence[str] | None = None) -> int:
         default=DEFAULT_OUTPUT_PATH,
         help="Destination HTML path (default: docs/index.html).",
     )
-    parser.add_argument("--w-transit", type=float, default=0.40)
-    parser.add_argument("--w-street", type=float, default=0.35)
-    parser.add_argument("--w-bike", type=float, default=0.25)
+    parser.add_argument("--hub", choices=WORK_HUBS, default=DEFAULT_HUB)
+    parser.add_argument("--w-transit", type=float, default=0.30)
+    parser.add_argument("--w-street", type=float, default=0.25)
+    parser.add_argument("--w-bike", type=float, default=0.20)
+    parser.add_argument("--w-commute", type=float, default=0.25)
+    parser.add_argument("--max-rent", type=float, default=None)
+    parser.add_argument("--max-commute", type=float, default=None)
     args = parser.parse_args(argv)
 
     weights = ScoreWeights(
         transit=args.w_transit,
         street=args.w_street,
         bike=args.w_bike,
+        commute=args.w_commute,
     )
-    out = build_dashboard(args.input, args.output, weights=weights)
+    out = build_dashboard(
+        args.input,
+        args.output,
+        weights=weights,
+        hub=args.hub,
+        max_rent_usd=args.max_rent,
+        max_commute_min=args.max_commute,
+    )
     print(f"Generated interactive dashboard: {out}")
     return 0
 
