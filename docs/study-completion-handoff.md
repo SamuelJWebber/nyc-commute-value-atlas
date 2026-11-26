@@ -42,8 +42,8 @@ N3. Cross-event synthesis - DONE 2026-11-26 (was the largest
     Headline: north pool (k=12) +0.113 log1p (~+12%, se 0.020),
     heterogeneity not rejected, robust to non-overlapping subset
     (+0.140); south (k=2) comparability FAILS (Q p=0.008) - not pooled;
-    pooled north placebo +0.069 means treated stations have a general
-    weekend elevation that the design-corrected contrast removes; Holm
+    pooled north ordinary-weekend coefficient +0.069 is a baseline
+    adjustment (not a pretrend test) that the contrast removes; Holm
     survivors: south_jan2026, north_jul2026, north_jun2025_partial.
     11 run files carry a stale prose design block (numeric fields
     correct) - disclosed, artifacts frozen. Full detail in the
