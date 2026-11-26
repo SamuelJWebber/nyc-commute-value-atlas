@@ -176,6 +176,24 @@ always: clone bundle, checkout branch, verify HEAD matches this manifest.
   unpack. Adds vs v4: A49 check script, 6 figure PNGs, .gitignore, CI workflow
   (v4 selection had excluded dotfiles and results/figures; none removed).
 
+### Backup v47 2026-11-26 (HEAD 571bb94, cross-event synthesis + final report + plain chart)
+- git bundle sha256 `4a41ca5dea9a04002b4deda9827ec2efd6e3097a902061973783ac5ebfc585e8`,
+  44,447,523 bytes, split into 3 parts (15,728,640 / 15,728,640 / 12,990,243).
+- Drive parts: `1n4MoNYNq3cTRxAakX1ZBLASMmX23Zd3d` (part.00),
+  `1W4rpWIarfUi3yUXTeWJQde3S9QFt6Ws2` (part.01),
+  `1RF-TZk0ffSJRQYEde5Cb1hR1ZKawzi_V` (part.02);
+  sha256 sidecar `citibike-causal-backup-v47-20261126.sha256.txt`,
+  Drive id `16NZpinlY3DzaY92RqHeQQVyHNKTiViVP`.
+- Transport validation 2026-11-26: parts re-downloaded from Drive, per-part
+  hashes matched, concatenation hash matched, fresh clone from the
+  re-downloaded bytes showed HEAD 571bb94, `git fsck --strict` clean.
+- Code archive v7 `citibike-causal-code-20261126-v7.zip` (201 entries,
+  5,948,557 bytes, sha256 ce0924acd42207b63647fdf0c02b40a4d712da0d8aad689706b71a5a88f4552d)
+  updated in place on stable Drive id `1F2Iszw8elaL6v2wGjYrEJ-j1E9qHsL5E`;
+  round-trip download hash matched; 90/90 tests pass from the re-downloaded
+  unpack. Adds vs v6: closure synthesis script + results, forest + plain
+  charts, final report, exposure corroboration, report corrections.
+
 ### Backup v46 2026-11-25 (HEAD 34c5980, A49 weekly-gap figure relabel)
 - git bundle sha256 `5bf110a2b94d14138f29df94afd696591eea2ae821ac656573fa4b84b7ba804b`,
   split into 3 parts (15,728,640 / 15,728,640 / 12,420,558).
