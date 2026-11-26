@@ -35,6 +35,294 @@
   "2026-01"
  ],
  "months": {
+  "2022-12": {
+   "month": "2022-12",
+   "days_in_month": 31,
+   "total_rides": 1592020,
+   "rides_per_day": 51355.5,
+   "rides_per_day_by_bike": {
+    "classic_bike": 21897.2,
+    "electric_bike": 29458.3
+   },
+   "rides_by_group": {
+    "member|classic_bike": 596657,
+    "member|electric_bike": 768780,
+    "casual|classic_bike": 82156,
+    "casual|electric_bike": 144427
+   },
+   "ebike_share_all": 0.573615,
+   "member_ebike_share": 0.563029,
+   "casual_ebike_share": 0.637413,
+   "member_classified_share": 0.857676,
+   "duration_share_over_15min": {
+    "member|classic_bike": 0.20404,
+    "member|electric_bike": 0.204153,
+    "casual|classic_bike": 0.431708,
+    "casual|electric_bike": 0.322843
+   },
+   "fractional_treatment": false,
+   "data_quality": {
+    "rows_skipped": 29,
+    "duplicate_rides_skipped": 0,
+    "schema_parts_ok": true
+   }
+  },
+  "2023-02": {
+   "month": "2023-02",
+   "days_in_month": 28,
+   "total_rides": 1696113,
+   "rides_per_day": 60575.5,
+   "rides_per_day_by_bike": {
+    "classic_bike": 28104.1,
+    "electric_bike": 32471.4
+   },
+   "rides_by_group": {
+    "member|classic_bike": 703937,
+    "member|electric_bike": 787843,
+    "casual|classic_bike": 82978,
+    "casual|electric_bike": 121355
+   },
+   "ebike_share_all": 0.536048,
+   "member_ebike_share": 0.528123,
+   "casual_ebike_share": 0.593908,
+   "member_classified_share": 0.879529,
+   "duration_share_over_15min": {
+    "member|electric_bike": 0.209119,
+    "member|classic_bike": 0.202595,
+    "casual|classic_bike": 0.429033,
+    "casual|electric_bike": 0.328461
+   },
+   "fractional_treatment": false,
+   "data_quality": {
+    "rows_skipped": 53,
+    "duplicate_rides_skipped": 0,
+    "schema_parts_ok": true
+   }
+  },
+  "2023-03": {
+   "month": "2023-03",
+   "days_in_month": 31,
+   "total_rides": 2118740,
+   "rides_per_day": 68346.5,
+   "rides_per_day_by_bike": {
+    "classic_bike": 35083.0,
+    "electric_bike": 33263.4
+   },
+   "rides_by_group": {
+    "member|classic_bike": 946396,
+    "member|electric_bike": 888050,
+    "casual|classic_bike": 141178,
+    "casual|electric_bike": 143116
+   },
+   "ebike_share_all": 0.486688,
+   "member_ebike_share": 0.484097,
+   "casual_ebike_share": 0.503408,
+   "member_classified_share": 0.865819,
+   "duration_share_over_15min": {
+    "member|electric_bike": 0.221934,
+    "member|classic_bike": 0.207029,
+    "casual|classic_bike": 0.470943,
+    "casual|electric_bike": 0.364092
+   },
+   "fractional_treatment": false,
+   "data_quality": {
+    "rows_skipped": 190,
+    "duplicate_rides_skipped": 0,
+    "schema_parts_ok": true
+   }
+  },
+  "2023-04": {
+   "month": "2023-04",
+   "days_in_month": 30,
+   "total_rides": 2749569,
+   "rides_per_day": 91652.3,
+   "rides_per_day_by_bike": {
+    "classic_bike": 48883.1,
+    "electric_bike": 42769.2
+   },
+   "rides_by_group": {
+    "member|classic_bike": 1182007,
+    "member|electric_bike": 1047043,
+    "casual|classic_bike": 284487,
+    "casual|electric_bike": 236032
+   },
+   "ebike_share_all": 0.466646,
+   "member_ebike_share": 0.469726,
+   "casual_ebike_share": 0.453455,
+   "member_classified_share": 0.810691,
+   "duration_share_over_15min": {
+    "member|electric_bike": 0.280961,
+    "member|classic_bike": 0.233522,
+    "casual|electric_bike": 0.453846,
+    "casual|classic_bike": 0.542211
+   },
+   "fractional_treatment": false,
+   "data_quality": {
+    "rows_skipped": 144,
+    "duplicate_rides_skipped": 0,
+    "schema_parts_ok": true
+   }
+  },
+  "2023-05": {
+   "month": "2023-05",
+   "days_in_month": 31,
+   "total_rides": 3452576,
+   "rides_per_day": 111373.4,
+   "rides_per_day_by_bike": {
+    "classic_bike": 66693.4,
+    "electric_bike": 44680.1
+   },
+   "rides_by_group": {
+    "member|classic_bike": 1645945,
+    "member|electric_bike": 1131039,
+    "casual|classic_bike": 421549,
+    "casual|electric_bike": 254043
+   },
+   "ebike_share_all": 0.401174,
+   "member_ebike_share": 0.40729,
+   "casual_ebike_share": 0.37603,
+   "member_classified_share": 0.804322,
+   "duration_share_over_15min": {
+    "member|classic_bike": 0.245993,
+    "member|electric_bike": 0.317246,
+    "casual|classic_bike": 0.546467,
+    "casual|electric_bike": 0.475266
+   },
+   "fractional_treatment": false,
+   "data_quality": {
+    "rows_skipped": 568,
+    "duplicate_rides_skipped": 0,
+    "schema_parts_ok": true
+   }
+  },
+  "2023-06": {
+   "month": "2023-06",
+   "days_in_month": 30,
+   "total_rides": 3449572,
+   "rides_per_day": 114985.7,
+   "rides_per_day_by_bike": {
+    "classic_bike": 65056.1,
+    "electric_bike": 49929.6
+   },
+   "rides_by_group": {
+    "member|classic_bike": 1553795,
+    "member|electric_bike": 1197137,
+    "casual|classic_bike": 397889,
+    "casual|electric_bike": 300751
+   },
+   "ebike_share_all": 0.434224,
+   "member_ebike_share": 0.435175,
+   "casual_ebike_share": 0.430481,
+   "member_classified_share": 0.797471,
+   "duration_share_over_15min": {
+    "member|electric_bike": 0.310278,
+    "casual|classic_bike": 0.509315,
+    "casual|electric_bike": 0.453285,
+    "member|classic_bike": 0.232758
+   },
+   "fractional_treatment": false,
+   "data_quality": {
+    "rows_skipped": 1970,
+    "duplicate_rides_skipped": 0,
+    "schema_parts_ok": true
+   }
+  },
+  "2023-07": {
+   "month": "2023-07",
+   "days_in_month": 31,
+   "total_rides": 3658053,
+   "rides_per_day": 118001.7,
+   "rides_per_day_by_bike": {
+    "classic_bike": 60665.0,
+    "electric_bike": 57336.7
+   },
+   "rides_by_group": {
+    "member|classic_bike": 1461688,
+    "member|electric_bike": 1352957,
+    "casual|classic_bike": 418926,
+    "casual|electric_bike": 424482
+   },
+   "ebike_share_all": 0.485898,
+   "member_ebike_share": 0.480685,
+   "casual_ebike_share": 0.503294,
+   "member_classified_share": 0.769438,
+   "duration_share_over_15min": {
+    "member|classic_bike": 0.226619,
+    "member|electric_bike": 0.296602,
+    "casual|classic_bike": 0.510515,
+    "casual|electric_bike": 0.454491
+   },
+   "fractional_treatment": false,
+   "data_quality": {
+    "rows_skipped": 1524,
+    "duplicate_rides_skipped": 0,
+    "schema_parts_ok": true
+   }
+  },
+  "2023-08": {
+   "month": "2023-08",
+   "days_in_month": 31,
+   "total_rides": 3963044,
+   "rides_per_day": 127840.1,
+   "rides_per_day_by_bike": {
+    "classic_bike": 63598.1,
+    "electric_bike": 64242.0
+   },
+   "rides_by_group": {
+    "member|classic_bike": 1546688,
+    "member|electric_bike": 1524191,
+    "casual|classic_bike": 424853,
+    "casual|electric_bike": 467312
+   },
+   "ebike_share_all": 0.502519,
+   "member_ebike_share": 0.496337,
+   "casual_ebike_share": 0.523795,
+   "member_classified_share": 0.774879,
+   "duration_share_over_15min": {
+    "member|electric_bike": 0.302303,
+    "member|classic_bike": 0.239312,
+    "casual|electric_bike": 0.452795,
+    "casual|classic_bike": 0.531916
+   },
+   "fractional_treatment": false,
+   "data_quality": {
+    "rows_skipped": 1133,
+    "duplicate_rides_skipped": 0,
+    "schema_parts_ok": true
+   }
+  },
+  "2023-09": {
+   "month": "2023-09",
+   "days_in_month": 30,
+   "total_rides": 3468716,
+   "rides_per_day": 115623.9,
+   "rides_per_day_by_bike": {
+    "classic_bike": 56165.2,
+    "electric_bike": 59458.7
+   },
+   "rides_by_group": {
+    "member|classic_bike": 1358792,
+    "member|electric_bike": 1385432,
+    "casual|classic_bike": 326164,
+    "casual|electric_bike": 398328
+   },
+   "ebike_share_all": 0.514242,
+   "member_ebike_share": 0.504854,
+   "casual_ebike_share": 0.549803,
+   "member_classified_share": 0.791135,
+   "duration_share_over_15min": {
+    "casual|electric_bike": 0.430927,
+    "member|electric_bike": 0.285785,
+    "member|classic_bike": 0.2296,
+    "casual|classic_bike": 0.494158
+   },
+   "fractional_treatment": false,
+   "data_quality": {
+    "rows_skipped": 2432,
+    "duplicate_rides_skipped": 0,
+    "schema_parts_ok": true
+   }
+  },
   "2023-12": {
    "month": "2023-12",
    "days_in_month": 31,
@@ -939,6 +1227,123 @@
  },
  "yoy": [
   {
+   "month": "2023-12",
+   "baseline_month": "2022-12",
+   "rides_per_day_pct_change": 0.38398,
+   "member_ebike_share_delta_pp": 0.039056,
+   "casual_ebike_share_delta_pp": 0.072681,
+   "member_classified_share_delta_pp": -0.009596,
+   "rides_per_day_delta_by_bike": {
+    "classic_bike": 5218.3,
+    "electric_bike": 14501.1
+   },
+   "fractional_treatment": false
+  },
+  {
+   "month": "2024-02",
+   "baseline_month": "2023-02",
+   "rides_per_day_pct_change": 0.206608,
+   "member_ebike_share_delta_pp": 0.103329,
+   "casual_ebike_share_delta_pp": 0.147016,
+   "member_classified_share_delta_pp": 0.001235,
+   "rides_per_day_delta_by_bike": {
+    "classic_bike": -2120.7,
+    "electric_bike": 14636.0
+   },
+   "fractional_treatment": false
+  },
+  {
+   "month": "2024-03",
+   "baseline_month": "2023-03",
+   "rides_per_day_pct_change": 0.255697,
+   "member_ebike_share_delta_pp": 0.15147,
+   "casual_ebike_share_delta_pp": 0.205448,
+   "member_classified_share_delta_pp": -0.024685,
+   "rides_per_day_delta_by_bike": {
+    "classic_bike": -4805.7,
+    "electric_bike": 22281.8
+   },
+   "fractional_treatment": false
+  },
+  {
+   "month": "2024-04",
+   "baseline_month": "2023-04",
+   "rides_per_day_pct_change": 0.169113,
+   "member_ebike_share_delta_pp": 0.174745,
+   "casual_ebike_share_delta_pp": 0.247363,
+   "member_classified_share_delta_pp": 0.003789,
+   "rides_per_day_delta_by_bike": {
+    "classic_bike": -11907.6,
+    "electric_bike": 27407.2
+   },
+   "fractional_treatment": false
+  },
+  {
+   "month": "2024-05",
+   "baseline_month": "2023-05",
+   "rides_per_day_pct_change": 0.196867,
+   "member_ebike_share_delta_pp": 0.230745,
+   "casual_ebike_share_delta_pp": 0.323086,
+   "member_classified_share_delta_pp": -0.011465,
+   "rides_per_day_delta_by_bike": {
+    "classic_bike": -20130.3,
+    "electric_bike": 42056.0
+   },
+   "fractional_treatment": false
+  },
+  {
+   "month": "2024-06",
+   "baseline_month": "2023-06",
+   "rides_per_day_pct_change": 0.386207,
+   "member_ebike_share_delta_pp": 0.198534,
+   "casual_ebike_share_delta_pp": 0.269489,
+   "member_classified_share_delta_pp": -0.030681,
+   "rides_per_day_delta_by_bike": {
+    "classic_bike": -9134.5,
+    "electric_bike": 53542.9
+   },
+   "fractional_treatment": false
+  },
+  {
+   "month": "2024-07",
+   "baseline_month": "2023-07",
+   "rides_per_day_pct_change": 0.290374,
+   "member_ebike_share_delta_pp": 0.162928,
+   "casual_ebike_share_delta_pp": 0.20807,
+   "member_classified_share_delta_pp": -0.000309,
+   "rides_per_day_delta_by_bike": {
+    "classic_bike": -8781.0,
+    "electric_bike": 43045.6
+   },
+   "fractional_treatment": true
+  },
+  {
+   "month": "2024-08",
+   "baseline_month": "2023-08",
+   "rides_per_day_pct_change": 0.160879,
+   "member_ebike_share_delta_pp": 0.156616,
+   "casual_ebike_share_delta_pp": 0.178223,
+   "member_classified_share_delta_pp": -0.006617,
+   "rides_per_day_delta_by_bike": {
+    "classic_bike": -13781.4,
+    "electric_bike": 34348.2
+   },
+   "fractional_treatment": false
+  },
+  {
+   "month": "2024-09",
+   "baseline_month": "2023-09",
+   "rides_per_day_pct_change": 0.439563,
+   "member_ebike_share_delta_pp": 0.143592,
+   "casual_ebike_share_delta_pp": 0.17428,
+   "member_classified_share_delta_pp": 0.0003,
+   "rides_per_day_delta_by_bike": {
+    "classic_bike": -275.5,
+    "electric_bike": 51099.5
+   },
+   "fractional_treatment": false
+  },
+  {
    "month": "2024-12",
    "baseline_month": "2023-12",
    "rides_per_day_pct_change": 0.048439,
@@ -1148,6 +1553,51 @@
   }
  },
  "completeness": {
+  "2022-12": {
+   "group_sum_equals_total": true,
+   "rows_skipped_pct_of_rows": 0.0018,
+   "schema_parts_ok": true
+  },
+  "2023-02": {
+   "group_sum_equals_total": true,
+   "rows_skipped_pct_of_rows": 0.0031,
+   "schema_parts_ok": true
+  },
+  "2023-03": {
+   "group_sum_equals_total": true,
+   "rows_skipped_pct_of_rows": 0.009,
+   "schema_parts_ok": true
+  },
+  "2023-04": {
+   "group_sum_equals_total": true,
+   "rows_skipped_pct_of_rows": 0.0052,
+   "schema_parts_ok": true
+  },
+  "2023-05": {
+   "group_sum_equals_total": true,
+   "rows_skipped_pct_of_rows": 0.0164,
+   "schema_parts_ok": true
+  },
+  "2023-06": {
+   "group_sum_equals_total": true,
+   "rows_skipped_pct_of_rows": 0.0571,
+   "schema_parts_ok": true
+  },
+  "2023-07": {
+   "group_sum_equals_total": true,
+   "rows_skipped_pct_of_rows": 0.0416,
+   "schema_parts_ok": true
+  },
+  "2023-08": {
+   "group_sum_equals_total": true,
+   "rows_skipped_pct_of_rows": 0.0286,
+   "schema_parts_ok": true
+  },
+  "2023-09": {
+   "group_sum_equals_total": true,
+   "rows_skipped_pct_of_rows": 0.0701,
+   "schema_parts_ok": true
+  },
   "2023-12": {
    "group_sum_equals_total": true,
    "rows_skipped_pct_of_rows": 0.0703,

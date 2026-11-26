@@ -18,3 +18,17 @@ A13/A14 tripdata aggregate input hashes (results/tripdata_YYYYMM_aggregate.json;
 202406-citibike-tripdata.zip  sha256 d54f8cb6c953801265448b6835b1aff17ae7cb687caf47fd784b1ff8047df808
 202407-citibike-tripdata.zip  sha256 fd5dccd7bd69c499f6d0f78e8b10e91316ff5bfabdf25b7fc0efc3007c27d414
 202408-citibike-tripdata.zip  sha256 9d28e1c00036b880ba42a57acecc529427efd95a272221c3e47f9065a3f63a36
+
+A13/A14 YoY-reference aggregate inputs (annual zips' nested monthly members, pulled 2026-11-25):
+2022-citibike-tripdata.zip  sha256 6ef907ab1737aba619d09549a1ac62604da1b5190c7defb4ab109084b2bcc1c9 (1,231,367,136 bytes; key verified present via bucket listing)
+  nested 202212-citibike-tripdata.zip  sha256 3c1b79eb83d63fc67eaef3349b1f7b6a5cae8bb9ba9375805b00905cd8b675b5 -> results/tripdata_202212_aggregate.json (1,592,020 rides, 29 skipped, 0 dupes)
+2023-citibike-tripdata.zip  sha256 f5ac8d2b9556a4f18925569681d60e960eae44ce7e2999c74726c8e1ff706c07 (re-download matched the hash recorded earlier)
+  nested 202302  sha256 a57406a0ca2f5af73171f6529102f820785a009d14f69c6fcacf3b6d07bad2cd -> 1,696,113 rides, 53 skipped, 0 dupes
+  nested 202303  sha256 0548bbe5e4501cf39d664125f0430efbaf104d2e1f066b1abe8d83e6a2512d01 -> 2,118,740 rides, 190 skipped, 0 dupes
+  nested 202304  sha256 476e2e447da1f4386f5f38d6dbe314f25d41b74a7eee8e2d007e0bf0c31af7be -> 2,749,569 rides, 144 skipped, 0 dupes
+  nested 202305  sha256 4052951011bf5f4f95cac9bca814c11ff9e838864773d069af3cc8b16c6561c6 -> 3,452,576 rides, 568 skipped, 0 dupes
+  nested 202306  sha256 7dc6b6ed475cd9f41c55ea0392ef630c25af74067a44758d92fbec063ed29dc7 (hash re-captured after a run timeout; aggregate written before the kill) -> 3,449,572 rides, 1,970 skipped, 0 dupes
+  nested 202307  sha256 2adb71cd8660b4ee3e7a7a31dfe4941c4786ed5a62850e37a4ebecf12fcb33c2 -> 3,658,053 rides, 1,524 skipped, 0 dupes
+  nested 202308  sha256 09c4de70e6783b7d07152579a4cba0a6d3b491e3ca8139f3a791f92e3b0fdc63 -> 3,963,044 rides, 1,133 skipped, 0 dupes
+  nested 202309  sha256 4e13cf36a26c7fdad8b5bcf089ed88fc314217718c357b702d4d340e65efa3ed -> 3,468,716 rides, 2,432 skipped, 0 dupes
+All nested members passed the EXPECTED_COLUMNS schema check per CSV part before aggregation.

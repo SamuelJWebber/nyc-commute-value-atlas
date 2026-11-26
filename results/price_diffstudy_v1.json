@@ -7,8 +7,8 @@
   "A17"
  ],
  "coverage_notes": {
-  "A13": "single-month pre window (2023-12, holiday season); no YoY reference built (needs 2022-12, 2023-02..04 panels)",
-  "A14": "no YoY reference built (needs 2023-05..09 panels from the annual 2023 zip)"
+  "A13": "single-month pre window (2023-12, holiday season); YoY reference shares the same single-December structure (2022-12 pre, 2023-02..04 post) - symmetric holiday noise, still noisy",
+  "A14": "YoY reference 2023-05..06 pre, 2023-08..09 post, from the annual 2023 zip's nested members"
  },
  "design": "docs/price-usage-design.md",
  "limits": [
@@ -37,27 +37,37 @@
     "member_ebike_share": {
      "pre": 0.602085,
      "post": 0.637163,
-     "raw_change": 0.035078
+     "raw_change": 0.035078,
+     "yoy_reference_change": -0.069047,
+     "diff_vs_treated_baseline": 0.104125
     },
     "casual_ebike_share": {
      "pre": 0.710094,
      "post": 0.716866,
-     "raw_change": 0.006772
+     "raw_change": 0.006772,
+     "yoy_reference_change": -0.120489,
+     "diff_vs_treated_baseline": 0.127261
     },
     "member_over15_ebike_minus_classic": {
      "pre": 0.012184,
      "post": -0.008612,
-     "raw_change": -0.020796
+     "raw_change": -0.020796,
+     "yoy_reference_change": 0.022843,
+     "diff_vs_treated_baseline": -0.043639
     },
     "member_classic_rides_per_day": {
      "pre": 23985.225806,
      "post": 27020.497911,
-     "raw_change": 3035.272105
+     "raw_change": 3035.272105,
+     "yoy_reference_change": 12442.914567,
+     "diff_vs_treated_baseline": -9407.642463
     },
     "member_ebike_rides_per_day": {
      "pre": 36292.032258,
      "post": 47591.852836,
-     "raw_change": 11299.820578
+     "raw_change": 11299.820578,
+     "yoy_reference_change": 5762.464337,
+     "diff_vs_treated_baseline": 5537.356242
     }
    },
    "covariates": {
@@ -83,27 +93,37 @@
     "member_ebike_share": {
      "pre": 0.635872,
      "post": 0.650699,
-     "raw_change": 0.014827
+     "raw_change": 0.014827,
+     "yoy_reference_change": 0.079363,
+     "diff_vs_treated_baseline": -0.064535
     },
     "casual_ebike_share": {
      "pre": 0.699543,
      "post": 0.713051,
-     "raw_change": 0.013508
+     "raw_change": 0.013508,
+     "yoy_reference_change": 0.133544,
+     "diff_vs_treated_baseline": -0.120036
     },
     "member_over15_ebike_minus_classic": {
      "pre": 0.034327,
      "post": 0.032367,
-     "raw_change": -0.00196
+     "raw_change": -0.00196,
+     "yoy_reference_change": -0.014798,
+     "diff_vs_treated_baseline": 0.012838
     },
     "member_classic_rides_per_day": {
      "pre": 41511.915054,
      "post": 42939.93871,
-     "raw_change": 1428.023656
+     "raw_change": 1428.023656,
+     "yoy_reference_change": -4850.969355,
+     "diff_vs_treated_baseline": 6278.993011
     },
     "member_ebike_rides_per_day": {
      "pre": 72442.547849,
      "post": 79934.104301,
-     "raw_change": 7491.556452
+     "raw_change": 7491.556452,
+     "yoy_reference_change": 9479.41129,
+     "diff_vs_treated_baseline": -1987.854839
     }
    },
    "covariates": {
