@@ -1576,7 +1576,7 @@
     el("val-street").textContent = pS + "%";
     el("val-bike").textContent = pB + "%";
     el("val-commute").textContent = pC + "%";
-    el("val-max-rent").textContent = fmtCur(state.maxRent);
+    el("val-max-rent").textContent = "$" + state.maxRent.toLocaleString("en-US", { maximumFractionDigits: 2 });
     el("val-max-commute").textContent = `${state.maxCommute}m eff.`;
 
     el("kpi-count").textContent = `${items.length} / ${DATA.records.length}`;

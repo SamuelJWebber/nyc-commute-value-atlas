@@ -278,6 +278,7 @@ class AtlasResult:
     hub_label: str = WORK_HUB_LABELS[DEFAULT_HUB]
     transfer_penalty_min: float = TRANSFER_PENALTY_MIN
     max_commute_min: float | None = None
+    max_rent_usd: float | None = None
 
 
 def min_max_scale(value: float, lo: float, hi: float, *, invert: bool = False) -> float:
@@ -605,4 +606,5 @@ def score_atlas(
         hub_label=WORK_HUB_LABELS[hub],
         transfer_penalty_min=transfer_penalty_min,
         max_commute_min=max_commute_min,
+        max_rent_usd=max_rent_usd,
     )

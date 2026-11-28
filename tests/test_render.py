@@ -153,6 +153,26 @@ def test_committed_docs_index_html_matches_fresh_build(tmp_path: Path) -> None:
     assert COMMITTED_HTML.read_text(encoding="utf-8") == fresh_path.read_text(encoding="utf-8")
 
 
+@pytest.mark.parametrize(("rent", "minutes"), [(3000, 30), (2999.99, 29.75), (1000, 90)])
+def test_filtered_build_preserves_caps_on_first_render(tmp_path, rent, minutes):
+    hub = "fidi_fulton"
+    page = build_dashboard(FIXTURE_PATH, tmp_path / "index.html", hub=hub,
+                           max_rent_usd=rent, max_commute_min=minutes).read_text()
+    data = json.loads(re.search(r'<script id="atlas-data"[^>]*>(.*?)</script>', page).group(1))
+    assert data["defaults"]["max_rent"] == rent
+    assert data["defaults"]["max_commute"] == minutes
+    for field, cap in (("rent", rent), ("commute", minutes)):
+        tag = re.search(fr'<input id="slider-max-{field}"[^>]+>', page).group()
+        attrs = dict(re.findall(r'(\w+)="([^"]*)"', tag))
+        assert float(attrs["value"]) == cap
+        assert float(attrs["min"]) <= cap <= float(attrs["max"])
+        assert attrs["step"] == "any" or (cap - float(attrs["min"])) % float(attrs["step"]) == 0
+
+    initial = score_atlas(FIXTURE_PATH, hub=hub, max_rent_usd=rent, max_commute_min=minutes)
+    rows = re.search(r'<tbody id="scorecard-body">(.*?)</tbody>', page, re.S).group(1)
+    assert rows.count("data-id=") == len(initial.scored)
+
+
 def test_client_js_scoring_parity_and_csv_export_via_node() -> None:
     node_bin = shutil.which("node")
     if node_bin is None:
