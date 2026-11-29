@@ -508,6 +508,13 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
     )
     slider_rent_min = int(math.floor(min_cohort_rent / 50.0) * 50)
     slider_rent_max = int(math.ceil(max_cohort_rent / 50.0) * 50)
+    initial_max_rent = result.max_rent_usd if result.max_rent_usd is not None else slider_rent_max
+    slider_rent_min = min(slider_rent_min, 50 * math.floor(initial_max_rent / 50))
+    slider_rent_max = max(slider_rent_max, 50 * math.ceil(initial_max_rent / 50))
+    # A range input snaps an off-step value on first paint. Preserve a custom build's
+    # exact cutoff while keeping the regular increments for standard builds.
+    rent_step = 50 if initial_max_rent % 50 == 0 else "any"
+    rent_label = f"${initial_max_rent:,.2f}".rstrip("0").rstrip(".")
 
     best_bargain = (
         min(result.scored, key=lambda s: s.rent_residual_usd) if result.scored else None
@@ -539,10 +546,11 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
         slider_commute_min = min(slider_commute_min, int(math.floor(result.max_commute_min)))
         slider_commute_max = max(slider_commute_max, int(math.ceil(result.max_commute_min)))
     initial_max_commute = (
-        int(round(result.max_commute_min))
+        result.max_commute_min
         if result.max_commute_min is not None
         else slider_commute_max
     )
+    commute_step = 1 if initial_max_commute % 1 == 0 else "any"
 
     hub_options_html = "".join(
         f'<option value="{_esc(hub_id)}"{" selected" if hub_id == result.hub else ""}>'
@@ -572,7 +580,7 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
             "bike": w_b_pct,
             "commute": w_c_pct,
             "hub": result.hub,
-            "max_rent": slider_rent_max,
+            "max_rent": initial_max_rent,
             "max_commute": initial_max_commute,
             "commute_min": slider_commute_min,
             "commute_max": slider_commute_max,
@@ -1255,9 +1263,9 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
       <div class="control-group">
         <div class="control-head">
           <label for="slider-max-rent">Max Median 1BR Rent</label>
-          <span class="control-val" id="val-max-rent">{_fmt_currency(slider_rent_max)}</span>
+          <span class="control-val" id="val-max-rent">{rent_label}</span>
         </div>
-        <input id="slider-max-rent" type="range" min="{slider_rent_min}" max="{slider_rent_max}" step="50" value="{slider_rent_max}">
+        <input id="slider-max-rent" type="range" min="{slider_rent_min}" max="{slider_rent_max}" step="{rent_step}" value="{initial_max_rent}">
         <div class="control-hint">Filter cohort ceiling to find best value inside your budget</div>
       </div>
 
@@ -1266,7 +1274,7 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
           <label for="slider-max-commute">Max Effective Commute</label>
           <span class="control-val" id="val-max-commute">{initial_max_commute}m eff.</span>
         </div>
-        <input id="slider-max-commute" type="range" min="{slider_commute_min}" max="{slider_commute_max}" step="1" value="{initial_max_commute}">
+        <input id="slider-max-commute" type="range" min="{slider_commute_min}" max="{slider_commute_max}" step="{commute_step}" value="{initial_max_commute}">
         <div class="control-hint">Caps transit minutes + {int(round(result.transfer_penalty_min))}m per transfer to selected hub</div>
       </div>
 
@@ -1955,7 +1963,7 @@ def render_dashboard_html(result: AtlasResult, bike_summary: dict[str, Any] | No
     el("val-street").textContent = pS + "%";
     el("val-bike").textContent = pB + "%";
     el("val-commute").textContent = pC + "%";
-    el("val-max-rent").textContent = fmtCur(state.maxRent);
+    el("val-max-rent").textContent = "$" + state.maxRent.toLocaleString("en-US", {{ maximumFractionDigits: 2 }});
     el("val-max-commute").textContent = `${{state.maxCommute}}m eff.`;
 
     el("kpi-count").textContent = `${{items.length}} / ${{DATA.records.length}}`;
