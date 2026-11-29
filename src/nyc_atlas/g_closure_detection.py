@@ -34,6 +34,8 @@ import urllib.request
 from collections import defaultdict
 from datetime import date, timedelta
 
+from nyc_atlas.fetch import USER_AGENT
+
 COMPLEX_IDS = ["282", "283", "284", "286", "287", "288", "289", "290", "291", "292"]
 DATASETS = {
     "wujg-7c2s": [(2024, m) for m in range(1, 13)],
@@ -62,7 +64,7 @@ def pull_month(dataset, y, m, retries=3):
     url = f"https://data.ny.gov/resource/{dataset}.json?" + urllib.parse.urlencode(params)
     for attempt in range(retries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             return json.load(urllib.request.urlopen(req, timeout=90))
         except Exception as e:
             if attempt == retries - 1:
