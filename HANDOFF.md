@@ -4,7 +4,7 @@ Written 2026-11-29. Repository `SamuelJWebber/nyc-commute-value-atlas` (public),
 
 ## Open items (read first)
 
-- **Visibility is Sam's call.** The repo is public and since 2026-11-26 holds the causal-event study (`results/`, 138 files) and `docs/backup-manifest.md`. `docs/study-completion-handoff.md` says not to push without Sam's explicit approval. Sam said on 2026-11-29 to keep it public for now. Do not change visibility.
+- **Visibility is Sam's call.** The repo is public and since 2026-11-26 holds the causal-event study (`results/`, 138 files) and `docs/backup-manifest.md`. Push policy changed by Sam on 2026-11-29: always push whenever possible, do not ask first (`docs/study-completion-handoff.md` updated). Sam said on 2026-11-29 to keep it public for now. Do not change visibility.
 - **GitHub Pages is off** (the Pages URL answered 404 on 2026-11-29). Do not enable it without Sam.
 - **Study item N1 is waiting on data.** A18/A19 (the two partial-stop-skip weekend designs) wait for the `202611` Citi Bike tripdata zip. The design is pre-registered in `docs/causal-event-registry.md`; do not retune it after seeing results.
 - **Test-time rule mismatch.** CLAUDE.md rule 3 says pytest runs in under 2 seconds. It now takes about 25 s, and about 24 s of that is `tests/test_no_leaks.py` scanning 36 `results/station_day_*.json` files (about 6 MB each). Recorded only; the rule is Sam's to change.

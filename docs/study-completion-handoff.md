@@ -3,8 +3,8 @@
 Sequencing (Sam, 2026-11-26 03:17 EST): pingpong first, then "Citibike
 study must be finished as well". This note is the finish criteria and the
 durable state so the work resumes without rediscovery. "Finished" is not
-claimed anywhere below; the GitHub push is still pending Sam's approval
-(asked via Main 2026-11-25 20:56, no reply).
+claimed anywhere below. Push policy (Sam, 2026-11-29): always push to
+GitHub whenever possible; do not ask for approval first.
 
 ## Durable state (as of HEAD af04811)
 
@@ -85,5 +85,5 @@ N5. Final-claim discipline - APPLIED 2026-11-26 in the N4 report:
   are deterministic from saved panels.
 - Do not treat the 202611 watch as blocking N2-N5; those proceed from
   already-downloaded data.
-- Do not push to GitHub without Sam's explicit approval.
+- Always push to GitHub whenever possible; do not ask first (Sam, 2026-11-29).
 - Do not publish or share the File/dashboard externally.
